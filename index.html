@@ -4692,9 +4692,10 @@ s0.parentNode.insertBefore(s1,s0);
   var BASE = "https://uniquevisuals.github.io/uv-media/";
   fetch(BASE + "notice.html?v=" + Date.now()).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
     if (!t) return;
-    var m = t.match(/UV-NOTICE id=([A-Za-z0-9]+) type=(text|image|video)/);
+    var m = t.match(/UV-NOTICE id=([A-Za-z0-9]+) type=(text|image|video)(?:\s+link="([^"]+)")?/);
     if (!m) return;
     var id = m[1];
+    var link = m[3] || "";
     try { if (sessionStorage.getItem("uvNoticeSeen") === id) return; } catch (e) {}
     var body = t.replace(/<!--[\s\S]*?-->/g, "").trim();
     if (!body) return;
@@ -4707,6 +4708,16 @@ s0.parentNode.insertBefore(s1,s0);
       var v = ov.querySelector("video"); if (v) v.pause();
     };
     ov.addEventListener("click", function (e) { if (e.target === ov) uvNoticeClose(); });
+    if (link) {
+      var sign = ov.querySelector(".nv-sign");
+      sign.style.cursor = "pointer";
+      sign.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".nv-x")) return;
+        if (e.target.tagName === "VIDEO") return;
+        try { sessionStorage.setItem("uvNoticeSeen", id); } catch (err) {}
+        window.location.href = link;
+      });
+    }
   }).catch(function () {});
 })();
 </script>
