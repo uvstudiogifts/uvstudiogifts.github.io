@@ -549,30 +549,9 @@
   .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(30,13,64,.82);color:#fff;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2}
   .lb-nav.prev{left:12px}
   .lb-nav.next{right:12px}
-  /* Custom Full View button for the shoot video player — the native
-     fullscreen control can be greyed out / missing inside some in-app
-     browsers (see user screenshot 2026-11-28), so the lightbox carries
-     its own clearly visible button overlaid at the video's bottom-right,
-     just above the native control bar. */
+  /* Shoot video player wrap — fullscreen is the video player's own
+     built-in control (native controls, nothing disabled). */
   .lb-video-wrap{position:relative;width:100%;line-height:0}
-  .lb-video-wrap:fullscreen{width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center}
-  .lb-video-wrap:-webkit-full-screen{width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center}
-  .lb-video-wrap:fullscreen video{max-height:100%}
-  .lb-video-wrap:-webkit-full-screen video{max-height:100%}
-  .lb-fullview{
-    position:absolute;right:12px;bottom:56px;z-index:3;
-    display:inline-flex;align-items:center;gap:7px;
-    min-height:44px;padding:10px 16px;border-radius:999px;
-    border:1.5px solid rgba(255,255,255,.5);
-    background:linear-gradient(160deg,#ffa53a,#f97316 58%,#ea580c);
-    color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14.5px;line-height:1;letter-spacing:.02em;
-    cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.55), 0 6px 16px rgba(249,115,22,.35), inset 0 1px 2px rgba(255,255,255,.45);
-    text-shadow:0 1px 2px rgba(124,45,18,.5);
-  }
-  .lb-fullview .fv-ic{font-size:19px;line-height:1;text-shadow:none}
-  .lb-fullview:active{transform:scale(.96)}
-  .lb-fullview[hidden]{display:none !important}
-  .lb-video-wrap:fullscreen .lb-fullview,.lb-video-wrap:-webkit-full-screen .lb-fullview{display:none !important}
 
   /* ---------- Animated icons (lightweight CSS only) ---------- */
   @keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
@@ -3310,8 +3289,7 @@
   </div>
   <div class="lb-stage">
     <div class="lb-video-wrap" id="videoWrap">
-      <video id="shootVideo" controls controlsList="nodownload nopictureinpicture" disablePictureInPicture playsinline preload="metadata"></video>
-      <button class="lb-fullview" id="videoFullView" type="button" aria-label="Watch video in full view"><span class="fv-ic" aria-hidden="true">&#x26F6;</span> Full View</button>
+      <video id="shootVideo" controls playsinline preload="metadata"></video>
     </div>
   </div>
 </div>
@@ -3998,49 +3976,6 @@ const EALBUM_URL = 'https://uniquevisuals.github.io/uv-media/album.html?a=';
   document.getElementById('videoClose').addEventListener('click', closeVideo);
   videoBox.addEventListener('click', function(e){ if (e.target === videoBox) closeVideo(); });
 
-  /* ----- Custom Full View button — native fullscreen can be greyed out
-     inside in-app browsers, so try, in order: the wrap container's
-     standard fullscreen (keeps the video + its native controls together),
-     the video element's own fullscreen variants, then iOS Safari's
-     webkitEnterFullscreen (native iOS player). ----- */
-  var videoWrap = document.getElementById('videoWrap');
-  var fullViewBtn = document.getElementById('videoFullView');
-  function isFsActive(){
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
-  }
-  function syncFullViewBtn(){
-    if (fullViewBtn) fullViewBtn.hidden = isFsActive();
-  }
-  if (fullViewBtn) fullViewBtn.addEventListener('click', function(){
-    try {
-      var target = videoWrap || sv;
-      if (target.requestFullscreen) {
-        var rp = target.requestFullscreen();
-        if (rp && rp.catch) rp.catch(function(){ tryVideoFs(); });
-      } else if (target.webkitRequestFullscreen) {
-        target.webkitRequestFullscreen();
-      } else {
-        tryVideoFs();
-      }
-    } catch (e) { tryVideoFs(); }
-    function tryVideoFs(){
-      try {
-        if (sv.requestFullscreen) { var vp = sv.requestFullscreen(); if (vp && vp.catch) vp.catch(function(){ tryIosFs(); }); }
-        else if (sv.webkitRequestFullscreen) sv.webkitRequestFullscreen();
-        else tryIosFs();
-      } catch (err) { tryIosFs(); }
-    }
-    function tryIosFs(){
-      try { if (sv.webkitEnterFullscreen) sv.webkitEnterFullscreen(); } catch (err2) {}
-    }
-  });
-  document.addEventListener('fullscreenchange', syncFullViewBtn);
-  document.addEventListener('webkitfullscreenchange', syncFullViewBtn);
-  if (sv.addEventListener) {
-    sv.addEventListener('webkitbeginfullscreen', syncFullViewBtn);
-    sv.addEventListener('webkitendfullscreen', syncFullViewBtn);
-  }
-
   /* ----- Photo shoot: gallery view (3D coverflow slider only) ----- */
   function openGallery(s, trigger){
     curPhotos = s.p || []; curIdx = 0; curClient = s.c; curEvent = s.e || '';
@@ -4585,9 +4520,96 @@ Tawk_API.onChatEnded = function(){
     var el = target.closest(CLICKABLE);
     if(!el) return;
     if(el.disabled || el.getAttribute("aria-disabled") === "true") return;
+    /* Gift Store entry links play their own Pop + Sparkle entry sound
+       (script below) instead of this plain pop */
+    if(target.closest('a[href*="uvstudiogifts.github.io/gifts"]')) return;
     /* Skip clicks that land on a form control inside a clickable wrapper */
     if(target.closest('input, textarea, select')) return;
     playPop();
+  }, true);
+})();
+</script>
+<script>
+/* Gift Store entry sound — "Pop + Sparkle" (owner-picked Sample 3),
+   synthesised with Web Audio API, no audio file. A short cheerful pop
+   first (same synth as the button pop above), then a rising 4-note
+   sparkle arpeggio G5 -> C6 -> E6 -> G6 with a soft ringing tail,
+   ~1.3s total, low volume. Plays ONLY on clicks that take the visitor
+   into the Gift Store (any link to uvstudiogifts.github.io/gifts/ —
+   hero buttons, gift service items and the "Open the Gift Store"
+   panel link are all covered by this one delegated listener). Those
+   links open the store in a new tab, so this page stays alive and the
+   sound plays out in full at the moment of the click. Every other
+   button keeps the plain pop above — no celebration/cheer sound here. */
+(function(){
+  var ctx = null;
+  function ensureCtx(){
+    try{
+      if(!ctx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        ctx = new AC();
+      }
+      if(ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }catch(e){ return null; }
+  }
+  function pop(ac, t){
+    var osc = ac.createOscillator();
+    var gain = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(700, t);
+    osc.frequency.exponentialRampToValueAtTime(250, t + 0.065);
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + 0.075);
+  }
+  function sparkle(ac, freq, start, dur, vol){
+    /* Bell-like twinkle: sine fundamental + a faint triangle octave
+       shimmer, quick attack, long exponential ring-out */
+    var osc = ac.createOscillator();
+    var gain = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(start);
+    osc.stop(start + dur + 0.05);
+    var shim = ac.createOscillator();
+    var sgain = ac.createGain();
+    shim.type = "triangle";
+    shim.frequency.setValueAtTime(freq * 2, start);
+    sgain.gain.setValueAtTime(0.0001, start);
+    sgain.gain.exponentialRampToValueAtTime(vol * 0.25, start + 0.012);
+    sgain.gain.exponentialRampToValueAtTime(0.0001, start + dur * 0.6);
+    shim.connect(sgain);
+    sgain.connect(ac.destination);
+    shim.start(start);
+    shim.stop(start + dur * 0.6 + 0.05);
+  }
+  function playGiftEntry(){
+    var ac = ensureCtx();
+    if(!ac) return;
+    try{
+      var t = ac.currentTime + 0.01;
+      pop(ac, t);                                    /* the pop */
+      sparkle(ac, 783.99,  t + 0.12, 0.55, 0.10);    /* G5 */
+      sparkle(ac, 1046.50, t + 0.24, 0.55, 0.10);    /* C6 */
+      sparkle(ac, 1318.51, t + 0.36, 0.62, 0.105);   /* E6 */
+      sparkle(ac, 1567.98, t + 0.48, 0.82, 0.11);    /* G6 — rings out to ~1.3s */
+    }catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    var target = e.target;
+    if(!target || !target.closest) return;
+    if(!target.closest('a[href*="uvstudiogifts.github.io/gifts"]')) return;
+    playGiftEntry();
   }, true);
 })();
 </script>
