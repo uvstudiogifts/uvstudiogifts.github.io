@@ -1465,11 +1465,12 @@
   .sz-stage-wrap{position:relative;width:min(430px,100%);line-height:0}
   .sz-stage-wrap canvas{width:100%;height:auto}
 
-  /* --- Diya Greetings: Chinnu-sign method (locked model v1).
+  /* --- Diya Greetings: STAND-FRAME model (locked 2026-11-29).
      The preview is a canvas: the base clip plays underneath (the
      <video> itself stays off-screen and only feeds frames + audio)
-     while the typed name is drawn onto Chinnu's sign, warped to the
-     sign's slant. Download records an intro card + the same composite
+     while the customer's photo is cover-fit into the stand frame
+     and the name is drawn in the luxury lower-third plaque.
+     Download records the same composite + an end card last
      (canvas + MediaRecorder) so the file matches the preview. --- */
   .greet-stage{display:flex;justify-content:center;padding:4px 0 2px}
   .greet-video-wrap{position:relative;width:min(430px,100%);line-height:0}
@@ -1493,6 +1494,13 @@
   #greetDownloadBtn:disabled{opacity:.45;box-shadow:none;cursor:default}
   .greet-note{font-size:13.5px;line-height:1.5;color:var(--ink-soft);margin:10px 2px 0}
   .greet-note b{color:#fff}
+  /* uploaded-photo preview in the stand-frame greeting flow */
+  .greet-photo-preview{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .greet-photo-preview img{
+    width:64px;height:86px;object-fit:cover;border-radius:8px;flex:none;
+    border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 16px rgba(3,1,10,.4);
+  }
+  .greet-photo-preview .sfm-hint{margin:0}
   /* owner-approved sample of the stand-frame greeting model, shown
      at the top of the tool above the occasion picker */
   .greet-sample{margin:2px 0 20px}
@@ -4467,7 +4475,7 @@
         <button type="button" class="sz-back" data-sz-back>&#8592; Free Zone</button>
         <div class="kick">A video wish from Diya</div>
         <h2 class="sec-title">Diya <span class="o">Greetings</span></h2>
-        <p class="sec-sub">Type the name — it appears on the <b>sign Chinnu is holding</b> while Diya wishes them on video, after a festive intro card with the name. <b>Download the video</b> and share it!</p>
+        <p class="sec-sub">Upload their photo — it appears <b>in the stand frame</b> beside Diya &amp; Chinnu, with the name in a <b>gold plaque</b> while Diya wishes them on video. <b>Download the video</b> and share it!</p>
         <section class="sfm-card sz-card">
           <div class="greet-sample">
             <p class="greet-sample-cap">Sample — unga photo &amp; name ipadi dhaan varum</p>
@@ -4486,11 +4494,24 @@
             <label for="greetName">Birthday person's name</label>
             <input type="text" id="greetName" maxlength="30" placeholder="e.g. Priya" autocomplete="off" />
           </div>
-          <h2 style="margin-top:18px">2 · Watch Diya's wish</h2>
+          <h2 style="margin-top:18px">2 · Your photo</h2>
+          <div class="sfm-field">
+            <label>Upload their photo — it fills the stand frame in the video</label>
+            <button type="button" class="sfm-upload-btn" id="greetUploadBtn">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              Upload photo
+            </button>
+            <input type="file" id="greetPhotoInput" accept="image/*" hidden />
+            <div class="greet-photo-preview" id="greetPhotoPreview" hidden>
+              <img id="greetPhotoThumb" alt="Your uploaded photo, shown as it will appear inside the stand frame" />
+              <p class="sfm-hint">This photo fills the frame in the video, centre-cropped to fit it exactly. All processing happens on your own phone — your photo is never uploaded anywhere.</p>
+            </div>
+          </div>
+          <h2 style="margin-top:18px">3 · Preview &amp; download</h2>
           <div class="greet-stage">
             <div class="greet-video-wrap">
               <canvas id="greetCanvas" width="768" height="1152"></canvas>
-              <video id="greetVideo" class="greet-video-src" src="https://uniquevisuals.github.io/uv-media/diya-chinnu-greet-birthday.mp4" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+              <video id="greetVideo" class="greet-video-src" src="https://uniquevisuals.github.io/uv-media/diya-standgreet-base.mp4" crossorigin="anonymous" playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
               <button type="button" class="greet-play" id="greetPlayBtn" aria-label="Play Diya's greeting video">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               </button>
@@ -4501,14 +4522,14 @@
               <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
               Download Video
             </button>
-            <a class="sfm-btn sfm-btn-wa" id="greetWaBtn" href="https://wa.me/917010744548" target="_blank" rel="noopener">
+            <a class="sfm-btn sfm-btn-wa" id="greetWaBtn" href="https://wa.me/917010744548?text=From%20Diya%20Greeting%3A%20Diya%20wish%20with%20my%20name" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
-              Diya should say the name — Order on WhatsApp
+              Diya wish with your name — Ask on WhatsApp at low cost
             </a>
           </div>
           <p class="sfm-status" id="greetStatus"></p>
           <p class="greet-note" id="greetNote" hidden></p>
-          <p class="greet-note">In this instant version Diya gives her wish and the <b>name appears on Chinnu's sign</b> in the video. Want Diya to actually <b>speak the name</b> in her voice? Order the studio-made version on WhatsApp above.</p>
+          <p class="greet-note">In this instant version Diya gives her wish and name appears in the video. Want Diya to actually speak the name in her voice? Order the studio-made version on WhatsApp above.</p>
         </section>
       </div><!-- /szGreet -->
 
@@ -8551,41 +8572,45 @@ s0.parentNode.insertBefore(s1,s0);
     backs[j].addEventListener("click", function(){ showTool(null); });
   }
 
-  /* ---------- Diya Greetings — Chinnu-sign method (locked model v1) ----------
+  /* ---------- Diya Greetings — STAND-FRAME model (locked 2026-11-29) ----------
      The customer picks the occasion (Birthday live; Anniversary and
-     Congratulations stay disabled "Coming Soon"), types a name, and
-     the tab builds the greeting video in the browser:
-       1. a festive intro card first — purple gradient with gold
-          confetti, "Happy Birthday", the name big, "A special wish
-          from Diya & Chinnu", "UV STUDIO";
-       2. the locked base clip (Diya in the UV hoodie beside Chinnu,
-          who holds a blank sign) with the name drawn ON Chinnu's sign
-          for the whole clip, in the locked Style-2 "Party Pop"
-          design: "HAPPY BIRTHDAY" letterspaced in dark blue
-          (25,55,135), the name big in dark purple (46,12,92) with a
-          white outline, confetti dots in pink/blue/green/purple —
-          NO yellow anywhere.
-     The sign text is drawn on a flat layer, then perspective-warped
-     onto the sign's quad with the same homography triangle-mesh
-     technique as the Diya Frame tool below. The clip is a locked-off
-     shot, so the warped overlay is built once per name and
-     composited over every frame. The on-screen preview is that same
-     composite on a canvas (the <video> only feeds frames + audio);
-     Download records intro + clip with the clip's own audio via
-     canvas + MediaRecorder. */
+     Congratulations stay disabled "Coming Soon"), types a name and
+     uploads ONE photo; the tab builds the greeting video in the
+     browser from the locked stand-frame base clip (768x1152: Diya
+     beside a photo frame on a slim stand, Chinnu holding a small
+     cake; Diya speaks the fixed general birthday line):
+       1. the scene — the uploaded photo drawn COVER-FIT into the
+          frame's inner rectangle (308,643)-(493,902), so it fills
+          the frame exactly, plus the LUXURY LOWER-THIRD name plaque
+          at the bottom: rounded deep-purple plaque (x 124-644,
+          y 968-1110), thin gold border, letterspaced gold
+          "HAPPY BIRTHDAY" at the top and the name large in gold
+          Great Vibes script. NO name on the cake, NO sign overlay;
+       2. the END CARD last (~2.4s) — purple gradient with gold
+          confetti, "Happy Birthday" in gold serif, the name,
+          "A special wish from Diya & Chinnu", "UV STUDIO".
+     The on-screen preview is that same scene composite on a canvas
+     (the <video> only feeds frames + audio); Download records
+     scene + end card with the clip's own audio via canvas +
+     MediaRecorder. The photo never leaves the device. */
   (function(){
     var video = $("greetVideo"), preview = $("greetCanvas"), playBtn = $("greetPlayBtn");
     var nameInput = $("greetName"), occasionSel = $("greetOccasion");
     var dlBtn = $("greetDownloadBtn"), waBtn = $("greetWaBtn");
     var statusEl = $("greetStatus"), noteEl = $("greetNote");
+    var uploadBtn = $("greetUploadBtn"), photoInput = $("greetPhotoInput");
+    var photoPreview = $("greetPhotoPreview"), photoThumb = $("greetPhotoThumb");
     if(!video || !preview || !nameInput || !dlBtn) return;
 
     var W = 768, H = 1152;
-    /* Chinnu's sign in the 768x1152 clip, corners TL/TR/BR/BL */
-    var QUAD = [ {x:67,y:199}, {x:395,y:179}, {x:402,y:353}, {x:73,y:372} ];
-    var INTRO_MS = 2400, FADE_MS = 400;
+    /* the stand frame's inner rectangle in the 768x1152 clip */
+    var FRAME = { x: 308, y: 643, w: 493 - 308, h: 902 - 643 };
+    /* the luxury lower-third plaque in the same space */
+    var PLAQUE = { x: 124, y: 968, w: 644 - 124, h: 1110 - 968, r: 30 };
+    var END_MS = 2400, FADE_MS = 350;
     var pctx = preview.getContext("2d");
     var recording = false;
+    var userImg = null;
 
     var statusTimer = null;
     function setStatus(msg, hold){
@@ -8610,124 +8635,93 @@ s0.parentNode.insertBefore(s1,s0);
       };
     }
 
-    /* ---------- Style-2 "Party Pop" sign layer (1094x576) ---------- */
-    var LW = 1094, LH = 576;
-    function buildSignLayer(){
-      var layer = document.createElement("canvas");
-      layer.width = LW; layer.height = LH;
-      var c = layer.getContext("2d");
-      var name = cleanName().toUpperCase();
+    /* ---------- the customer's photo, cover-fit into the frame ---------- */
+    function drawPhotoInFrame(c){
+      if(!userImg) return;
+      var iw = userImg.naturalWidth || userImg.width;
+      var ih = userImg.naturalHeight || userImg.height;
+      if(!iw || !ih) return;
+      var scale = Math.max(FRAME.w / iw, FRAME.h / ih);
+      var dw = iw * scale, dh = ih * scale;
+      var dx = FRAME.x + (FRAME.w - dw) / 2;
+      var dy = FRAME.y + (FRAME.h - dh) / 2;
+      c.save();
+      c.beginPath();
+      c.rect(FRAME.x, FRAME.y, FRAME.w, FRAME.h);
+      c.clip();
+      c.drawImage(userImg, dx, dy, dw, dh);
+      c.restore();
+    }
+
+    /* ---------- the luxury lower-third name plaque ---------- */
+    function roundRectPath(c, x, y, w, h, r){
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.lineTo(x + w - r, y);
+      c.arcTo(x + w, y, x + w, y + r, r);
+      c.lineTo(x + w, y + h - r);
+      c.arcTo(x + w, y + h, x + w - r, y + h, r);
+      c.lineTo(x + r, y + h);
+      c.arcTo(x, y + h, x, y + h - r, r);
+      c.lineTo(x, y + r);
+      c.arcTo(x, y, x + r, y, r);
+      c.closePath();
+    }
+    function drawSpacedCentered(c, text, cx, y, spacing){
+      var widths = [], total = 0, i;
+      for(i = 0; i < text.length; i++){
+        var w = c.measureText(text[i]).width;
+        widths.push(w); total += w;
+      }
+      total += spacing * (text.length - 1);
+      var x = cx - total / 2;
+      var prevAlign = c.textAlign;
       c.textAlign = "left";
-      c.textBaseline = "top";
-      function spaced(y, text, font, fill, spacing){
-        c.font = font;
-        var widths = [], total = 0, i;
-        for(i = 0; i < text.length; i++){
-          var w = c.measureText(text[i]).width;
-          widths.push(w); total += w;
-        }
-        total += spacing * (text.length - 1);
-        var x = (LW - total) / 2;
-        c.fillStyle = fill;
-        for(i = 0; i < text.length; i++){
-          c.fillText(text[i], x, y);
-          x += widths[i] + spacing;
-        }
+      for(i = 0; i < text.length; i++){
+        c.fillText(text[i], x, y);
+        x += widths[i] + spacing;
       }
-      var hbFont = "700 62px Poppins, 'Plus Jakarta Sans', sans-serif";
+      c.textAlign = prevAlign;
+    }
+    function drawPlaque(c){
+      var cx = PLAQUE.x + PLAQUE.w / 2;
+      c.save();
+      roundRectPath(c, PLAQUE.x, PLAQUE.y, PLAQUE.w, PLAQUE.h, PLAQUE.r);
+      c.fillStyle = "rgba(26,8,54,0.82)";
+      c.fill();
+      c.lineWidth = 3;
+      c.strokeStyle = "rgb(216,178,90)";
+      c.stroke();
+      c.textBaseline = "middle";
+      var name = cleanName();
+      /* letterspaced gold "HAPPY BIRTHDAY" at the plaque top */
+      c.font = "600 25px Poppins, 'Plus Jakarta Sans', sans-serif";
+      c.fillStyle = "rgb(232,197,110)";
+      drawSpacedCentered(c, "HAPPY BIRTHDAY", cx, PLAQUE.y + (name ? 36 : PLAQUE.h / 2), 7);
       if(name){
-        spaced(168, "HAPPY BIRTHDAY", hbFont, "rgb(25,55,135)", 10);
-        /* the name: big, dark purple, white outline, soft shadow */
-        var fs = 218;
-        c.font = "700 " + fs + "px Poppins, 'Plus Jakarta Sans', sans-serif";
-        while(fs > 40 && c.measureText(name).width > LW - 130){
-          fs -= 6;
-          c.font = "700 " + fs + "px Poppins, 'Plus Jakarta Sans', sans-serif";
+        /* the name: large gold cursive script, centred in the plaque */
+        var fs = 76;
+        c.font = fs + "px 'Great Vibes', cursive";
+        while(fs > 30 && c.measureText(name).width > PLAQUE.w - 56){
+          fs -= 4;
+          c.font = fs + "px 'Great Vibes', cursive";
         }
-        var nx = (LW - c.measureText(name).width) / 2;
-        c.fillStyle = "rgba(0,0,0,0.24)";
-        c.fillText(name, nx + 6, 254);
-        c.lineWidth = 10; c.lineJoin = "round"; c.strokeStyle = "#ffffff";
-        c.strokeText(name, nx, 248);
-        c.fillStyle = "rgb(46,12,92)";
-        c.fillText(name, nx, 248);
-      } else {
-        spaced(250, "HAPPY BIRTHDAY", hbFont, "rgb(25,55,135)", 10);
+        var gold = c.createLinearGradient(0, PLAQUE.y + 52, 0, PLAQUE.y + PLAQUE.h - 10);
+        gold.addColorStop(0, "rgb(255,233,168)");
+        gold.addColorStop(0.55, "rgb(240,199,94)");
+        gold.addColorStop(1, "rgb(199,144,43)");
+        c.fillStyle = gold;
+        c.textAlign = "center";
+        c.fillText(name, cx, PLAQUE.y + 96);
       }
-      /* confetti dots — pink/blue/green/purple, no yellow */
-      var cols = ["rgb(233,30,99)", "rgb(33,150,243)", "rgb(76,175,80)", "rgb(156,39,176)"];
-      var rand = rng(11);
-      for(var i = 0; i < 46; i++){
-        var x = 16 + rand() * (LW - 32), y = 12 + rand() * (LH - 24);
-        var r = 3 + rand() * 4;
-        c.beginPath(); c.arc(x, y, r, 0, 6.2832);
-        c.fillStyle = cols[Math.floor(rand() * 4)];
-        c.fill();
-      }
-      return layer;
+      c.restore();
     }
 
-    /* ---------- homography triangle-mesh warp (same as Diya Frame) ---------- */
-    function homography(dst){
-      var x0=dst[0].x, y0=dst[0].y, x1=dst[1].x, y1=dst[1].y,
-          x2=dst[2].x, y2=dst[2].y, x3=dst[3].x, y3=dst[3].y;
-      var dx1=x1-x2, dy1=y1-y2, dx2=x3-x2, dy2=y3-y2;
-      var dx3=x0-x1+x2-x3, dy3=y0-y1+y2-y3;
-      var den = dx1*dy2 - dx2*dy1;
-      var g = (dx3*dy2 - dx2*dy3) / den;
-      var h = (dx1*dy3 - dx3*dy1) / den;
-      var a = x1 - x0 + g*x1, b = x3 - x0 + h*x3, cc = x0;
-      var d = y1 - y0 + g*y1, e = y3 - y0 + h*y3, f = y0;
-      return function(u, v){
-        var w = g*u + h*v + 1;
-        return { x: (a*u + b*v + cc) / w, y: (d*u + e*v + f) / w };
-      };
-    }
-
-    function warpLayer(src){
-      var out = document.createElement("canvas");
-      out.width = W; out.height = H;
-      var c = out.getContext("2d");
-      var Hm = homography(QUAD);
-      function drawTri(s0, s1, s2, d0, d1, d2){
-        var cx = (d0.x + d1.x + d2.x) / 3, cy = (d0.y + d1.y + d2.y) / 3;
-        function ex(p){ return { x: cx + (p.x - cx) * 1.08, y: cy + (p.y - cy) * 1.08 }; }
-        var e0 = ex(d0), e1 = ex(d1), e2 = ex(d2);
-        var den = (s1.x - s0.x) * (s2.y - s0.y) - (s2.x - s0.x) * (s1.y - s0.y);
-        if(!den) return;
-        var a = ((e1.x - e0.x) * (s2.y - s0.y) - (e2.x - e0.x) * (s1.y - s0.y)) / den;
-        var b = ((e1.y - e0.y) * (s2.y - s0.y) - (e2.y - e0.y) * (s1.y - s0.y)) / den;
-        var cc = ((e2.x - e0.x) * (s1.x - s0.x) - (e1.x - e0.x) * (s2.x - s0.x)) / den;
-        var d = ((e2.y - e0.y) * (s1.x - s0.x) - (e1.y - e0.y) * (s2.x - s0.x)) / den;
-        var e = e0.x - a * s0.x - cc * s0.y;
-        var f = e0.y - b * s0.x - d * s0.y;
-        c.save();
-        c.beginPath();
-        c.moveTo(e0.x, e0.y); c.lineTo(e1.x, e1.y); c.lineTo(e2.x, e2.y);
-        c.closePath(); c.clip();
-        c.transform(a, b, cc, d, e, f);
-        c.drawImage(src, 0, 0);
-        c.restore();
-      }
-      var N = 22, i, j;
-      for(j = 0; j < N; j++){
-        for(i = 0; i < N; i++){
-          var u0 = i / N, u1 = (i + 1) / N, v0 = j / N, v1 = (j + 1) / N;
-          var s00 = {x:u0*LW, y:v0*LH}, s10 = {x:u1*LW, y:v0*LH},
-              s11 = {x:u1*LW, y:v1*LH}, s01 = {x:u0*LW, y:v1*LH};
-          var d00 = Hm(u0, v0), d10 = Hm(u1, v0), d11 = Hm(u1, v1), d01 = Hm(u0, v1);
-          drawTri(s00, s10, s11, d00, d10, d11);
-          drawTri(s00, s11, s01, d00, d11, d01);
-        }
-      }
-      return out;
-    }
-
-    /* ---------- festive intro card (768x1152) ---------- */
-    var introCv = document.createElement("canvas");
-    introCv.width = W; introCv.height = H;
-    function buildIntro(){
-      var c = introCv.getContext("2d");
+    /* ---------- festive END card (768x1152), shown last ---------- */
+    var endCv = document.createElement("canvas");
+    endCv.width = W; endCv.height = H;
+    function buildEndCard(){
+      var c = endCv.getContext("2d");
       var grad = c.createLinearGradient(0, 0, 0, H);
       grad.addColorStop(0, "rgb(42,16,82)");
       grad.addColorStop(1, "rgb(91,33,182)");
@@ -8768,10 +8762,10 @@ s0.parentNode.insertBefore(s1,s0);
     }
 
     /* ---------- composite + live preview ---------- */
-    var overlay = null;
     function drawScene(c){
       c.drawImage(video, 0, 0, W, H);
-      if(overlay) c.drawImage(overlay, 0, 0);
+      drawPhotoInFrame(c);
+      drawPlaque(c);
     }
     function drawPreview(){
       if(video.readyState >= 2) drawScene(pctx);
@@ -8811,26 +8805,47 @@ s0.parentNode.insertBefore(s1,s0);
     preview.addEventListener("click", togglePlay);
 
     function refresh(){
-      overlay = warpLayer(buildSignLayer());
-      buildIntro();
+      buildEndCard();
       drawPreview();
-      var occ = occasionSel ? occasionSel.value : "Birthday";
       var n = cleanName();
-      var msg = "From Gift Store: Hi UV Studio! I want a personalised Diya greeting video where Diya speaks the name."
-        + "\nOccasion: " + occ
-        + "\nName: " + (n || "(please ask me)");
-      waBtn.href = "https://wa.me/917010744548?text=" + encodeURIComponent(msg);
+      var msg = "From Diya Greeting: " + (n ? n : "Diya wish with my name");
+      if(waBtn) waBtn.href = "https://wa.me/917010744548?text=" + encodeURIComponent(msg);
     }
     nameInput.addEventListener("input", refresh);
     if(occasionSel) occasionSel.addEventListener("change", refresh);
     if(document.fonts && document.fonts.load){
       Promise.all([
-        document.fonts.load("700 62px Poppins"),
+        document.fonts.load("600 25px Poppins"),
         document.fonts.load("800 118px Poppins"),
-        document.fonts.load("700 68px 'Playfair Display'")
+        document.fonts.load("700 68px 'Playfair Display'"),
+        document.fonts.load("76px 'Great Vibes'")
       ]).then(function(){ refresh(); }).catch(function(){});
     }
     refresh();
+
+    /* ---------- photo upload (required to generate) ---------- */
+    var photoUrl = null;
+    if(uploadBtn && photoInput){
+      uploadBtn.addEventListener("click", function(){ photoInput.click(); });
+      photoInput.addEventListener("change", function(){
+        var f = photoInput.files && photoInput.files[0];
+        if(!f) return;
+        if(photoUrl) URL.revokeObjectURL(photoUrl);
+        photoUrl = URL.createObjectURL(f);
+        var img = new Image();
+        img.onload = function(){
+          userImg = img;
+          if(photoThumb) photoThumb.src = photoUrl;
+          if(photoPreview) photoPreview.hidden = false;
+          drawPreview();
+          setStatus("Photo added — press Play to preview, then Download Video.");
+        };
+        img.onerror = function(){
+          setStatus("That photo could not be read — please try another photo.");
+        };
+        img.src = photoUrl;
+      });
+    }
 
     function pickMime(){
       if(!window.MediaRecorder) return null;
@@ -8849,11 +8864,18 @@ s0.parentNode.insertBefore(s1,s0);
 
     dlBtn.addEventListener("click", function(){
       if(recording) return;
+      if(!userImg){
+        noteEl.hidden = false;
+        noteEl.innerHTML = "Please <b>upload a photo first</b> (step 2 above) — your photo appears in the stand frame in the video, so it is needed to make the greeting.";
+        setStatus("");
+        if(uploadBtn) uploadBtn.focus();
+        return;
+      }
       var mime = pickMime();
       var canCapture = !!(mime && HTMLCanvasElement.prototype.captureStream && (video.captureStream || video.mozCaptureStream));
       if(!canCapture){
         noteEl.hidden = false;
-        noteEl.innerHTML = "Sorry — <b>this browser can't record the video</b> here. You can still watch Diya's wish above, or tap the <b>WhatsApp button</b> and we'll make the greeting video with the name for you.";
+        noteEl.innerHTML = "Sorry — <b>this browser can't record the video</b> here. You can still preview Diya's wish above, or tap the <b>WhatsApp button</b> and we'll make the greeting video with the name for you.";
         setStatus("");
         return;
       }
@@ -8862,10 +8884,10 @@ s0.parentNode.insertBefore(s1,s0);
       dlBtn.disabled = true;
       var origLabel = dlBtn.lastChild.textContent;
       dlBtn.lastChild.textContent = " Recording…";
-      setStatus("Recording your greeting video — the intro card plays first, then Diya's wish with the name on Chinnu's sign. Please keep this tab open…", true);
+      setStatus("Recording your greeting video — Diya's wish plays with your photo in the frame and the name in the gold plaque, then the end card. Please keep this tab open…", true);
       if(playBtn) playBtn.hidden = true;
-      /* hold the clip at frame 0 so its audio starts with the scene,
-         not under the intro card */
+      /* hold the clip at frame 0 so the scene and its audio start
+         together at the top of the recording */
       try{ video.pause(); video.currentTime = 0; }catch(e){}
 
       var cv = document.createElement("canvas");
@@ -8895,7 +8917,7 @@ s0.parentNode.insertBefore(s1,s0);
         dlBtn.lastChild.textContent = origLabel;
         if(playBtn) playBtn.hidden = false;
         noteEl.hidden = false;
-        noteEl.innerHTML = "Sorry — <b>recording isn't available in this browser</b>. Tap the <b>WhatsApp button</b> below and we'll make the greeting video with the name for you.";
+        noteEl.innerHTML = "Sorry — <b>recording isn't available in this browser</b>. Tap the <b>WhatsApp button</b> above and we'll make the greeting video with the name for you.";
         setStatus("");
         return;
       }
@@ -8922,7 +8944,7 @@ s0.parentNode.insertBefore(s1,s0);
         setStatus("Done! Your greeting video is downloading — check your downloads.");
       };
 
-      var startT = 0, finished = false, raf = null;
+      var startT = 0, endT = 0, finished = false, raf = null;
       function finish(){
         if(finished) return;
         finished = true;
@@ -8931,19 +8953,24 @@ s0.parentNode.insertBefore(s1,s0);
       }
       function frame(now){
         if(finished) return;
-        var el = now - startT;
-        if(el < INTRO_MS - FADE_MS){
-          ctx.drawImage(introCv, 0, 0);
-        } else if(el < INTRO_MS){
-          /* crossfade: the scene under a fading intro card */
-          if(video.readyState >= 2) drawScene(ctx);
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, 1 - (el - (INTRO_MS - FADE_MS)) / FADE_MS);
-          ctx.drawImage(introCv, 0, 0);
-          ctx.restore();
-        } else {
-          if(video.ended){ finish(); return; }
-          if(video.readyState >= 2) drawScene(ctx);
+        if(!endT){
+          /* the scene: Diya's wish with the photo + plaque composite */
+          if(video.ended){ endT = now; }
+          else if(video.readyState >= 2) drawScene(ctx);
+        }
+        if(endT){
+          /* the END CARD comes last, crossfading in over the scene */
+          var eel = now - endT;
+          if(eel >= END_MS){ finish(); return; }
+          if(eel < FADE_MS && video.readyState >= 2){
+            drawScene(ctx);
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, eel / FADE_MS);
+            ctx.drawImage(endCv, 0, 0);
+            ctx.restore();
+          } else {
+            ctx.drawImage(endCv, 0, 0);
+          }
         }
         /* mirror the recording onto the on-screen preview */
         pctx.drawImage(cv, 0, 0);
@@ -8960,17 +8987,15 @@ s0.parentNode.insertBefore(s1,s0);
         }
         startT = performance.now();
         raf = requestAnimationFrame(frame);
-        /* the clip starts as the intro's crossfade begins */
-        setTimeout(function(){
-          video.muted = false;
-          try{ video.currentTime = 0; }catch(e){}
-          var p = video.play();
-          if(p && p.catch) p.catch(function(){});
-        }, INTRO_MS - FADE_MS);
+        /* the scene starts the recording — video and audio together */
+        video.muted = false;
+        try{ video.currentTime = 0; }catch(e){}
+        var p = video.play();
+        if(p && p.catch) p.catch(function(){});
       }
       if(video.readyState >= 1) begin();
       else video.addEventListener("loadedmetadata", begin, { once: true });
-      setTimeout(function(){ if(recording) finish(); }, INTRO_MS + (video.duration ? video.duration * 1000 + 5000 : 16000));
+      setTimeout(function(){ if(recording) finish(); }, (video.duration ? video.duration * 1000 : 11000) + END_MS + 5000);
     });
   })();
 
