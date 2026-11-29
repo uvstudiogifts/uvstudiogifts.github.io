@@ -10339,5 +10339,80 @@ s0.parentNode.insertBefore(s1,s0);
   });
 })();
 </script>
+<script>
+/* Offer Zone deep link: opening this page with #offerView (e.g. from the
+   Notice popup) opens the Offer Zone view directly — the same action as
+   tapping the Home "Offer Zone" tile. */
+(function () {
+  function openOfferZone() {
+    if (window.location.hash !== "#offerView") return;
+    var btn = document.getElementById("offerZoneBtn");
+    if (btn) btn.click();
+  }
+  window.addEventListener("hashchange", openOfferZone);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", openOfferZone);
+  else openOfferZone();
+})();
+</script>
+<!-- ============ UV NOTICE POPUP (add ONCE before </body> on BOTH sites) ============ -->
+<style>
+#uvNotice{position:fixed;inset:0;background:rgba(10,4,24,.74);display:none;align-items:center;justify-content:center;z-index:99999;padding:14px;overflow-y:auto}
+#uvNotice .nv-rig{position:relative;width:min(94vw,362px);text-align:center;animation:uvNvBob 3.8s ease-in-out infinite}
+@keyframes uvNvBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.6deg)}}
+#uvNotice .nv-sign{position:relative;background:linear-gradient(160deg,#2b1150,#1c0b36);border:2px solid #ff8a2a;border-radius:16px;box-shadow:0 0 22px rgba(255,138,42,.45),0 0 46px rgba(147,51,234,.35),0 24px 60px rgba(0,0,0,.55);padding:16px 16px 18px;text-align:left;z-index:2}
+#uvNotice .nv-bolt{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe1bd,#ff8a2a 60%,#a3540a);box-shadow:0 0 6px rgba(255,138,42,.8)}
+#uvNotice .nv-b1{top:8px;left:8px}#uvNotice .nv-b2{top:8px;right:8px}#uvNotice .nv-b3{bottom:8px;left:8px}#uvNotice .nv-b4{bottom:8px;right:8px}
+#uvNotice .nv-ttl{text-align:center;font-weight:900;font-size:19px;letter-spacing:4px;color:#ffb066;text-shadow:0 0 8px rgba(255,138,42,.9),0 0 20px rgba(255,138,42,.5);margin:2px 0 10px}
+#uvNoticeBody img,#uvNoticeBody video{width:100%;max-height:300px;object-fit:cover;border-radius:10px;border:1.5px solid rgba(255,176,102,.75);box-shadow:0 0 12px rgba(255,138,42,.3);display:block}
+#uvNoticeBody p{color:#f3eaff;font-size:14.5px;line-height:1.65}
+#uvNotice .nv-x{position:absolute;top:-13px;right:-11px;width:34px;height:34px;border-radius:50%;border:2px solid #ff8a2a;background:#2b1150;color:#ffb066;font-size:16px;font-weight:800;cursor:pointer;z-index:5;line-height:1;box-shadow:0 0 12px rgba(255,138,42,.55)}
+#uvNotice .nv-chinnu{height:216px;margin-top:-16px;position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+</style>
+<div id="uvNotice" role="dialog" aria-label="Notice">
+  <div class="nv-rig">
+    <div class="nv-sign">
+      <span class="nv-bolt nv-b1"></span><span class="nv-bolt nv-b2"></span><span class="nv-bolt nv-b3"></span><span class="nv-bolt nv-b4"></span>
+      <button class="nv-x" onclick="uvNoticeClose()" aria-label="Close">✕</button>
+      <div class="nv-ttl">★ NOTICE ★</div>
+      <div id="uvNoticeBody"></div>
+    </div>
+    <img class="nv-chinnu" src="https://uniquevisuals.github.io/uv-media/chinnu-hold.png" alt="Chinnu"/>
+  </div>
+</div>
+<script>
+(function () {
+  var BASE = "https://uniquevisuals.github.io/uv-media/";
+  fetch(BASE + "notice.html?v=" + Date.now()).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+    if (!t) return;
+    var m = t.match(/UV-NOTICE id=([A-Za-z0-9]+) type=(text|image|video)(?:\s+link="([^"]+)")?/);
+    if (!m) return;
+    var id = m[1];
+    var link = m[3] || "";
+    try { if (sessionStorage.getItem("uvNoticeSeen") === id) return; } catch (e) {}
+    var body = t.replace(/<!--[\s\S]*?-->/g, "").trim();
+    if (!body) return;
+    document.getElementById("uvNoticeBody").innerHTML = body;
+    var ov = document.getElementById("uvNotice");
+    setTimeout(function () { ov.style.display = "flex"; }, 700);
+    window.uvNoticeClose = function () {
+      ov.style.display = "none";
+      try { sessionStorage.setItem("uvNoticeSeen", id); } catch (e) {}
+      var v = ov.querySelector("video"); if (v) v.pause();
+    };
+    ov.addEventListener("click", function (e) { if (e.target === ov) uvNoticeClose(); });
+    if (link) {
+      var sign = ov.querySelector(".nv-sign");
+      sign.style.cursor = "pointer";
+      sign.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".nv-x")) return;
+        if (e.target.tagName === "VIDEO") return;
+        try { sessionStorage.setItem("uvNoticeSeen", id); } catch (err) {}
+        window.location.href = link;
+      });
+    }
+  }).catch(function () {});
+})();
+</script>
+<!-- ============ /UV NOTICE POPUP ============ -->
 </body>
 </html>
