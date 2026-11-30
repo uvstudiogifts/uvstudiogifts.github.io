@@ -4715,6 +4715,7 @@ s0.parentNode.insertBefore(s1,s0);
         if (e.target.closest && e.target.closest(".nv-x")) return;
         if (e.target.tagName === "VIDEO") return;
         try { sessionStorage.setItem("uvNoticeSeen", id); } catch (err) {}
+        if (window.uvNoticeClose) window.uvNoticeClose();
         window.location.href = link;
       });
     }
