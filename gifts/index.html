@@ -3448,6 +3448,20 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
 .mf-pop-x{position:absolute;top:10px;right:10px;width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;z-index:2;line-height:1}
 @media (max-width:560px){.mf-pop-card{flex-direction:column;max-height:92vh;overflow:auto}.mf-pop-media{flex:none}.mf-pop-media video{max-height:290px}}
 </style>
+<style id="uvLockCss">
+#uvLockBox{margin:14px 0;padding:14px;border:1.5px dashed #c9a227;border-radius:14px;background:rgba(124,58,237,.07);text-align:left}
+#uvLockBox .uv-lock-head{font-weight:800;font-size:15px;margin-bottom:4px}
+#uvLockBox .uv-lock-sub{font-size:12.5px;opacity:.85;margin:0 0 10px;line-height:1.45}
+#uvLockBox .uv-lock-row{display:flex;gap:8px}
+#uvLockCode{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1.5px solid #7c3aed;font-size:16px;letter-spacing:2px;background:transparent;color:inherit}
+#uvLockBtn{padding:11px 18px;border:none;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+#uvLockMsg{font-size:13px;margin:9px 0 0;min-height:16px}
+#uvLockMsg.ok{color:#15803d;font-weight:700}
+#uvLockMsg.err{color:#dc2626;font-weight:700}
+#uvLockState{margin-top:9px;font-size:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#uvLockNames{font-weight:700;color:#15803d}
+#uvLockClear{padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font-size:12px;cursor:pointer;opacity:.8}
+</style>
 </head>
 <body id="top">
   <!-- ===== Christmas snow + frost layer — decorative only, shown
@@ -3920,6 +3934,16 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
       <div class="mf-step"><span class="n">1</span><span><b>Start camera</b> — keela iruka &#8220;Start Magic Camera&#8221; button-a press pannunga.</span></div>
       <div class="mf-step"><span class="n">2</span><span><b>Frame / photo mela phone-a kaatunga</b> — photo full-a camera-kulla varura madhri veinga.</span></div>
       <div class="mf-step"><span class="n">3</span><span><b>Photo video-va play aagum</b> — phone-a move panna video-um photo oda sethu move aagum!</span></div>
+    </div>
+    <div id="uvLockBox">
+      <div class="uv-lock-head">🔒 Customer Magic Frame</div>
+      <p class="uv-lock-sub">Ungalukaga ready panna frame-a paaka, unga <b>Magic Code</b>-a enter panni unlock pannunga. Code illana demo frames mattum play aagum.</p>
+      <div class="uv-lock-row">
+        <input id="uvLockCode" type="text" inputmode="numeric" autocomplete="off" placeholder="Magic Code" aria-label="Magic Code">
+        <button id="uvLockBtn" type="button">Unlock</button>
+      </div>
+      <p id="uvLockMsg" role="status" aria-live="polite"></p>
+      <div id="uvLockState" hidden><span id="uvLockNames"></span><button id="uvLockClear" type="button">Lock</button></div>
     </div>
     <button class="btn mf-start" id="btnMagicStart" type="button">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
@@ -6774,6 +6798,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
             name: f.name || ("Frame " + (i + 1)),
             videoUrl: f.videoUrl,
             mindUrl: f.mindUrl || null, /* present -> OWN .mind, merged at session start */
+            codeHash: f.codeHash || null, /* UV customer lock: Maker sets this for customer frames */
             index: i, /* legacy path: index inside the common targets file */
             planeH: f.aspect, /* plane width 1, height = aspect (H/W); the merge refines it from the .mind dims */
             posterKey: null,
@@ -7128,6 +7153,30 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   }
   /* AR start — Start button only: FULL merged session (every known frame
      scans in one session). Any failure stops cleanly with a status. */
+  /* UV CUSTOMER LOCK: a frame that carries a code (config codeHash, or
+     the preview map window.UV_LOCK_CODES by frame name) joins the AR
+     session ONLY after its code was entered on this device — the
+     unlocked hashes live in sessionStorage (uvMagicUnlocked), so the
+     lock returns when the tab closes. Demo frames (no code) always
+     join. Filtering happens here, after the config cache, so the raw
+     cached config is never mutated. */
+  function uvLockHashFor(e){
+    if (e.codeHash) return e.codeHash;
+    var map = window.UV_LOCK_CODES || {};
+    return map[e.name] || null;
+  }
+  function uvLockFilterCfg(cfg){
+    try {
+      var unlocked = {};
+      try { unlocked = JSON.parse(sessionStorage.getItem("uvMagicUnlocked") || "{}"); } catch (err) {}
+      var kept = cfg.entries.filter(function(e){
+        var h = uvLockHashFor(e);
+        return !h || !!unlocked[h];
+      });
+      if (!kept.length) return cfg;
+      return { targetSrc: cfg.targetSrc, entries: kept, cloud: cfg.cloud, bundled: cfg.bundled };
+    } catch (err) { return cfg; }
+  }
   function startMagicAR(){
     if (magicAR.starting || magicAR.running) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
@@ -7146,7 +7195,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     var sessionPromise = loadMindARLib().then(function(){
       var cfgPromise = magicConfigCache ? Promise.resolve(magicConfigCache) : fetchMagicConfig();
       return cfgPromise.then(function(cfg){
-        return resolveSessionConfig(cfg).then(function(session){
+        return resolveSessionConfig(uvLockFilterCfg(cfg)).then(function(session){
           return buildAndStartAR(session);
         });
       });
@@ -10556,6 +10605,81 @@ s0.parentNode.insertBefore(s1,s0);
   if (x) x.addEventListener('click', closePop);
   if (pop) pop.addEventListener('click', function(e){ if (e.target === pop) closePop(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pop && !pop.hidden) closePop(); });
+})();
+</script>
+<script id="uvLockJs">
+/* UV CUSTOMER LOCK — preview codes (name -> SHA-256 of the code).
+   Final version: the Maker writes codeHash into magic-frames.json and
+   this preview map is removed. Demo frames have no code = always play. */
+window.UV_LOCK_CODES = {
+  "AAA": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c",
+  "BBB": "edee29f882543b956620b26d0ee0e7e950399b1c4222f5de05e06425b4c995e9",
+  "CCC": "318aee3fed8c9d040d35a7fc1fa776fb31303833aa2de885354ddf3d44d8fb69",
+  "DDD": "79f06f8fde333461739f220090a23cb2a79f6d714bee100d0e4b4af249294619",
+  "glass": "c1f330d0aff31c1c87403f1e4347bcc21aff7c179908723535f2b31723702525",
+  "dhashu": "d7697570462f7562b83e81258de0f1e41832e98072e44c36ec8efec46786e24e"
+};
+(function(){
+  "use strict";
+  var input = document.getElementById("uvLockCode");
+  var btn = document.getElementById("uvLockBtn");
+  var msg = document.getElementById("uvLockMsg");
+  var state = document.getElementById("uvLockState");
+  var names = document.getElementById("uvLockNames");
+  var clearBtn = document.getElementById("uvLockClear");
+  if (!input || !btn) return;
+  function readUnlocked(){
+    try { return JSON.parse(sessionStorage.getItem("uvMagicUnlocked") || "{}"); } catch (e) { return {}; }
+  }
+  function renderState(){
+    var u = readUnlocked();
+    var list = Object.keys(u).map(function(h){ return u[h]; });
+    if (list.length){
+      state.hidden = false;
+      names.textContent = "\u2713 Unlocked: " + list.join(", ");
+    } else {
+      state.hidden = true;
+      names.textContent = "";
+    }
+  }
+  function sha256Hex(str){
+    if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return Promise.reject(new Error("no subtle"));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function tryUnlock(){
+    var code = (input.value || "").trim();
+    if (!code){ msg.className = "err"; msg.textContent = "\u2717 Code-a type pannunga."; return; }
+    sha256Hex(code).then(function(h){
+      var name = null;
+      Object.keys(window.UV_LOCK_CODES).forEach(function(n){ if (window.UV_LOCK_CODES[n] === h) name = n; });
+      if (name){
+        var u = readUnlocked();
+        u[h] = name;
+        try { sessionStorage.setItem("uvMagicUnlocked", JSON.stringify(u)); } catch (e) {}
+        msg.className = "ok";
+        msg.textContent = "\u2713 " + name + " frame unlock aayiduchu! Start Magic Camera panni unga photo-va kaatunga.";
+        input.value = "";
+        renderState();
+      } else {
+        msg.className = "err";
+        msg.textContent = "\u2717 Code thappu \u2014 check panni marupadiyum podunga.";
+      }
+    }).catch(function(){
+      msg.className = "err";
+      msg.textContent = "\u2717 Intha browser-la unlock aagala \u2014 site-la direct-a try pannunga.";
+    });
+  }
+  btn.addEventListener("click", tryUnlock);
+  input.addEventListener("keydown", function(e){ if (e.key === "Enter") tryUnlock(); });
+  if (clearBtn) clearBtn.addEventListener("click", function(){
+    try { sessionStorage.removeItem("uvMagicUnlocked"); } catch (e) {}
+    msg.className = "";
+    msg.textContent = "Lock panniyachu \u2014 code podama demo frames mattum play aagum.";
+    renderState();
+  });
+  renderState();
 })();
 </script>
 </body>
