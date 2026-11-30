@@ -1956,7 +1956,14 @@
      animates only the inner span so it never drifts off-centre) --- */
   html.skin-valentines .vd-heart{
     display:block;position:absolute;z-index:2;pointer-events:none;
-    width:64px;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0;text-align:center;
+    left:50%;top:50%;transform:translate(-50%,-50%);line-height:0;text-align:center;
+  }
+  html.skin-valentines .vd-couple{
+    display:block;height:64px;width:auto;margin:0 auto;
+    filter:drop-shadow(0 3px 9px rgba(225,29,72,.45));
+  }
+  @media (max-width:400px){
+    html.skin-valentines .vd-couple{height:54px}
   }
   html.skin-valentines .vd-heart-inner{
     display:block;position:relative;
@@ -1985,7 +1992,7 @@
     50%{opacity:1;transform:scale(1) rotate(38deg)}
   }
   @media (max-width:400px){
-    html.skin-valentines .vd-heart{width:56px}
+    html.skin-valentines .vd-heart{width:auto}
     html.skin-valentines .vd-heart-inner svg{width:40px;height:40px}
   }
   /* No desktop enlargement: the heart keeps its mobile size/spot in the
@@ -2771,7 +2778,7 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
          beating at the header's exact centre, VERTICALLY CENTRED in
          the bar (same spot as the Christmas star and the New Year
          2027 badge), clear of the logo and the WhatsApp / Call buttons -->
-    <span class="vd-heart" aria-hidden="true"><span class="vd-heart-inner"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="vdHeartGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".45" stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.1 4.4 6 4.4c2.2 0 3.7 1.2 6 3.4 2.3-2.2 3.8-3.4 6-3.4 3.9 0 5.7 4.1 4.1 7.2C19.6 16.1 12 21 12 21Z" fill="url(#vdHeartGrad)" stroke="#881337" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="7.6" cy="8.6" rx="2.5" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-24 7.6 8.6)"/></svg></span><span class="vd-glint vg1"></span><span class="vd-glint vg2"></span><span class="vd-glint vg3"></span></span>
+    <span class="vd-heart" aria-hidden="true"><img class="vd-couple" data-src="https://uniquevisuals.github.io/uv-media/valentine-couple.webp" alt="" width="438" height="320" /></span>
     <!-- Ashoka Chakra — Independence skin only; a navy-blue true
          24-spoke Chakra rotating slowly at the header's exact centre,
          VERTICALLY CENTRED in the bar (same spot as the Christmas
@@ -4537,10 +4544,15 @@ Tawk_API.onChatEnded = function(){
 (function(){
   var SKINS = { pongal: 1, newyear: 1, deepavali: 1, christmas: 1, valentines: 1, independence: 1, anniversary: 1, anniversary2: 1 };
   function apply(name){
+    if (name === "valentine") name = "valentines";
     if (!name || !SKINS[name]) return;
     var cl = document.documentElement.classList;
     cl.remove("skin-pongal"); cl.remove("skin-newyear"); cl.remove("skin-deepavali"); cl.remove("skin-christmas"); cl.remove("skin-valentines"); cl.remove("skin-independence"); cl.remove("skin-anniversary"); cl.remove("skin-anniversary2");
     cl.add("skin-" + name);
+    if (name === "valentines"){
+      var vdCouple = document.querySelector(".vd-couple");
+      if (vdCouple && !vdCouple.getAttribute("src")) vdCouple.setAttribute("src", vdCouple.getAttribute("data-src"));
+    }
   }
   try {
     if (!window.fetch) return;
