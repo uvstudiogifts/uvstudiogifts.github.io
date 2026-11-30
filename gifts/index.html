@@ -930,6 +930,12 @@
   .offer-valid{font-size:12.5px;font-weight:800;color:var(--ink-dim);margin:0;letter-spacing:.3px}
   .offer-actions{display:grid;gap:9px;margin-top:auto;padding-top:4px}
   .offer-actions .btn{width:100%}
+  /* Disabled offer (owner sets "disabled": true in offers.json) —
+     the card still SHOWS, greyed out, but every action on it is
+     dead: visible, yet no pointer events and no handler runs. */
+  .offer-card.offer-disabled{filter:grayscale(1);opacity:.55}
+  .offer-card.offer-disabled .offer-actions,
+  .offer-card.offer-disabled .offer-actions *{pointer-events:none !important}
   .offer-note{font-size:13px;color:var(--ink-dim);margin:16px 0 0;text-align:center}
 
   /* ---------- Offer Zone FESTIVE UPGRADE + Giveaway system
@@ -7192,6 +7198,12 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
    media, giveaway/combo fall back to the text card design.
    An offer is hidden before its validFrom and after its validTo;
    with validTo set, the card shows "Valid till <date>".
+   An offer carrying "disabled": true still SHOWS inside its
+   validity window, but greyed out (grayscale + reduced opacity)
+   with ALL its actions dead — Participate, Order on WhatsApp,
+   the scratch play button and the review link render as usual
+   yet take no pointer events and run no handler. Entries
+   without the flag behave exactly as before.
    ANY failure — 404, network error, bad JSON, an empty list —
    falls back to the four built-in SAMPLE offers below (badged
    SAMPLE), so the page never looks broken. PREVIEW behaviour,
@@ -7304,6 +7316,12 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     var meta = TYPES[type] || { label: type || "Offer", cls: "t-other" };
     var title = (typeof o.title === "string" && o.title) ? o.title : "Special Offer";
     var card = el("article", "offer-card oc-" + (TYPES[type] ? type : "other"));
+    /* Owner kill-switch: "disabled": true in offers.json (or on a
+       built-in SAMPLE offer) greys the card out and kills every
+       action on it — see the .offer-disabled CSS and the handler
+       guards below. */
+    var isDisabled = o.disabled === true;
+    if (isDisabled) card.classList.add("offer-disabled");
 
     var RIBBONS = { giveaway: "Giveaway", combo: "Combo", scratch: "Scratch & Win", review: "Review \u2605" };
     card.appendChild(el("span", "offer-ribbon r-" + (TYPES[type] ? type : "other"), RIBBONS[type] || "Offer"));
@@ -7339,7 +7357,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       if (type === "giveaway"){
         var cPart = el("button", "btn", "\uD83C\uDF89 Participate");
         cPart.type = "button";
-        cPart.setAttribute("data-gv-open", "1");
+        if (!isDisabled) cPart.setAttribute("data-gv-open", "1");
         cPart.setAttribute("data-gv-id", (typeof o.id === "string" && o.id) ? o.id : "giveaway");
         cPart.setAttribute("data-gv-title", title);
         cActions.appendChild(cPart);
@@ -7382,7 +7400,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
          Participants list below. */
       var partBtn = el("button", "btn", "\uD83C\uDF89 Participate");
       partBtn.type = "button";
-      partBtn.setAttribute("data-gv-open", "1");
+      if (!isDisabled) partBtn.setAttribute("data-gv-open", "1");
       partBtn.setAttribute("data-gv-id", (typeof o.id === "string" && o.id) ? o.id : "giveaway");
       partBtn.setAttribute("data-gv-title", title);
       actions.appendChild(partBtn);
@@ -7390,6 +7408,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       var play = el("button", "btn", "Play Scratch & Win");
       play.type = "button";
       play.addEventListener("click", function(){
+        if (isDisabled) return;
         if (window.UVopenScratch) { window.UVopenScratch(); return; }
         var m = document.getElementById("offerModal");
         if (m){ m.classList.add("open"); document.body.classList.add("no-scroll"); if (window.UVNav) UVNav.modalOpened("offerModal"); }
@@ -10407,6 +10426,7 @@ s0.parentNode.insertBefore(s1,s0);
         if (e.target.closest && e.target.closest(".nv-x")) return;
         if (e.target.tagName === "VIDEO") return;
         try { sessionStorage.setItem("uvNoticeSeen", id); } catch (err) {}
+        if (window.uvNoticeClose) window.uvNoticeClose();
         window.location.href = link;
       });
     }
