@@ -248,22 +248,67 @@ async function openGallery(){
 $("btnBack").onclick = function(){ $("viewGallery").classList.add("hidden"); $("submitBar").classList.add("hidden"); $("viewFolders").classList.remove("hidden"); renderFolders(); };
 
 function saveSel(){ lsSet("uvSel_" + curCust.id, [...selected]); }
+var PAGE_N = 50, curPage = 0, viewList = [];
+function makeCell(p, i){
+  var d = document.createElement("div");
+  d.className = "ph" + (selected.has(p.name) ? " sel" : "");
+  d.innerHTML = '<img loading="lazy" decoding="async" src="' + p.thumb + '" alt=""><div class="tick">' + (selected.has(p.name) ? "✓" : "") + '</div><div class="nm"></div>';
+  d.querySelector(".nm").textContent = p.name;
+  d.onclick = function(){ openLb(i); };
+  d.querySelector(".tick").onclick = function(e){ e.stopPropagation(); toggle(p.name); };
+  return d;
+}
+var pagerEl = document.createElement("div");
+pagerEl.id = "pager";
+pagerEl.style.cssText = "display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0 6px";
+function renderPager(pages){
+  pagerEl.innerHTML = "";
+  function mkBtn(label, target, active, disabled){
+    var b = document.createElement("button");
+    b.className = "btn" + (active ? " btn-gold" : "");
+    b.style.cssText = "min-width:42px;padding:8px 12px";
+    b.textContent = label;
+    if (disabled){ b.disabled = true; b.style.opacity = ".35"; }
+    else b.onclick = function(){ goPage(target); };
+    pagerEl.appendChild(b);
+  }
+  mkBtn("‹ Prev", curPage - 1, false, curPage <= 0);
+  var nums = [];
+  if (pages <= 9){ for (var n = 1; n <= pages; n++) nums.push(n); }
+  else {
+    nums = [1];
+    var lo = Math.max(2, curPage - 1), hi = Math.min(pages - 1, curPage + 3);
+    if (lo > 2) nums.push("…");
+    for (var m = lo; m <= hi; m++) nums.push(m);
+    if (hi < pages - 1) nums.push("…");
+    nums.push(pages);
+  }
+  nums.forEach(function(n){
+    if (n === "…"){ var sp = document.createElement("span"); sp.textContent = "…"; sp.style.opacity = ".6"; pagerEl.appendChild(sp); }
+    else mkBtn(String(n), n - 1, n - 1 === curPage, false);
+  });
+  mkBtn("Next ›", curPage + 1, false, curPage >= pages - 1);
+  var info = document.createElement("div");
+  info.style.cssText = "width:100%;text-align:center;font-size:12.5px;opacity:.75;margin-top:2px";
+  info.textContent = "Page " + (curPage + 1) + " of " + pages;
+  pagerEl.appendChild(info);
+}
+function goPage(n){ curPage = n; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function render(){
   var g = $("grid"); g.innerHTML = "";
-  photos.forEach(function(p, i){
-    if (filterSel && !selected.has(p.name)) return;
-    var d = document.createElement("div");
-    d.className = "ph" + (selected.has(p.name) ? " sel" : "");
-    d.innerHTML = '<img loading="lazy" decoding="async" src="' + p.thumb + '" alt=""><div class="tick">' + (selected.has(p.name) ? "✓" : "") + '</div><div class="nm"></div>';
-    d.querySelector(".nm").textContent = p.name;
-    d.onclick = function(){ openLb(i); };
-    d.querySelector(".tick").onclick = function(e){ e.stopPropagation(); toggle(p.name); };
-    g.appendChild(d);
-  });
+  viewList = [];
+  photos.forEach(function(p, i){ if (filterSel && !selected.has(p.name)) return; viewList.push({ p: p, i: i }); });
+  var pages = Math.max(1, Math.ceil(viewList.length / PAGE_N));
+  if (curPage > pages - 1) curPage = pages - 1;
+  if (curPage < 0) curPage = 0;
+  var start = curPage * PAGE_N, end = Math.min(start + PAGE_N, viewList.length);
+  for (var k = start; k < end; k++) g.appendChild(makeCell(viewList[k].p, viewList[k].i));
+  if (pagerEl.parentNode !== g.parentNode) g.parentNode.insertBefore(pagerEl, g.nextSibling);
+  renderPager(pages);
   $("cntTop").textContent = selected.size; $("cntBar").textContent = selected.size;
 }
 function toggle(name){ selected.has(name) ? selected.delete(name) : selected.add(name); saveSel(); render(); syncLbBtn(); }
-$("btnFilter").onclick = function(){ filterSel = !filterSel; $("btnFilter").textContent = filterSel ? "Show all" : "Show selected only"; render(); };
+$("btnFilter").onclick = function(){ filterSel = !filterSel; curPage = 0; $("btnFilter").textContent = filterSel ? "Show all" : "Show selected only"; render(); };
 
 function openLb(i){ cur = i; var p = photos[i]; $("lbImg").src = p.full; $("lbName").textContent = p.name; var dl = $("lbDownload"); dl.href = p.dl || p.full; dl.setAttribute("download", p.name); $("lightbox").classList.remove("hidden"); syncLbBtn(); }
 function syncLbBtn(){ if ($("lightbox").classList.contains("hidden")) return; var p = photos[cur]; $("lbSelect").textContent = selected.has(p.name) ? "✕ Remove selection" : "✓ Select this photo"; }
