@@ -31,6 +31,7 @@ header p{font-size:12.5px;color:#d8ccff;margin-top:3px}
 .err{color:#ff7b7b;font-size:13px;min-height:18px;margin-bottom:8px}
 .shake{animation:shk .35s}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.homebar{position:sticky;top:0;z-index:20;background:#150a24ee;backdrop-filter:blur(6px);padding:10px 2px;margin-bottom:10px}
 .toolbar{position:sticky;top:0;z-index:20;background:#150a24ee;backdrop-filter:blur(6px);padding:10px 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .toolbar .who{font-weight:700;font-size:16px;margin-right:auto}
 .pill{background:#4c1d95;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
@@ -67,6 +68,7 @@ footer a{color:#f5b942;text-decoration:none;font-weight:700}
 <header><h1>📸 Photo Selection</h1><p>UV Studio &amp; Gifts — view your event photos and select your favourites</p></header>
 
 <div class="wrap" id="viewFolders">
+  <div class="homebar"><a class="btn btn-ghost" href="https://uvstudiogifts.github.io/" style="text-decoration:none">← Back to Home</a></div>
   <div class="folders" id="folderList"></div>
   <div class="loading" id="folderLoading">Loading folders…</div>
   <p class="note" id="tryNote"></p>
