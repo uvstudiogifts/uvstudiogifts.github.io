@@ -303,7 +303,7 @@ $("btnConfirmClose").onclick = async function(){
   var saved = false, errMsg = "";
   if (CONFIG.scriptUrl){
     try {
-      var r = await fetch(CONFIG.scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ customer: curCust.name, event: curCust.event || "", files: names }) });
+      var r = await fetch(CONFIG.scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ customer: curCust.name, event: curCust.event || "", files: names, folderId: curCust.folderId || "" }) });
       var data = await r.json();
       saved = !!data.ok; errMsg = data.error || "";
     } catch(e){ errMsg = String(e); }
