@@ -3459,6 +3459,16 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
 #uvPassMsg.err{color:#f87171;font-weight:700}
 #uvPassClose{margin-top:10px;background:none;border:none;color:#cbb8ff;font-size:13px;cursor:pointer;text-decoration:underline}
 </style>
+
+<style>
+/* ===== Mobile performance (v13): one snow layer only + no fixed bg ===== */
+@media (max-width:768px){
+  html.skin-christmas body::after{display:none !important}
+  html.skin-christmas .xmas-snow::before, html.skin-christmas .xmas-snow::after{display:none !important}
+  html.skin-christmas .xmas-snow{animation:none !important}
+  body, html.skin-christmas body{background-attachment:scroll !important}
+}
+</style>
 </head>
 <body id="top">
   <!-- ===== Christmas snow + frost layer — decorative only, shown
@@ -5499,44 +5509,44 @@ var CATALOG = {"cats":["Mugs & Cups","Hand Craft Gifts","More Gifts","Bottles & 
   /* Category tile pager — 12 tiles per swipe page (3 x 4), categories in final-file order */
   /* AI-generated category tile art (approved style) — real photos can replace any tile later */
   var CAT_TILES = {
-    'Mugs & Cups': 'tile-mugs.png',
-    'Photo Frames': 'tile-photo-frames.png',
-    'Pillows': 'tile-cushions.png',
-    'Bottles & Sippers': 'tile-bottles-sippers.png',
-    'Keychains': 'tile-keychains.png',
-    'Clocks': 'tile-clocks.png',
-    'LED & Lamp Gifts': 'tile-led-lamp.png',
-    'Crystal Gifts': 'tile-crystal.png',
-    'Acrylic Gifts': 'tile-acrylic.png',
-    'Trophies & Mementos': 'tile-trophies.png',
-    'Pens': 'tile-pens.png',
-    'Wooden Gifts': 'tile-wooden.png',
-    'Resin Arts': 'tile-resin.png',
-    'Wallets & Leather': 'tile-wallets.png',
-    'T-Shirts & Apparel': 'tile-tshirts.png',
-    'Photo Cutouts': 'tile-standees.png',
-    'More Gifts': 'tile-more-gifts.png',
-    'Hand Craft Gifts': 'tile-handcraft.png',
-    'Teddy Bear': 'tile-teddy.png',
-    'Digital': 'tile-digital.png',
-    'Photo Tiles': 'tile-phototiles.png',
-    'Photo Rock': 'tile-photorock.png',
-    'Embossing Frames': 'tile-embossing.png',
-    'Pen Stand': 'tile-penstand.png',
-    'Fridge Magnet': 'tile-magnet.png',
-    'Caricature': 'tile-caricature.png',
-    'Calender': 'tile-calendar.png',
-    'LED Backlight Photo Frame': 'tile-ledbacklight.png',
-    'Magic Mirror': 'tile-magicmirror.png',
-    'Car Photo Stand': 'tile-carstand.png',
-    'Flip Photo Frame': 'tile-flipframe.png',
-    'Diary': 'tile-diary.png',
-    'Canvas Frame': 'tile-canvas.png',
-    'Miniature Frames': 'tile-miniature.png',
-    'MDF Frames': 'tile-mdf.png',
-    'Metalic Frames': 'tile-metalic.png',
-    'Collage Frames': 'tile-collage.png',
-    'Drawing': 'tile-drawing.png'
+    'Mugs & Cups': 'tile-mugs.webp',
+    'Photo Frames': 'tile-photo-frames.webp',
+    'Pillows': 'tile-cushions.webp',
+    'Bottles & Sippers': 'tile-bottles-sippers.webp',
+    'Keychains': 'tile-keychains.webp',
+    'Clocks': 'tile-clocks.webp',
+    'LED & Lamp Gifts': 'tile-led-lamp.webp',
+    'Crystal Gifts': 'tile-crystal.webp',
+    'Acrylic Gifts': 'tile-acrylic.webp',
+    'Trophies & Mementos': 'tile-trophies.webp',
+    'Pens': 'tile-pens.webp',
+    'Wooden Gifts': 'tile-wooden.webp',
+    'Resin Arts': 'tile-resin.webp',
+    'Wallets & Leather': 'tile-wallets.webp',
+    'T-Shirts & Apparel': 'tile-tshirts.webp',
+    'Photo Cutouts': 'tile-standees.webp',
+    'More Gifts': 'tile-more-gifts.webp',
+    'Hand Craft Gifts': 'tile-handcraft.webp',
+    'Teddy Bear': 'tile-teddy.webp',
+    'Digital': 'tile-digital.webp',
+    'Photo Tiles': 'tile-phototiles.webp',
+    'Photo Rock': 'tile-photorock.webp',
+    'Embossing Frames': 'tile-embossing.webp',
+    'Pen Stand': 'tile-penstand.webp',
+    'Fridge Magnet': 'tile-magnet.webp',
+    'Caricature': 'tile-caricature.webp',
+    'Calender': 'tile-calendar.webp',
+    'LED Backlight Photo Frame': 'tile-ledbacklight.webp',
+    'Magic Mirror': 'tile-magicmirror.webp',
+    'Car Photo Stand': 'tile-carstand.webp',
+    'Flip Photo Frame': 'tile-flipframe.webp',
+    'Diary': 'tile-diary.webp',
+    'Canvas Frame': 'tile-canvas.webp',
+    'Miniature Frames': 'tile-miniature.webp',
+    'MDF Frames': 'tile-mdf.webp',
+    'Metalic Frames': 'tile-metalic.webp',
+    'Collage Frames': 'tile-collage.webp',
+    'Drawing': 'tile-drawing.webp'
   };
   var pager = document.getElementById('catPager');
   var dotsWrap = document.getElementById('catDots');
