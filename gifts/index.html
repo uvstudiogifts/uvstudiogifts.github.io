@@ -108,7 +108,7 @@
      cap (hidden unless html.skin-christmas). The Christmas star is NOT
      in here: it hangs off the header itself, top-centre. */
   .brand-wrap{position:relative;flex:none;line-height:0}
-  .xmas-cap,.xmas-star,.ny-2027,.ny-fireworks,.pongal-peek,.pongal-sun,.vd-hearts,.vd-heart,.ind-confetti,.ind-chakra,.dv-bomb,.dv-sparks,.dv-sky,.an-confetti,.an-badge,.an2-particles{display:none}
+  .xmas-cap,.xmas-sleigh,.ny-2027,.ny-fireworks,.pongal-peek,.pongal-sun,.vd-hearts,.vd-heart,.ind-confetti,.ind-chakra,.dv-bomb,.dv-sparks,.dv-sky,.an-confetti,.an-badge,.an2-particles{display:none}
   .appbar .spacer{flex:1}
   @media (max-width:400px){ .appbar .brand-logo{height:52px} }
   .bar-btns{display:flex;gap:9px;flex:none}
@@ -3061,48 +3061,43 @@
   }
   html.skin-christmas .xmas-cap svg{display:block;width:100%;height:auto}
   @media (max-width:400px){ html.skin-christmas .xmas-cap{width:38px;top:1px;left:2px} }
-  /* ---------- Normal blinking + glittering star (Christmas only) —
-     a classic 5-point gold star, NO tail and NO streaks, floating at
-     the exact TOP-CENTRE of the header (the span lives directly under
-     <header>, so left:50% + a negative margin of half its width
-     centres it on the bar itself, independent of the logo), kept at
-     the same larger size as before. The star itself twinkles —
-     pulsing gold glow + gentle scale on a ~1.8s loop — and four tiny
-     4-point sparkle glints around it flash in and out at staggered
-     delays, like glitter. Centring uses margin, not transform, so
-     the twinkle scale never shifts it off-centre. On narrow phones
-     it steps down just enough to stay inside the free middle band —
-     clear of the logo on the left and the WhatsApp / Call buttons
-     on the right. ---------- */
-  html.skin-christmas .xmas-star{
-    display:block;position:absolute;z-index:2;pointer-events:none;
-    width:88px;height:88px;top:-2px;left:50%;margin-left:-44px;
+  /* ---------- Santa sleigh flyby (Christmas only) - REPLACES the old
+     top-centre blinking star (owner correction 2026-12-01): Santa comes
+     flying across the top of the page in his reindeer sleigh ONCE when
+     the page opens, settles at the TOP-CENTRE (the old star's spot)
+     and stays there with a gentle bob. Entry animation plays once.
+     The snow and the Santa cap on the logo stay as they were. Pure
+     CSS/SVG, one lightweight fixed layer, pointer-events off, clipped
+     by its own wrapper so it can never widen the page. ---------- */
+  html.skin-christmas .xmas-sleigh{
+    display:block;position:fixed;top:0;left:0;width:100%;height:118px;
+    overflow:hidden;z-index:300;pointer-events:none;
   }
-  html.skin-christmas .xmas-star .xmas-star-main{
-    display:block;width:64px;height:64px;margin:10px auto 0;overflow:visible;
-    transform-origin:50% 50%;
-    animation:xmasStarTwinkle 1.8s ease-in-out infinite;
+  html.skin-christmas .xmas-sleigh .xmas-fly{
+    display:block;position:absolute;top:0;left:50%;width:242px;opacity:0;
+    will-change:transform,opacity;
+    animation:xmasFly 5s ease-out .8s 1 both;
   }
-  @keyframes xmasStarTwinkle{
-    0%,100%{opacity:.82;transform:scale(.92) rotate(-2deg);filter:drop-shadow(0 0 3px rgba(251,191,36,.4))}
-    50%{opacity:1;transform:scale(1.1) rotate(2deg);filter:drop-shadow(0 0 14px rgba(251,191,36,.95)) drop-shadow(0 0 26px rgba(253,224,71,.45)) brightness(1.18)}
+  @keyframes xmasFly{
+    0%{transform:translateX(calc(-50vw - 270px));opacity:0}
+    10%{opacity:1}
+    62%{transform:translateX(-45.5%)}
+    78%{transform:translateX(-51.5%)}
+    100%{transform:translateX(-50%);opacity:1}
   }
-  html.skin-christmas .xmas-star .glint{
-    position:absolute;pointer-events:none;opacity:0;
-    background:#fffbe6;
-    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
-    filter:drop-shadow(0 0 4px rgba(253,224,71,.95));
-    animation:xmasGlintFlash 2.4s ease-in-out infinite;
-  }
-  html.skin-christmas .xmas-star .gl1{width:15px;height:15px;top:2px;left:4px;animation-delay:0s}
-  html.skin-christmas .xmas-star .gl2{width:11px;height:11px;top:10px;right:2px;animation-delay:.6s;background:#fde68a}
-  html.skin-christmas .xmas-star .gl3{width:12px;height:12px;bottom:10px;left:0;animation-delay:1.2s;background:#fde68a}
-  html.skin-christmas .xmas-star .gl4{width:9px;height:9px;bottom:2px;right:10px;animation-delay:1.8s}
-  @keyframes xmasGlintFlash{
+  html.skin-christmas .xmas-sleigh svg{display:block;width:100%;height:auto;overflow:visible;
+    animation:xmasBob 1.5s ease-in-out infinite alternate}
+  @keyframes xmasBob{from{transform:translateY(0) rotate(-1.1deg)}to{transform:translateY(7px) rotate(1.3deg)}}
+  html.skin-christmas .xmas-sleigh .trail{transform-box:fill-box;transform-origin:center;
+    animation:xmasTrailFlash 1.7s ease-in-out infinite}
+  html.skin-christmas .xmas-sleigh .tr2{animation-delay:.55s}
+  html.skin-christmas .xmas-sleigh .tr3{animation-delay:1.1s}
+  @keyframes xmasTrailFlash{
     0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}
     50%{opacity:1;transform:scale(1) rotate(38deg)}
   }
-  @media (max-width:400px){ html.skin-christmas .xmas-star{width:72px;height:72px;margin-left:-36px;top:-1px} html.skin-christmas .xmas-star .xmas-star-main{width:52px;height:52px;margin-top:8px} }
+  @media (max-width:480px){ html.skin-christmas .xmas-sleigh{height:92px} html.skin-christmas .xmas-sleigh .xmas-fly{width:180px} }
+  @media (prefers-reduced-motion: reduce){ html.skin-christmas .xmas-sleigh{display:none} }
   @media (prefers-reduced-motion: reduce){
     html.skin-christmas body::before,html.skin-christmas body::after{animation:none}
     html.skin-christmas .xmas-snow{display:none}
@@ -3517,11 +3512,10 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
            sits tilted on the camera-icon side of the logo -->
       <span class="xmas-cap" aria-hidden="true"><svg viewBox="0 0 80 58" fill="none" aria-hidden="true"><path d="M13 39 C13 22 25 10 41 9 L63 20 C67 22 68.5 27 66.5 31.5 L62 40 Z" fill="#dc2626"/><path d="M22 31 C24 21 32 14.5 41 12.5" stroke="rgba(255,255,255,.45)" stroke-width="3.5" stroke-linecap="round"/><circle cx="67" cy="33" r="7.5" fill="#fff" stroke="#e2e8f0" stroke-width="1"/><rect x="7" y="37" width="48" height="12" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/></svg></span>
     </div>
-    <!-- Normal star — Christmas skin only; a classic gold star
-         (no tail) that blinks / twinkles with glitter sparkles
-         around it. A direct child of the header so it centres on
-         the exact top-centre of the bar, clear of logo and buttons -->
-    <span class="xmas-star" aria-hidden="true"><svg class="xmas-star-main" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="xmasStarGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".55" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M50 4 L62.2 37.6 L97.6 38.1 L69.3 59.3 L79.6 93.4 L50 73 L20.4 93.4 L30.7 59.3 L2.4 38.1 L37.8 37.6 Z" fill="url(#xmasStarGold)" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="52" r="3.2" fill="#fffbeb" opacity=".9"/></svg><span class="glint gl1"></span><span class="glint gl2"></span><span class="glint gl3"></span><span class="glint gl4"></span></span>
+    <!-- Santa sleigh flyby - Christmas skin only; Santa flies in
+         on page open and settles at the top-centre, replacing the
+         old static star -->
+    <span class="xmas-sleigh" aria-hidden="true"><span class="xmas-fly"><svg viewBox="0 0 480 170" fill="none" aria-hidden="true"><defs><linearGradient id="xmasSleighRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f04444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="xmasSleighGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="xmasDeerBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57e46"/><stop offset="1" stop-color="#8a5a2e"/></linearGradient></defs><path class="trail tr1" d="M14 22 L16.4 29.6 L24 32 L16.4 34.4 L14 42 L11.6 34.4 L4 32 L11.6 29.6 Z" fill="#fde68a"/><path class="trail tr2" d="M6 66 L7.8 71.2 L13 73 L7.8 74.8 L6 80 L4.2 74.8 L-1 73 L4.2 71.2 Z" fill="#fffbe6"/><path class="trail tr3" d="M20 104 L22 110 L28 112 L22 114 L20 120 L18 114 L12 112 L18 110 Z" fill="#fde68a"/><path d="M146 54 C 185 68, 218 70, 250 63" stroke="#92400e" stroke-width="2.2"/><path d="M146 54 C 235 76, 322 76, 368 63" stroke="#92400e" stroke-width="2.2"/><g transform="translate(272 60) scale(.92)"><path d="M22 8 L40 24 L47 22" stroke="#8a5a2e" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M14 11 L24 27 L31 26" stroke="#9c6a38" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-22 8 L-38 22 L-45 20" stroke="#8a5a2e" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-14 11 L-22 27 L-29 25" stroke="#9c6a38" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-36 -6 L-47 -13 L-38 3 Z" fill="#8a5a2e"/><ellipse cx="0" cy="0" rx="36" ry="15.5" fill="url(#xmasDeerBody)"/><ellipse cx="2" cy="5" rx="26" ry="9" fill="#c99a63" opacity=".55"/><path d="M26 -8 L44 -26 L56 -20 L38 2 Z" fill="#9c6a38"/><ellipse cx="54" cy="-22" rx="14" ry="8" fill="#a9713d" transform="rotate(-18 54 -22)"/><ellipse cx="66" cy="-17" rx="7.5" ry="5" fill="#b57e46" transform="rotate(-18 66 -17)"/><path d="M46 -28 C42 -38 36 -44 30 -50 M46 -28 C52 -36 58 -40 62 -48 M38 -40 L30 -42 M54 -38 L60 -44" stroke="#6e4520" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="-27" rx="5" ry="2.6" fill="#8a5a2e" transform="rotate(-30 44 -27)"/><circle cx="56" cy="-24" r="1.8" fill="#2b1a0c"/><path d="M14 -13 L22 12" stroke="#b91c1c" stroke-width="5"/><circle cx="19" cy="2" r="3" fill="#fbbf24"/></g><g transform="translate(394 68) scale(1)"><path d="M22 8 L40 24 L47 22" stroke="#8a5a2e" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M14 11 L24 27 L31 26" stroke="#9c6a38" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-22 8 L-38 22 L-45 20" stroke="#8a5a2e" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-14 11 L-22 27 L-29 25" stroke="#9c6a38" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M-36 -6 L-47 -13 L-38 3 Z" fill="#8a5a2e"/><ellipse cx="0" cy="0" rx="36" ry="15.5" fill="url(#xmasDeerBody)"/><ellipse cx="2" cy="5" rx="26" ry="9" fill="#c99a63" opacity=".55"/><path d="M26 -8 L44 -26 L56 -20 L38 2 Z" fill="#9c6a38"/><ellipse cx="54" cy="-22" rx="14" ry="8" fill="#a9713d" transform="rotate(-18 54 -22)"/><ellipse cx="66" cy="-17" rx="7.5" ry="5" fill="#b57e46" transform="rotate(-18 66 -17)"/><circle cx="71" cy="-15" r="5.5" fill="#ef4444" opacity=".35"/><circle cx="71" cy="-15" r="3.4" fill="#ef4444"/><path d="M46 -28 C42 -38 36 -44 30 -50 M46 -28 C52 -36 58 -40 62 -48 M38 -40 L30 -42 M54 -38 L60 -44" stroke="#6e4520" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="-27" rx="5" ry="2.6" fill="#8a5a2e" transform="rotate(-30 44 -27)"/><circle cx="56" cy="-24" r="1.8" fill="#2b1a0c"/><path d="M14 -13 L22 12" stroke="#b91c1c" stroke-width="5"/><circle cx="19" cy="2" r="3" fill="#fbbf24"/></g><path d="M30 48 C32 41 39 39 43 44 L38 52 L30 54 Z" fill="#fbbf24"/><path d="M16 84 C4 70 12 50 30 48 C48 46 58 60 52 76 C48 86 38 92 28 92 C22 92 18 89 16 84 Z" fill="#15803d"/><path d="M58 84 C56 62 64 48 78 48 C92 48 100 62 98 84 Z" fill="#dc2626"/><circle cx="78" cy="38" r="12.5" fill="#f2c49b"/><path d="M66 40 C64 54 70 64 78 64 C86 64 92 54 90 40 C86 48 70 48 66 40 Z" fill="#ffffff"/><circle cx="74" cy="36" r="1.6" fill="#26221f"/><circle cx="83" cy="36" r="1.6" fill="#26221f"/><circle cx="78.5" cy="41" r="2.4" fill="#e89a7a"/><path d="M65 32 C66 20 76 14 88 18 C94 20 96 26 93 31 C84 27 73 27 65 32 Z" fill="#dc2626"/><rect x="63" y="29" width="33" height="7" rx="3.5" fill="#ffffff"/><circle cx="94" cy="20" r="4.6" fill="#ffffff"/><path d="M20 140 L28 100 C30 86 42 78 58 78 L118 78 C138 78 150 90 154 108 L158 140 C158 146 152 149 144 149 L34 149 C26 149 20 146 20 140 Z" fill="url(#xmasSleighRed)"/><path d="M150 96 C162 92 166 80 158 74 C152 70 144 75 147 82" fill="none" stroke="url(#xmasSleighGold)" stroke-width="4.5" stroke-linecap="round"/><path d="M27 98 C40 88 52 84 66 84 L116 84 C132 84 144 92 150 104" fill="none" stroke="#fbbf24" stroke-width="3.5"/><rect x="57" y="76" width="42" height="7" fill="#1f2937"/><rect x="74" y="76" width="9" height="7" fill="#fbbf24"/><circle cx="88" cy="126" r="10" fill="none" stroke="#fbbf24" stroke-width="2.6" opacity=".85"/><path d="M88 116 L88 136 M78 126 L98 126" stroke="#fbbf24" stroke-width="2.2" opacity=".7"/><path d="M94 62 C112 58 128 56 146 54" stroke="#dc2626" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="146" cy="54" r="3.6" fill="#f2c49b"/><path d="M44 140 L52 114 M138 140 L132 114" stroke="#d97706" stroke-width="4.5"/><path d="M8 144 C60 154 128 154 166 144" stroke="url(#xmasSleighGold)" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M166 144 C178 142 184 132 178 124 C174 119 166 121 167 128" stroke="url(#xmasSleighGold)" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg></span></span><span class="glint gl2"></span><span class="glint gl3"></span><span class="glint gl4"></span></span>
     <!-- Happy "2027" — New Year skin only; a party-face emoji + big
          gold numerals bouncing with glitter glints, at the exact
          top-centre of the header (same spot as the Christmas star),
