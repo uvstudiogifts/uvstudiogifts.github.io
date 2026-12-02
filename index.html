@@ -2552,6 +2552,14 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
 .uv-sky .uv-sp.star{ width:12px; height:12px; border-radius:0; background:#fde68a !important; box-shadow:0 0 7px 1px rgba(255,215,0,.8); clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
 </style>
 <noscript><style>.splash{display:none !important}</style></noscript>
+
+<style>
+/* ===== Mobile performance (v15): fixed backgrounds repaint the whole
+   screen on phones — switch them to scroll on small screens ===== */
+@media (max-width:768px){
+  *{background-attachment:scroll !important}
+}
+</style>
 </head>
 <body id="top">
   <!-- Splash screen — Model 5 Glitter Sparkle (MOBILE ONLY):
