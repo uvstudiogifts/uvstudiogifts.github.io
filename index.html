@@ -2750,6 +2750,28 @@ html.skin-anniversary2 .panel::before,
 html.skin-anniversary2 .svc-tile::before{animation:none}
 }
 </style>
+
+<style>
+/* ===== v18: mobile header — hamburger visible + smaller icons (user order 2026-12-03) ===== */
+#deskMenuBtn{display:grid}
+@media (max-width:768px){
+  .appbar .icon-btn{width:40px;height:40px;min-height:40px;border-radius:13px}
+  .appbar .icon-btn svg{width:20px;height:20px}
+  #deskMenuBtn{width:40px;height:40px;min-height:40px;border-radius:13px}
+  #deskMenuBtn svg{width:20px;height:20px}
+  .bar-btns{gap:6px}
+  .appbar .brand-logo{height:46px}
+}
+</style>
+
+<style>
+/* v18b: mobile dropdown panel for #deskNav */
+@media (max-width:1023px){
+  #deskNav{display:none}
+  #deskNav.open{display:flex;position:absolute;top:calc(100% + 8px);right:12px;z-index:60;flex-direction:column;gap:2px;min-width:215px;padding:8px;border-radius:16px;background:linear-gradient(165deg,#341268,#1e0847);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 40px rgba(3,1,10,.55)}
+  #deskNav.open a, #deskNav.open button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;background:transparent;border:0;cursor:pointer}
+}
+</style>
 </head>
 <body id="top">
   <!-- Splash screen — Model 5 Glitter Sparkle (MOBILE ONLY):
