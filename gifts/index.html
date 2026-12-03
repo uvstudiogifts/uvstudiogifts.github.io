@@ -11312,12 +11312,12 @@ window.UV_LOCK_CODES = {
   if (confirmBtn) confirmBtn.addEventListener('click', function(){
     sendOrderAlert();
     if (uvOrderSnd) { try { uvOrderSnd.currentTime = 0; uvOrderSnd.play(); } catch(_){} }
-    var pw = document.getElementById('uvPopWa'); if (pw && window.__uvReceiptWa) pw.href = window.__uvReceiptWa; try { localStorage.setItem('uvThanksV1', JSON.stringify({ wa: window.__uvReceiptWa || '', ts: Date.now() })); } catch(_){} if (thanksPop) thanksPop.hidden = false; });
+    var pw = document.getElementById('uvPopWa'); if (pw && window.__uvReceiptWa) pw.href = window.__uvReceiptWa; var pA = document.getElementById('uvPopPayAdv'), pF = document.getElementById('uvPopPayFull'); var snap = { wa: window.__uvReceiptWa || '', adv: pA ? pA.getAttribute('href') : '', full: pF ? pF.getAttribute('href') : '', fullText: pF ? pF.textContent : '', ts: Date.now() }; try { localStorage.setItem('uvThanksV1', JSON.stringify(snap)); } catch(_){} cart = {}; save(); renderBadge(); renderCart(); if (pA && snap.adv) pA.href = snap.adv; if (pF && snap.full) { pF.href = snap.full; if (snap.fullText) pF.textContent = snap.fullText; } if (pw && snap.wa) pw.href = snap.wa; if (thanksPop) thanksPop.hidden = false; });
   var popClose = document.getElementById('uvPopClose');
   if (popClose) popClose.addEventListener('click', function(){ if (thanksPop) thanksPop.hidden = true; try { localStorage.removeItem('uvThanksV1'); } catch(_){} });
   if (thanksPop) thanksPop.addEventListener('click', function(e){ if (e.target === thanksPop) { thanksPop.hidden = true; try { localStorage.removeItem('uvThanksV1'); } catch(_){} } });
   var popWa = document.getElementById('uvPopWa');
-  if (popWa) popWa.addEventListener('click', function(){ if (window.__uvReceiptWa) popWa.href = window.__uvReceiptWa; else if (window.__uvOrderWa) popWa.href = window.__uvOrderWa; else { var w = document.getElementById('uvWaOrder'); if (w) popWa.href = w.href; } });
+  if (popWa) popWa.addEventListener('click', function(){ var snapWa = null; try { snapWa = JSON.parse(localStorage.getItem('uvThanksV1') || 'null'); } catch(_){} if (snapWa && snapWa.wa) popWa.href = snapWa.wa; else if (window.__uvReceiptWa) popWa.href = window.__uvReceiptWa; else if (window.__uvOrderWa) popWa.href = window.__uvOrderWa; else { var w = document.getElementById('uvWaOrder'); if (w) popWa.href = w.href; } });
   
   /* Favourite hearts on product photos (user order 2026-12-03) */
   var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
@@ -11331,8 +11331,8 @@ window.UV_LOCK_CODES = {
   var uvHeartObs = new MutationObserver(function(){ if (window.__uvHeartPend) return; window.__uvHeartPend = true; requestAnimationFrame(function(){ window.__uvHeartPend = false; ensureHearts(); }); });
   if (document.body) uvHeartObs.observe(document.body, { childList: true, subtree: true });
   ensureHearts();
-  /* Thank-You popup stays open until the customer closes it (user order 2026-12-03) */ try { var uvSnap = JSON.parse(localStorage.getItem('uvThanksV1') || 'null'); if (uvSnap && thanksPop) { thanksPop.hidden = false; var pw2 = document.getElementById('uvPopWa'); if (pw2 && uvSnap.wa) pw2.href = uvSnap.wa; } } catch(_){}
   renderBadge(); renderCart(); renderFavs();
+  /* Thank-You popup stays open until the customer closes it (user order 2026-12-03) */ try { var uvSnap = JSON.parse(localStorage.getItem('uvThanksV1') || 'null'); if (uvSnap && thanksPop) { thanksPop.hidden = false; var pw2 = document.getElementById('uvPopWa'); if (pw2 && uvSnap.wa) pw2.href = uvSnap.wa; var pa2 = document.getElementById('uvPopPayAdv'); if (pa2 && uvSnap.adv) pa2.href = uvSnap.adv; var pf2 = document.getElementById('uvPopPayFull'); if (pf2 && uvSnap.full) { pf2.href = uvSnap.full; if (uvSnap.fullText) pf2.textContent = uvSnap.fullText; } } } catch(_){}
 })();
 </script>
 </body>
