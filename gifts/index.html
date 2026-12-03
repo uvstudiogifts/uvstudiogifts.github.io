@@ -11048,6 +11048,23 @@ window.UV_LOCK_CODES = {
       }
     }).observe(mfView, { attributes: true, attributeFilter: ["hidden"] });
   }
+  /* Auto re-lock on camera close (user, 2026-12-04): when the AR camera
+     overlay closes (Close button, Escape, Back, or a failed start), the
+     unlock clears too \u2014 so reopening the camera always asks for the
+     password again. hideAROverlay() removes the "open" class and sets
+     aria-hidden="true"; watch for that transition. */
+  var arOv = document.getElementById("arOverlay");
+  if (arOv && window.MutationObserver){
+    var arWasOpen = false;
+    new MutationObserver(function(){
+      var openNow = arOv.classList.contains("open");
+      if (openNow) arWasOpen = true;
+      else if (arWasOpen){
+        arWasOpen = false;
+        try { sessionStorage.removeItem("uvMagicUnlocked"); sessionStorage.removeItem("uvMagicDemo"); } catch (e) {}
+      }
+    }).observe(arOv, { attributes: true, attributeFilter: ["class", "aria-hidden"] });
+  }
   renderState();
 })();
 </script>
