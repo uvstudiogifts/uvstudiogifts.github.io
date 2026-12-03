@@ -4260,7 +4260,6 @@ html.skin-anniversary2 .gift-card::before{animation:none}
       <div class="mf-step"><span class="n">3</span><span><b>Photo video-va play aagum</b> — phone-a move panna video-um photo oda sethu move aagum!</span></div>
     </div>
     <p class="mf-note" id="uvLockNote">🔒 <b>Customer frame?</b> Press Start Magic Camera and you will be asked for your password (mobile number) — the camera opens only with the correct password.</p>
-    <div id="uvLockState" hidden><span id="uvLockNames"></span><button id="uvLockClear" type="button">Lock</button></div>
     <button class="btn mf-start" id="btnMagicStart" type="button">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
       Start Magic Camera
@@ -11037,6 +11036,18 @@ window.UV_LOCK_CODES = {
     try { sessionStorage.removeItem("uvMagicUnlocked"); sessionStorage.removeItem("uvMagicDemo"); } catch (e) {}
     renderState();
   });
+  /* Auto re-lock (user, 2026-12-03): no manual Lock button \u2014 leaving
+     the Magic Frame view clears the unlock (and Demo), so the password
+     is asked on every entry, like the E-Album. Views toggle via the
+     hidden attribute in applyView, so watch it. */
+  var mfView = document.getElementById("magicFrameView");
+  if (mfView && window.MutationObserver){
+    new MutationObserver(function(){
+      if (mfView.hidden){
+        try { sessionStorage.removeItem("uvMagicUnlocked"); sessionStorage.removeItem("uvMagicDemo"); } catch (e) {}
+      }
+    }).observe(mfView, { attributes: true, attributeFilter: ["hidden"] });
+  }
   renderState();
 })();
 </script>
