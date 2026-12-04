@@ -5245,9 +5245,9 @@ html.skin-anniversary2 .gift-card::before{animation:none}
         <span class="gv-live-badge" id="gvLiveBadge" hidden>&#128994; LIVE</span>
       </div>
       <form id="gvForm" autocomplete="off" novalidate>
-        <p class="gv-instruct">Indha offer-ku enna proof venum nu offer creative-la ye sollirupaanga (eg: page follow panni screenshot, illa vera task) — andha proof-a inga upload pannunga. Winner random-a select aavaanga!</p>
+        <p class="gv-instruct">The offer creative explains what proof is needed for this offer (for example: a screenshot of following our page, or another task) — upload that proof here. You can select multiple photos. The winner is selected at random!</p>
         <div class="gv-fld">
-          <label for="gvName">Unga Peru (Name) *</label>
+          <label for="gvName">Your Name *</label>
           <input type="text" id="gvName" placeholder="Eg: Mano Kumar" autocomplete="name" />
         </div>
         <div class="gv-fld">
@@ -5257,11 +5257,11 @@ html.skin-anniversary2 .gift-card::before{animation:none}
         <div class="gv-fld">
           <label id="gvShotLabel">Proof Upload — Image / Video</label>
           <div class="gv-file-row">
-            <label class="btn ghost gv-file-btn" for="gvShot">&#128206; Select Proof</label>
+            <label class="btn ghost gv-file-btn" for="gvShot">&#128206; Select Proof Photos</label>
             <img class="gv-preview" id="gvPreview" alt="Selected proof image preview" hidden / decoding="async">
             <video class="gv-preview gv-preview-vid" id="gvPreviewVid" controls playsinline preload="metadata" hidden></video>
           </div>
-          <input type="file" id="gvShot" accept="image/*,video/*" hidden aria-labelledby="gvShotLabel" />
+          <input type="file" id="gvShot" accept="image/*,video/*" multiple hidden aria-labelledby="gvShotLabel" />
           <p class="gv-file-name" id="gvFileName"></p>
         </div>
         <p class="gv-error" id="gvError" role="alert" hidden></p>
@@ -5275,8 +5275,8 @@ html.skin-anniversary2 .gift-card::before{animation:none}
           <span class="gv-ref-note">keep this for the winner announcement</span>
         </div>
         <div class="gv-tg-box" id="gvTelegramBox" hidden>
-          <p class="gv-tg-note">Send your video proof to the <b>UV Studio Telegram bot</b> using the button below — it will carry your Entry Ref, so we can match your entry easily.</p>
-          <a class="btn gv-tg-btn" id="gvTelegramBtn" href="#" target="_blank" rel="noopener">&#128228; Send Video Proof on Telegram</a>
+          <p class="gv-tg-note">Send your proof to the <b>UV Studio Telegram bot</b> using the button below — it will carry your Entry Ref, so we can match your entry easily.</p>
+          <a class="btn gv-tg-btn" id="gvTelegramBtn" href="#" target="_blank" rel="noopener">&#128228; Send Proof on Telegram</a>
         </div>
         <p class="gv-success-demo" id="gvSuccessDemo" hidden>&#9888;&#65039; DEMO MODE — Firebase is not connected, so this entry is saved only on this phone; it is not added to the real contest list.</p>
         <button class="btn" type="button" data-close-giveaway>Super! Close</button>
@@ -7898,6 +7898,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   if (!view.hidden) loadOffers();
 })();
 </script>
+<script>window.UV_GIVEAWAY_ALERT_URL = 'https://script.google.com/macros/s/AKfycbzLlyrsIJsjOQAlLB4N5feFHVzqlNJMRXDNqu1HRr3G9E6AxZiyYFwVqOO3GU3W_6K8Uw/exec';</script>
 <script>
 /* ================================================================
    GIVEAWAY CONTEST — ENTRY FORM + PUBLIC PARTICIPANTS (2026-11-28)
@@ -8012,6 +8013,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
 
   var currentOffer = { id: "", title: "" };
   var shotFile = null;
+  var shotFiles = [];
   var shotKind = ""; /* "" | "image" | "video" */
 
   var mode = "connecting"; /* connecting | live | demo */
@@ -8367,8 +8369,8 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       var ms = document.createElement("span");
       ms.className = "gv-masked";
       var dt = "";
-      try { dt = new Date(w.ts || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); } catch (e) {}
-      ms.textContent = (w.ref ? w.ref + " • " : "") + (w.masked || "") + (dt ? " • " + dt : "");
+      try { dt = new Date(w.ts || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) {}
+      ms.textContent = (w.ref ? w.ref + " • " : "") + (w.masked || "") + (dt ? " • Won on " + dt : "");
       li.appendChild(ms);
       block.winListEl.appendChild(li);
     });
@@ -8433,7 +8435,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     wul.className = "gv-list";
     var wempty = document.createElement("p");
     wempty.className = "gv-empty";
-    wempty.textContent = "Innum winners illa - draw panna apram inga varuvanga 🏆";
+    wempty.textContent = "No winners yet — winners will appear here after the draw 🏆";
     winWrap.appendChild(wul); winWrap.appendChild(wempty);
     if (block.emptyEl && block.emptyEl.nextSibling) root.insertBefore(winWrap, block.emptyEl.nextSibling);
     else root.appendChild(winWrap);
@@ -8461,7 +8463,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     block.showTab = showTab;
     function refreshOwner(){
       var un = ownerUnlocked();
-      oBtn.textContent = un ? "🔓 Owner Mode" : "🔒 Owner Draw";
+      oBtn.textContent = un ? "🔓 Admin Mode" : "🔒 Admin Winner Pick";
       pBtn.hidden = !un;
       rBtn.hidden = !(un && block.showingWinners);
     }
@@ -8474,7 +8476,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     });
     pBtn.addEventListener("click", function(){ gvOpenDraw(offerId); });
     rBtn.addEventListener("click", function(){
-      if (window.confirm("Winners list reset pannava?")) resetWinners(offerId);
+      if (window.confirm("Reset the winners list for this contest?")) resetWinners(offerId);
     });
     refreshOwner();
     subscribeWinners(offerId);
@@ -8485,7 +8487,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (!gateEl) {
       gateEl = document.createElement("div");
       gateEl.className = "gv-modal";
-      gateEl.innerHTML = '<div class="gv-modal-card"><div class="gv-modal-title">🔒 Owner Draw</div><p class="gv-modal-sub">Owner password podunga - owner mattum dhaan winner pick panna mudiyum.</p><input type="password" class="gv-pass" placeholder="Owner password" autocomplete="off" /><div class="gv-err"></div><div class="gv-modal-btns"><button type="button" class="gv-btn ghost" data-x="1">Cancel</button><button type="button" class="gv-btn gold" data-u="1">Unlock</button></div></div>';
+      gateEl.innerHTML = '<div class="gv-modal-card"><div class="gv-modal-title">🔒 Admin Winner Pick</div><p class="gv-modal-sub">Only Authorized admin allowed</p><input type="password" class="gv-pass" placeholder="Admin password" autocomplete="off" /><div class="gv-err"></div><div class="gv-modal-btns"><button type="button" class="gv-btn ghost" data-x="1">Cancel</button><button type="button" class="gv-btn gold" data-u="1">Unlock</button></div></div>';
       document.body.appendChild(gateEl);
       gateEl.querySelector("[data-x]").addEventListener("click", function(){ gateEl.hidden = true; });
       gateEl.addEventListener("click", function(e){ if (e.target === gateEl) gateEl.hidden = true; });
@@ -8497,7 +8499,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     setTimeout(function(){ try { inp.focus(); } catch (e) {} }, 60);
     gateEl.querySelector("[data-u]").onclick = function(){
       var pw = inp.value || "";
-      function fail(){ err.textContent = "Password sari illa - try again."; }
+      function fail(){ err.textContent = "Incorrect password — try again."; }
       if (window.crypto && crypto.subtle && window.TextEncoder) {
         crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function(buf){
           var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
@@ -8531,7 +8533,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       drawEl = document.createElement("div");
       drawEl.className = "gv-modal";
       drawEl.id = "gvDrawModal";
-      drawEl.innerHTML = '<div class="gv-modal-card"><div class="gv-modal-title" data-t="1"></div><div class="gv-shuffle" data-n="1">Ready-a?</div><div class="gv-winmeta" data-m="1"></div><div class="gv-modal-btns" data-b="1" style="display:none;"><button type="button" class="gv-btn gold" data-s="1">💾 Save Winner</button><button type="button" class="gv-btn ghost" data-a="1">🔁 Draw Again</button><button type="button" class="gv-btn ghost" data-x="1">Close</button></div></div>';
+      drawEl.innerHTML = '<div class="gv-modal-card"><div class="gv-modal-title" data-t="1"></div><div class="gv-shuffle" data-n="1">Ready?</div><div class="gv-winmeta" data-m="1"></div><div class="gv-modal-btns" data-b="1" style="display:none;"><button type="button" class="gv-btn gold" data-s="1">💾 Save Winner</button><button type="button" class="gv-btn ghost" data-a="1">🔁 Draw Again</button><button type="button" class="gv-btn ghost" data-x="1">Close</button></div></div>';
       document.body.appendChild(drawEl);
       drawEl.querySelector("[data-x]").addEventListener("click", function(){ drawEl.hidden = true; });
       drawEl.querySelector("[data-a]").addEventListener("click", function(){ if (drawState) gvRunShuffle(); });
@@ -8544,8 +8546,8 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     drawState = { offerId: offerId, pool: drawPool(offerId), winner: null, saved: false };
     drawEl.hidden = false;
     if (!drawState.pool.length) {
-      drawEl.querySelector("[data-n]").textContent = "Eligible participants illa";
-      drawEl.querySelector("[data-m]").textContent = "List empty, illa ella perum already win pannitanga.";
+      drawEl.querySelector("[data-n]").textContent = "No eligible participants";
+      drawEl.querySelector("[data-m]").textContent = "The list is empty, or everyone has already won.";
       drawEl.querySelector("[data-b]").style.display = "none";
       return;
     }
@@ -8652,6 +8654,39 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (window.UVNav && UVNav.viewOpened) UVNav.viewOpened("giveawayView");
   }
 
+  /* ---------- Giveaway entry alert (2026-12-04) ----------
+     On a LIVE entry, POST the entry + all proof photos to the
+     owner's alert relay (Apps Script), which forwards them to
+     Telegram + email. No-op until UV_GIVEAWAY_ALERT_URL is set. */
+  function gvSendEntryAlert(){
+    try {
+      var url = window.UV_GIVEAWAY_ALERT_URL || "";
+      if (!url || !entry) return;
+      var payload = {
+        type: "giveaway-entry",
+        offerId: entry.offerId || "",
+        offerTitle: entry.offerTitle || "",
+        name: entry.name || "",
+        phone: entry.whatsapp || "",
+        ref: entry.ref || (refValue ? refValue.textContent : "") || ""
+      };
+      var send = function(proofs){
+        if (proofs && proofs.length) payload.proofs = proofs;
+        try {
+          fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+        } catch (e) {}
+      };
+      var imgs = (shotFiles || []).filter(function(f){ return /^image\//.test(f.type); }).slice(0, 5);
+      if (imgs.length && typeof compressShot === "function") {
+        Promise.all(imgs.map(function(f){
+          return compressShot(f).then(function(d){ return d; }, function(){ return ""; });
+        })).then(function(list){
+          send(list.filter(function(x){ return !!x; }));
+        }, function(){ send(null); });
+      } else send(null);
+    } catch (e) {}
+  }
+
   /* ---------- Entry form popup — open / close (UVNav pattern) ---------- */
   function openDirect(){
     modal.classList.add("open");
@@ -8708,6 +8743,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   /* ---------- Proof pick + preview — image OR video ---------- */
   fileIn.addEventListener("change", function(){
     var f = (fileIn.files && fileIn.files[0]) || null;
+    shotFiles = fileIn.files ? Array.prototype.slice.call(fileIn.files, 0, 5) : [];
     shotFile = null; shotKind = "";
     preview.hidden = true;
     previewVid.hidden = true;
@@ -8721,13 +8757,13 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       shotFile = f; shotKind = "video";
       previewVid.src = URL.createObjectURL(f);
       previewVid.hidden = false;
-      fileNameEl.textContent = f.name;
+      fileNameEl.textContent = f.name + (shotFiles.length > 1 ? "  (+" + (shotFiles.length - 1) + " more)" : "");
       errEl.hidden = true;
     } else if (/^image\//.test(f.type)){
       shotFile = f; shotKind = "image";
       preview.src = URL.createObjectURL(f);
       preview.hidden = false;
-      fileNameEl.textContent = f.name;
+      fileNameEl.textContent = f.name + (shotFiles.length > 1 ? "  (+" + (shotFiles.length - 1) + " more)" : "");
       errEl.hidden = true;
     } else {
       fileIn.value = "";
@@ -8860,6 +8896,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       });
       var decided = false; /* the visible outcome has been chosen */
       function liveSuccess(){
+        gvSendEntryAlert();
         mode = "live";
         reflectMode();
         /* This entry IS saved for real — drop any local-only
