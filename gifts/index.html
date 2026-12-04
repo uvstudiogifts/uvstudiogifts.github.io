@@ -8672,15 +8672,17 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
         phone: entry.whatsapp || "",
         ref: entry.ref || (refValue ? refValue.textContent : "") || ""
       };
-      var send = function(p){
+      var send = function(p, keepAlive){
         try {
-          fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(p) });
+          var opts = { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(p) };
+          if (keepAlive) opts.keepalive = true;
+          fetch(url, opts);
         } catch (e) {}
       };
       /* Stage 1: the text alert goes IMMEDIATELY - it must never
          wait for (or be lost by) photo compression, or by the
          page being closed right after submit. */
-      send(payload);
+      send(payload, true);
       /* Stage 2: the proof photos follow as their own alert as
          soon as compression finishes. */
       var imgs = (shotFiles || []).filter(function(f){ return /^image\//.test(f.type); }).slice(0, 5);
@@ -8693,7 +8695,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
             var p2 = {};
             for (var k in payload) p2[k] = payload[k];
             p2.proofs = proofs;
-            send(p2);
+            send(p2, false);
           }
         }, function(){});
       }
