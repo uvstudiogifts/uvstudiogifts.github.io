@@ -9523,7 +9523,7 @@ s0.parentNode.insertBefore(s1,s0);
      beside a photo frame on a slim stand, Chinnu holding a small
      cake; Diya speaks the fixed general birthday line):
        1. the scene — the uploaded photo drawn COVER-FIT into the
-          frame's inner rectangle (308,643)-(493,902), so it fills
+          frame's inner rectangle (308,638)-(488,893), so it fills
           the frame exactly, plus the LUXURY LOWER-THIRD name plaque
           at the bottom: rounded deep-purple plaque (x 124-644,
           y 968-1110), thin gold border, letterspaced gold
@@ -9547,7 +9547,7 @@ s0.parentNode.insertBefore(s1,s0);
 
     var W = 768, H = 1152;
     /* the stand frame's inner rectangle in the 768x1152 clip */
-    var FRAME = { x: 308, y: 643, w: 493 - 308, h: 902 - 643 };
+    var FRAME = { x: 308, y: 638, w: 488 - 308, h: 893 - 638 }; /* pixel-measured 2026-12-04 to the stand frame wood inner face (old rect started 5px low leaving a light gap at the top, and ran 5-10px over the wood at right/bottom) */
     /* the luxury lower-third plaque in the same space */
     var PLAQUE = { x: 124, y: 968, w: 644 - 124, h: 1110 - 968, r: 30 };
     var END_MS = 2400, FADE_MS = 350;
@@ -9968,7 +9968,7 @@ s0.parentNode.insertBefore(s1,s0);
     if(!cv || !uploadBtn || !fileInput || !dlBtn) return;
     var ctx = cv.getContext("2d");
     var BW = 1024, BH = 1536;
-    var QUAD = [ {x:182,y:650}, {x:514,y:644}, {x:518,y:1288}, {x:186,y:1294} ]; /* TL TR BR BL */
+    var QUAD = [ {x:178,y:644}, {x:491,y:654}, {x:517,y:1284}, {x:199,y:1300} ]; /* TL TR BR BL — pixel-measured 2026-12-04 to the frame flat-face boundary lines (the opening is a true trapezoid: edges slant ~20px over its height; the photo must cover the inner bevel fully or a light gap strip shows) */
     /* "Select Diya": two base-photo slots, SAME frame inner quad for
        both — only the Diya figure changes. Diya 1 is the locked
        chudi base; Diya 2 is the jean-look base, dropped into
