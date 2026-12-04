@@ -950,6 +950,7 @@
   .offer-card.offer-disabled{filter:grayscale(1);opacity:.55}
   .offer-card.offer-disabled .offer-actions,
   .offer-card.offer-disabled .offer-actions *{pointer-events:none !important}
+  .offer-card.offer-disabled .offer-actions .gv-view-btn{pointer-events:auto !important}
   .offer-note{font-size:13px;color:var(--ink-dim);margin:16px 0 0;text-align:center}
 
   /* ---------- Offer Zone FESTIVE UPGRADE + Giveaway system
@@ -1048,8 +1049,17 @@
   .gv-name{flex:1;min-width:0;font-weight:800;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gv-masked{flex:none;font-size:12.5px;font-weight:700;letter-spacing:.5px;color:var(--ink-dim)}
   .gv-sample-tag{flex:none;font-size:9.5px;font-weight:900;letter-spacing:1px;color:#3b2503;background:#fbbf24;border-radius:6px;padding:3px 6px}
+  .gv-del{flex:none;display:none;border:1px solid rgba(248,113,113,.55);background:rgba(248,113,113,.13);color:#fca5a5;border-radius:9px;padding:5px 9px;font-size:12px;font-weight:800;cursor:pointer}
+  .gv-admin .gv-del{display:inline-block}
   .gv-empty{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
   .gv-empty[hidden]{display:none}
+  .gv-winstrip{margin-top:12px;border:1px solid rgba(245,158,11,.55);background:linear-gradient(150deg,rgba(245,158,11,.16),rgba(249,115,22,.08));border-radius:14px;padding:10px 12px}
+  .gv-winstrip[hidden]{display:none}
+  .gv-winstrip-title{font-family:'Fredoka',sans-serif;font-weight:700;font-size:14.5px;color:#fcd34d}
+  .gv-winstrip .gv-list{max-height:none;overflow:visible;margin-top:8px}
+  .gv-wincol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .gv-wincol .gv-name{flex:none;white-space:normal}
+  .gv-winsub{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--ink-dim);line-height:1.45;word-break:break-word}
 
   /* Giveaway entry form popup */
   .gv-head{
@@ -5265,6 +5275,7 @@ html.skin-anniversary2 .gift-card::before{animation:none}
           <input type="file" id="gvShot" accept="image/*,video/*" multiple hidden aria-labelledby="gvShotLabel" />
           <p class="gv-file-hint">You can select multi images at once</p>
           <p class="gv-file-name" id="gvFileName"></p>
+          <p class="gv-proof-note" id="gvProofNote" hidden style="color:#fcd34d;font-weight:700;font-size:12.5px;margin:6px 0 0;">&#128206; Proof is compulsory for this contest — attach your photo or video to submit.</p>
         </div>
         <p class="gv-error" id="gvError" role="alert" hidden></p>
         <button class="btn gv-submit" id="gvSubmit" type="submit">&#127881; Submit Entry</button>
@@ -7773,11 +7784,13 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       if (typeof o.validTo === "string" && o.validTo) cBody.appendChild(el("p", "offer-valid", "Valid till " + fmtDay(o.validTo)));
       var cActions = el("div", "offer-actions");
       if (type === "giveaway"){
-        var cPart = el("button", "btn", "\uD83C\uDF89 Participate");
+        var cPart = el("button", "btn", isDisabled ? "\uD83C\uDFC6 View Winners" : "\uD83C\uDF89 Participate");
         cPart.type = "button";
-        if (!isDisabled) cPart.setAttribute("data-gv-open", "1");
+        cPart.setAttribute("data-gv-open", "1");
+        if (isDisabled){ cPart.classList.add("gv-view-btn"); cPart.setAttribute("data-gv-viewonly", "1"); }
         cPart.setAttribute("data-gv-id", (typeof o.id === "string" && o.id) ? o.id : "giveaway");
         cPart.setAttribute("data-gv-title", title);
+        cPart.setAttribute("data-gv-proof", o.proofRequired ? "1" : "0");
         cActions.appendChild(cPart);
       } else {
         cActions.appendChild(waBtn("Order on WhatsApp",
@@ -7816,11 +7829,13 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
          WhatsApp order — the GIVEAWAY script at the end of this
          file owns the form, the Firebase writes and the
          Participants list below. */
-      var partBtn = el("button", "btn", "\uD83C\uDF89 Participate");
+      var partBtn = el("button", "btn", isDisabled ? "\uD83C\uDFC6 View Winners" : "\uD83C\uDF89 Participate");
       partBtn.type = "button";
-      if (!isDisabled) partBtn.setAttribute("data-gv-open", "1");
+      partBtn.setAttribute("data-gv-open", "1");
+      if (isDisabled){ partBtn.classList.add("gv-view-btn"); partBtn.setAttribute("data-gv-viewonly", "1"); }
       partBtn.setAttribute("data-gv-id", (typeof o.id === "string" && o.id) ? o.id : "giveaway");
       partBtn.setAttribute("data-gv-title", title);
+      partBtn.setAttribute("data-gv-proof", o.proofRequired ? "1" : "0");
       actions.appendChild(partBtn);
     } else if (type === "scratch"){
       var play = el("button", "btn", "Play Scratch & Win");
@@ -8016,6 +8031,14 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   var currentOffer = { id: "", title: "" };
   var shotFile = null;
   var shotFiles = [];
+  var gvBusy = false;
+  function proofRequiredNow(){ return !!(currentOffer && currentOffer.proofRequired); }
+  function refreshProofGate(){
+    var note = document.getElementById("gvProofNote");
+    if (note) note.hidden = !proofRequiredNow();
+    if (!submitBtn) return;
+    submitBtn.disabled = gvBusy || (proofRequiredNow() && !shotFiles.length);
+  }
   var shotKind = ""; /* "" | "image" | "video" */
 
   var mode = "connecting"; /* connecting | live | demo */
@@ -8174,7 +8197,30 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     ms.className = "gv-masked";
     ms.textContent = it.masked || "";
     li.appendChild(ms);
+    if (!it.sample){
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "gv-del";
+      del.textContent = "\uD83D\uDDD1 Delete";
+      del.setAttribute("data-ref", it.ref || "");
+      del.setAttribute("data-name", it.name || "");
+      li.appendChild(del);
+    }
     return li;
+  }
+  function gvDeleteParticipant(offerId, ref, name){
+    if (!ownerUnlocked() || !ref) return;
+    if (!window.confirm("Delete participant " + (name || "") + " (" + ref + ")? This cannot be undone.")) return;
+    var arr = demoEntries[offerId];
+    if (arr) demoEntries[offerId] = arr.filter(function(x){ return x.ref !== ref; });
+    if (mode !== "live") { renderDemo(offerId); return; }
+    var b = blocks[offerId];
+    if (b) renderList(b, mergedWithDemo(offerId, lastItems[offerId] || []).filter(function(x){ return x.ref !== ref; }));
+    ensureDb().then(function(db){
+      return db.collection("giveawayParticipants").doc(ref).delete();
+    }).catch(function(){
+      window.alert("Delete failed — Firestore rules-la giveawayParticipants-ku delete permission venum. Rules update panni publish pannunga.");
+    });
   }
   function renderList(block, items){
     block.listEl.innerHTML = "";
@@ -8320,6 +8366,10 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       emptyEl: partsEl.querySelector(".gv-empty"),
       demoEl: partsEl.querySelector(".gv-demo-note")
     };
+    blocks[offerId].listEl.addEventListener("click", function(e){
+      var db = e.target && e.target.closest ? e.target.closest(".gv-del") : null;
+      if (db) gvDeleteParticipant(offerId, db.getAttribute("data-ref") || "", db.getAttribute("data-name") || "");
+    });
     if (mode === "demo") renderDemo(offerId);
     else if (lastItems[offerId]) renderList(blocks[offerId], mergedWithDemo(offerId, lastItems[offerId]));
     subscribe(offerId);
@@ -8343,53 +8393,102 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   function localWinners(offerId){
     try { return JSON.parse(localStorage.getItem("uvWinners_" + offerId) || "[]"); } catch (e) { return []; }
   }
+  var remoteWinnersAll = [];
+  function localWinnersAll(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf("uvWinners_") === 0){
+          var oid = k.slice(10);
+          JSON.parse(localStorage.getItem(k) || "[]").forEach(function(w){ if (w && !w.offerId) w.offerId = oid; out.push(w); });
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
   function allWinners(block){
     var seen = {}, out = [];
-    function push(w){ var k = (w.ref || "") + "|" + (w.name || ""); if (seen[k]) return; seen[k] = 1; out.push(w); }
-    (block.remoteWinners || []).forEach(push);
-    localWinners(block.offerId).forEach(push);
-    out.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+    function push(w){ if (!w) return; var k = (w.offerId || "") + "|" + (w.ref || "") + "|" + (w.name || ""); if (seen[k]) return; seen[k] = 1; out.push(w); }
+    remoteWinnersAll.forEach(push);
+    localWinnersAll().forEach(push);
+    out.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
     return out;
+  }
+  function offerTitleOf(w){
+    if (w.offerTitle) return w.offerTitle;
+    try {
+      var b = grid.querySelector('[data-gv-id="' + w.offerId + '"]');
+      if (b) return b.getAttribute("data-gv-title") || "";
+    } catch (e) {}
+    return "";
   }
   function renderWinners(offerId){
     var block = blocks[offerId];
     if (!block || !block.winListEl) return;
     var wins = allWinners(block);
-    block.winnersCache = wins;
+    var mine = wins.filter(function(w){ return (w.offerId || offerId) === offerId; });
+    block.winnersCache = mine;
     block.tW.textContent = "🏆 Winners" + (wins.length ? " (" + wins.length + ")" : "");
     block.winListEl.innerHTML = "";
-    wins.forEach(function(w, idx){
+    wins.forEach(function(w){
       var li = document.createElement("li");
       li.className = "gv-item";
       var ava = document.createElement("span");
       ava.className = "gv-ava"; ava.textContent = "🏆";
       ava.style.background = "linear-gradient(145deg,#f59e0b,#f97316)";
       li.appendChild(ava);
+      var col = document.createElement("span");
+      col.className = "gv-wincol";
       var nm = document.createElement("span");
       nm.className = "gv-name"; nm.textContent = w.name || "Winner";
-      li.appendChild(nm);
+      col.appendChild(nm);
       var ms = document.createElement("span");
-      ms.className = "gv-masked";
+      ms.className = "gv-winsub";
       var dt = "";
       try { dt = new Date(w.ts || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); } catch (e) {}
-      ms.textContent = (w.ref ? w.ref + " • " : "") + (w.masked || "") + (dt ? " • Won on " + dt : "");
-      li.appendChild(ms);
+      var ttl = offerTitleOf(w);
+      ms.textContent = (ttl ? ttl + " • " : "") + (w.ref ? w.ref + " • " : "") + (w.masked || "") + (dt ? " • Won on " + dt : "");
+      col.appendChild(ms);
+      li.appendChild(col);
       block.winListEl.appendChild(li);
     });
     block.winEmptyEl.hidden = wins.length > 0;
+    if (block.stripEl && block.stripListEl) {
+      block.stripListEl.innerHTML = "";
+      mine.forEach(function(w){
+        var li = document.createElement("li");
+        li.className = "gv-item";
+        var ava = document.createElement("span");
+        ava.className = "gv-ava"; ava.textContent = "🏆";
+        ava.style.background = "linear-gradient(145deg,#f59e0b,#f97316)";
+        li.appendChild(ava);
+        var nm = document.createElement("span");
+        nm.className = "gv-name"; nm.textContent = w.name || "Winner";
+        li.appendChild(nm);
+        var ms = document.createElement("span");
+        ms.className = "gv-masked";
+        ms.textContent = (w.ref ? w.ref + " • " : "") + (w.masked || "");
+        li.appendChild(ms);
+        block.stripListEl.appendChild(li);
+      });
+      if (block.stripTitleEl) block.stripTitleEl.textContent = mine.length > 1 ? "🏆 Winners" : "🏆 Winner";
+      block.stripEl.hidden = !(mine.length > 0 && !block.showingWinners);
+    }
+    if (block.refreshOwner) block.refreshOwner();
   }
   function subscribeWinners(offerId){
-    if (winSubscribed[offerId]) return;
-    winSubscribed[offerId] = true;
+    if (winSubscribed.__all) { renderWinners(offerId); return; }
+    winSubscribed.__all = true;
     var to = new Promise(function(res){ setTimeout(function(){ res(null); }, 9000); });
     Promise.race([ensureDb(), to]).then(function(db){
       if (!db) return;
-      db.collection("giveawayWinners").where("offerId", "==", offerId)
+      db.collection("giveawayWinners")
         .onSnapshot(function(snap){
           var arr = [];
           snap.forEach(function(d){ arr.push(d.data()); });
-          var block = blocks[offerId];
-          if (block) { block.remoteWinners = arr; renderWinners(offerId); }
+          remoteWinnersAll = arr;
+          for (var oid in blocks) renderWinners(oid);
         }, function(){});
     }).catch(function(){});
   }
@@ -8441,6 +8540,15 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     winWrap.appendChild(wul); winWrap.appendChild(wempty);
     if (block.emptyEl && block.emptyEl.nextSibling) root.insertBefore(winWrap, block.emptyEl.nextSibling);
     else root.appendChild(winWrap);
+    var strip = document.createElement("div");
+    strip.className = "gv-winstrip"; strip.hidden = true;
+    var stripTitle = document.createElement("div");
+    stripTitle.className = "gv-winstrip-title"; stripTitle.textContent = "🏆 Winner";
+    var stripList = document.createElement("ul");
+    stripList.className = "gv-list";
+    strip.appendChild(stripTitle); strip.appendChild(stripList);
+    root.insertBefore(strip, block.listEl.nextSibling);
+    block.stripEl = strip; block.stripListEl = stripList; block.stripTitleEl = stripTitle;
     var owner = document.createElement("div");
     owner.className = "gv-owner";
     var oBtn = document.createElement("button");
@@ -8460,13 +8568,16 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       block.listEl.hidden = winners;
       if (block.emptyEl) block.emptyEl.hidden = winners || block.listEl.children.length > 0;
       winWrap.hidden = !winners;
+      strip.hidden = winners || !(block.winnersCache && block.winnersCache.length > 0);
       rBtn.hidden = !(winners && ownerUnlocked());
     }
     block.showTab = showTab;
     function refreshOwner(){
       var un = ownerUnlocked();
-      oBtn.textContent = un ? "🔓 Admin Mode" : "🔒 Admin Winner Pick";
-      pBtn.hidden = !un;
+      root.classList.toggle("gv-admin", un);
+      var hasWin = (block.winnersCache || []).length > 0;
+      oBtn.textContent = un ? (hasWin ? "🔓 Admin Mode — 🏆 Winner Selected" : "🔓 Admin Mode") : "🔒 Admin Winner Pick";
+      pBtn.hidden = !(un && !hasWin);
       rBtn.hidden = !(un && block.showingWinners);
     }
     block.refreshOwner = refreshOwner;
@@ -8531,6 +8642,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   function gvOpenDraw(offerId){
     var block = blocks[offerId];
     if (!block) return;
+    if ((block.winnersCache || []).length > 0) return; /* one draw per contest - Reset Winners to draw again */
     if (!drawEl) {
       drawEl = document.createElement("div");
       drawEl.className = "gv-modal";
@@ -8584,7 +8696,10 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (!drawState || !drawState.winner || drawState.saved) return;
     drawState.saved = true;
     var w = drawState.winner;
-    var rec = { offerId: drawState.offerId, name: w.name || "", masked: w.masked || "", ref: w.ref || "", ts: Date.now() };
+    var ttl = "";
+    try { var gb = grid.querySelector('[data-gv-id="' + drawState.offerId + '"]'); if (gb) ttl = gb.getAttribute("data-gv-title") || ""; } catch (e) {}
+    if (!ttl) { var pte = document.getElementById("gvPageTitle"); if (pte) ttl = pte.textContent || ""; }
+    var rec = { offerId: drawState.offerId, offerTitle: ttl, name: w.name || "", masked: w.masked || "", ref: w.ref || "", ts: Date.now() };
     var arr = localWinners(rec.offerId);
     arr.push(rec);
     try { localStorage.setItem("uvWinners_" + rec.offerId, JSON.stringify(arr)); } catch (e) {}
@@ -8616,10 +8731,15 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (join) {
       join.setAttribute("data-gv-id", offer.id || "giveaway");
       join.setAttribute("data-gv-title", offer.title || "Giveaway Contest");
+      join.setAttribute("data-gv-proof", offer.proofRequired ? "1" : "0");
+      join.setAttribute("data-gv-viewonly", offer.viewOnly ? "1" : "0");
+      join.disabled = !!offer.viewOnly;
+      join.innerHTML = offer.viewOnly ? "\uD83C\uDFC1 Contest Ended \u2014 Entries Closed" : "\uD83C\uDF89 Participate";
       if (!join.__gvWired) {
         join.__gvWired = true;
         join.addEventListener("click", function(){
-          currentOffer = { id: join.getAttribute("data-gv-id") || "giveaway", title: join.getAttribute("data-gv-title") || "Giveaway Contest" };
+          if (join.getAttribute("data-gv-viewonly") === "1") return;
+          currentOffer = { id: join.getAttribute("data-gv-id") || "giveaway", title: join.getAttribute("data-gv-title") || "Giveaway Contest", proofRequired: join.getAttribute("data-gv-proof") === "1" };
           if (offerTitleEl) offerTitleEl.textContent = currentOffer.title;
           showForm();
           open();
@@ -8737,7 +8857,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (telegramBtn) telegramBtn.href = "#";
     if (errEl) errEl.hidden = true;
     reflectMode();
-    if (submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = "\uD83C\uDF89 Submit Entry"; }
+    if (submitBtn){ submitBtn.innerHTML = "\uD83C\uDF89 Submit Entry"; } gvBusy = false; refreshProofGate();
   }
 
   /* Participate button on a giveaway card (event delegation — the
@@ -8748,7 +8868,9 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (!t || t === grid) return;
     currentOffer = {
       id: t.getAttribute("data-gv-id") || "giveaway",
-      title: t.getAttribute("data-gv-title") || "Giveaway Contest"
+      title: t.getAttribute("data-gv-title") || "Giveaway Contest",
+      proofRequired: t.getAttribute("data-gv-proof") === "1",
+      viewOnly: t.getAttribute("data-gv-viewonly") === "1"
     };
     if (offerTitleEl) offerTitleEl.textContent = currentOffer.title;
     gvOpenPage(currentOffer, t);
@@ -8764,6 +8886,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     previewVid.hidden = true;
     if (previewVid.getAttribute("src")){ previewVid.removeAttribute("src"); try { previewVid.load(); } catch (e) {} }
     fileNameEl.textContent = "";
+    refreshProofGate();
     if (!f) return;
     if (/^video\//.test(f.type)){
       /* Video proof is NOT uploaded here — after the entry is
@@ -8839,7 +8962,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     var wantsTelegram = !!(entry && entry.ref && entry.proofType === "video-telegram");
     if (telegramBox) telegramBox.hidden = !wantsTelegram;
     if (telegramBtn) telegramBtn.href = wantsTelegram ? (TELEGRAM_BOT_URL + encodeURIComponent(entry.ref)) : "#";
-    if (submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = "\uD83C\uDF89 Submit Entry"; }
+    if (submitBtn){ submitBtn.innerHTML = "\uD83C\uDF89 Submit Entry"; } gvBusy = false; refreshProofGate();
   }
   function saveDemo(entry){
     demoEntrySaved = true;
@@ -8856,7 +8979,9 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     var whatsapp = normalizeMobile(whatsIn.value);
     if (!name){ showError("Please enter your name."); nameIn.focus(); return; }
     if (!/^[6-9]\d{9}$/.test(whatsapp)){ showError("Please enter a correct 10-digit WhatsApp number."); whatsIn.focus(); return; }
+    if (proofRequiredNow() && !shotFiles.length){ showError("Please attach your proof photo or video — proof is compulsory for this contest."); return; }
 
+    gvBusy = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting\u2026";
     var entry = { name: name, whatsapp: whatsapp, offerId: currentOffer.id, offerTitle: currentOffer.title };
@@ -11782,7 +11907,10 @@ window.UV_LOCK_CODES = {
 .gv-card-note{margin-top:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.78);}
 #gvPageJoin{width:100%;margin-top:14px;}
 #gvPageHost .gv-parts{background:linear-gradient(160deg,rgba(42,22,80,.92),rgba(26,11,56,.95));border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;margin-top:14px;}
-#gvPageHost .gv-list{max-height:none;overflow:visible;}
+#gvPageHost .gv-list{max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(168,140,255,.55) transparent}
+#gvPageHost .gv-list::-webkit-scrollbar{width:6px}
+#gvPageHost .gv-list::-webkit-scrollbar-thumb{background:rgba(168,140,255,.55);border-radius:99px}
+#gvPageHost .gv-winstrip .gv-list{max-height:none;overflow:visible}
 </style>
 </body>
 </html>
