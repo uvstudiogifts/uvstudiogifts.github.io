@@ -4290,6 +4290,22 @@ html.skin-anniversary2 .gift-card::before{animation:none}
       <p class="offer-note">Offers are available at UV Studio, Pallikaranai. For any doubt, ask us on WhatsApp!</p>
     </div>
   </div>
+  <!-- ===== Giveaway page (2026-12-04): contest process, participants & winners in one place ===== -->
+  <div class="view" id="giveawayView" hidden>
+    <div class="view-topbar"><button class="back-btn" type="button" data-goto="offerView">&#8592; Back to Offers</button><span class="view-topbar-title">Giveaway</span></div>
+    <div class="panel">
+      <div class="offer-hero glitter">
+        <span class="glit g1"></span><span class="glit g2"></span><span class="glit g3"></span>
+        <div class="oh-gift" aria-hidden="true">&#127873;</div>
+        <div class="kick">Giveaway Contest</div>
+        <h2 class="sec-title oh-title" id="gvPageTitle">Giveaway Contest</h2>
+        <p class="oh-sub" id="gvPagePrize"></p>
+        <p class="offer-valid" id="gvPageValid"></p>
+      </div>
+      <button class="btn" id="gvPageJoin" type="button" data-gv-id="giveaway" data-gv-title="Giveaway Contest">&#127881; Participate</button>
+      <div id="gvPageHost"></div>
+    </div>
+  </div>
 
   <!-- ===== Selfie Frame Maker — its own view, opened from the Home
        Selfie Frame tile. Recreated from the approved standalone
@@ -5525,7 +5541,7 @@ var UVNav = (function(){
 
 /* ============ Page views — main shop vs Frame Zone & its sub-views ============ */
 var UVshowView = (function(){
-  var IDS = ['mainView','frameView','sizeView','collageView','singleView','babiesView','catView','magicZoneView','magicFrameView','offerView','selfieView'];
+  var IDS = ['mainView','frameView','sizeView','collageView','singleView','babiesView','catView','magicZoneView','magicFrameView','offerView','selfieView','giveawayView'];
   /* Direct switch with no history change — UVNav's popstate handler uses
      this to restore whatever view the history state names. */
   function applyView(id){
@@ -6371,7 +6387,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
    anchor jumps to its section. Frame Zone and Help Desk links reuse the
    existing .open-framezone / .open-help handlers. */
 (function(){
-  var IDS = ['mainView','frameView','sizeView','collageView','singleView','babiesView','catView','magicZoneView','magicFrameView','offerView','selfieView'];
+  var IDS = ['mainView','frameView','sizeView','collageView','singleView','babiesView','catView','magicZoneView','magicFrameView','offerView','selfieView','giveawayView'];
   Array.prototype.forEach.call(document.querySelectorAll('.site-nav a[data-sec]'), function(a){
     if (a.classList.contains('open-framezone') || a.classList.contains('open-help')) return;
     a.addEventListener('click', function(){
@@ -7766,7 +7782,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
           "From Gift Store: Hi UV Studio! I want to order this offer — " + title, true));
       }
       cBody.appendChild(cActions);
-      if (type === "giveaway") cBody.appendChild(buildParts(o));
+      if (type === "giveaway") cBody.appendChild(el("p", "gv-card-note", "Participants & Winners - tap Participate to open the Giveaway page"));
       card.appendChild(cBody);
       return card;
     }
@@ -7826,7 +7842,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
         "From Gift Store: Hi UV Studio! I want to order this offer — " + title, true));
     }
     body.appendChild(actions);
-    if (type === "giveaway") body.appendChild(buildParts(o));
+    if (type === "giveaway") body.appendChild(el("p", "gv-card-note", "Participants & Winners - tap Participate to open the Giveaway page"));
     card.appendChild(body);
     return card;
   }
@@ -8303,6 +8319,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (mode === "demo") renderDemo(offerId);
     else if (lastItems[offerId]) renderList(blocks[offerId], mergedWithDemo(offerId, lastItems[offerId]));
     subscribe(offerId);
+    attachWinnerUI(offerId);
   }
   function scanBlocks(){
     if (!view || view.hidden) return; /* lazy: nothing loads until the page is opened */
@@ -8314,6 +8331,326 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     if (view) new MutationObserver(scanBlocks).observe(view, { attributes: true, attributeFilter: ["hidden"] });
   }
   scanBlocks();
+
+  /* ---------- Winner Picker - owner draw (2026-12-04) ---------- */
+  var WIN_HASH = "82154e61a488891846d0865b868190df4bfc08d3044cc28464cd12ca7cd93eb4";
+  var winSubscribed = {};
+  function ownerUnlocked(){ try { return sessionStorage.getItem("uvOwnerDraw") === "1"; } catch (e) { return false; } }
+  function localWinners(offerId){
+    try { return JSON.parse(localStorage.getItem("uvWinners_" + offerId) || "[]"); } catch (e) { return []; }
+  }
+  function allWinners(block){
+    var seen = {}, out = [];
+    function push(w){ var k = (w.ref || "") + "|" + (w.name || ""); if (seen[k]) return; seen[k] = 1; out.push(w); }
+    (block.remoteWinners || []).forEach(push);
+    localWinners(block.offerId).forEach(push);
+    out.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+    return out;
+  }
+  function renderWinners(offerId){
+    var block = blocks[offerId];
+    if (!block || !block.winListEl) return;
+    var wins = allWinners(block);
+    block.winnersCache = wins;
+    block.tW.textContent = "🏆 Winners" + (wins.length ? " (" + wins.length + ")" : "");
+    block.winListEl.innerHTML = "";
+    wins.forEach(function(w, idx){
+      var li = document.createElement("li");
+      li.className = "gv-item";
+      var ava = document.createElement("span");
+      ava.className = "gv-ava"; ava.textContent = "🏆";
+      ava.style.background = "linear-gradient(145deg,#f59e0b,#f97316)";
+      li.appendChild(ava);
+      var nm = document.createElement("span");
+      nm.className = "gv-name"; nm.textContent = w.name || "Winner";
+      li.appendChild(nm);
+      var ms = document.createElement("span");
+      ms.className = "gv-masked";
+      var dt = "";
+      try { dt = new Date(w.ts || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "short" }); } catch (e) {}
+      ms.textContent = (w.ref ? w.ref + " • " : "") + (w.masked || "") + (dt ? " • " + dt : "");
+      li.appendChild(ms);
+      block.winListEl.appendChild(li);
+    });
+    block.winEmptyEl.hidden = wins.length > 0;
+  }
+  function subscribeWinners(offerId){
+    if (winSubscribed[offerId]) return;
+    winSubscribed[offerId] = true;
+    var to = new Promise(function(res){ setTimeout(function(){ res(null); }, 9000); });
+    Promise.race([ensureDb(), to]).then(function(db){
+      if (!db) return;
+      db.collection("giveawayWinners").where("offerId", "==", offerId)
+        .onSnapshot(function(snap){
+          var arr = [];
+          snap.forEach(function(d){ arr.push(d.data()); });
+          var block = blocks[offerId];
+          if (block) { block.remoteWinners = arr; renderWinners(offerId); }
+        }, function(){});
+    }).catch(function(){});
+  }
+  function resetWinners(offerId){
+    try { localStorage.removeItem("uvWinners_" + offerId); } catch (e) {}
+    var block = blocks[offerId];
+    if (block) { block.remoteWinners = []; renderWinners(offerId); }
+    if (mode === "live") {
+      ensureDb().then(function(db){
+        return db.collection("giveawayWinners").where("offerId", "==", offerId).get();
+      }).then(function(snap){
+        snap.forEach(function(d){ try { d.ref.delete(); } catch (e) {} });
+      }).catch(function(){});
+    }
+  }
+  function drawPool(offerId){
+    var items;
+    if (mode === "live") {
+      items = mergedWithDemo(offerId, lastItems[offerId] || []).filter(function(it){ return !it.sample && !it.demoOnly; });
+    } else {
+      items = (demoEntries[offerId] || []).concat(DEMO_SAMPLES || []);
+    }
+    var block = blocks[offerId];
+    var wonRefs = {};
+    (block && block.winnersCache || []).forEach(function(w){ if (w.ref) wonRefs[w.ref] = 1; });
+    return items.filter(function(it){ return !(it.ref && wonRefs[it.ref]); });
+  }
+  function attachWinnerUI(offerId){
+    var block = blocks[offerId];
+    if (!block || block.winUi) return;
+    block.winUi = true;
+    block.offerId = offerId;
+    var root = block.root;
+    var tabs = document.createElement("div");
+    tabs.className = "gv-tabs";
+    var tP = document.createElement("button");
+    tP.type = "button"; tP.className = "gv-tab on"; tP.textContent = "👥 Participants";
+    var tW = document.createElement("button");
+    tW.type = "button"; tW.className = "gv-tab"; tW.textContent = "🏆 Winners";
+    tabs.appendChild(tP); tabs.appendChild(tW);
+    root.insertBefore(tabs, block.listEl);
+    var winWrap = document.createElement("div");
+    winWrap.hidden = true;
+    var wul = document.createElement("ul");
+    wul.className = "gv-list";
+    var wempty = document.createElement("p");
+    wempty.className = "gv-empty";
+    wempty.textContent = "Innum winners illa - draw panna apram inga varuvanga 🏆";
+    winWrap.appendChild(wul); winWrap.appendChild(wempty);
+    if (block.emptyEl && block.emptyEl.nextSibling) root.insertBefore(winWrap, block.emptyEl.nextSibling);
+    else root.appendChild(winWrap);
+    var owner = document.createElement("div");
+    owner.className = "gv-owner";
+    var oBtn = document.createElement("button");
+    oBtn.type = "button"; oBtn.className = "gv-owner-btn";
+    var pBtn = document.createElement("button");
+    pBtn.type = "button"; pBtn.className = "gv-pick-btn"; pBtn.textContent = "🎉 Pick Winner"; pBtn.hidden = true;
+    var rBtn = document.createElement("button");
+    rBtn.type = "button"; rBtn.className = "gv-owner-btn"; rBtn.textContent = "🗑 Reset Winners"; rBtn.hidden = true;
+    owner.appendChild(oBtn); owner.appendChild(pBtn); owner.appendChild(rBtn);
+    root.appendChild(owner);
+    block.winListEl = wul; block.winEmptyEl = wempty; block.winWrap = winWrap;
+    block.tP = tP; block.tW = tW; block.oBtn = oBtn; block.pBtn = pBtn; block.rBtn = rBtn;
+    function showTab(winners){
+      block.showingWinners = winners;
+      tP.classList.toggle("on", !winners);
+      tW.classList.toggle("on", winners);
+      block.listEl.hidden = winners;
+      if (block.emptyEl) block.emptyEl.hidden = winners || block.listEl.children.length > 0;
+      winWrap.hidden = !winners;
+      rBtn.hidden = !(winners && ownerUnlocked());
+    }
+    block.showTab = showTab;
+    function refreshOwner(){
+      var un = ownerUnlocked();
+      oBtn.textContent = un ? "🔓 Owner Mode" : "🔒 Owner Draw";
+      pBtn.hidden = !un;
+      rBtn.hidden = !(un && block.showingWinners);
+    }
+    block.refreshOwner = refreshOwner;
+    tP.addEventListener("click", function(){ showTab(false); });
+    tW.addEventListener("click", function(){ showTab(true); });
+    oBtn.addEventListener("click", function(){
+      if (ownerUnlocked()) { refreshOwner(); return; }
+      gvOpenGate(function(){ refreshOwner(); });
+    });
+    pBtn.addEventListener("click", function(){ gvOpenDraw(offerId); });
+    rBtn.addEventListener("click", function(){
+      if (window.confirm("Winners list reset pannava?")) resetWinners(offerId);
+    });
+    refreshOwner();
+    subscribeWinners(offerId);
+    renderWinners(offerId);
+  }
+  var gateEl = null;
+  function gvOpenGate(cb){
+    if (!gateEl) {
+      gateEl = document.createElement("div");
+      gateEl.className = "gv-modal";
+      gateEl.innerHTML = '<div class="gv-modal-card"><div class="gv-modal-title">🔒 Owner Draw</div><p class="gv-modal-sub">Owner password podunga - owner mattum dhaan winner pick panna mudiyum.</p><input type="password" class="gv-pass" placeholder="Owner password" autocomplete="off" /><div class="gv-err"></div><div class="gv-modal-btns"><button type="button" class="gv-btn ghost" data-x="1">Cancel</button><button type="button" class="gv-btn gold" data-u="1">Unlock</button></div></div>';
+      document.body.appendChild(gateEl);
+      gateEl.querySelector("[data-x]").addEventListener("click", function(){ gateEl.hidden = true; });
+      gateEl.addEventListener("click", function(e){ if (e.target === gateEl) gateEl.hidden = true; });
+    }
+    var inp = gateEl.querySelector(".gv-pass");
+    var err = gateEl.querySelector(".gv-err");
+    inp.value = ""; err.textContent = "";
+    gateEl.hidden = false;
+    setTimeout(function(){ try { inp.focus(); } catch (e) {} }, 60);
+    gateEl.querySelector("[data-u]").onclick = function(){
+      var pw = inp.value || "";
+      function fail(){ err.textContent = "Password sari illa - try again."; }
+      if (window.crypto && crypto.subtle && window.TextEncoder) {
+        crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function(buf){
+          var hex = Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+          if (hex === WIN_HASH) {
+            try { sessionStorage.setItem("uvOwnerDraw", "1"); } catch (e) {}
+            gateEl.hidden = true;
+            cb();
+          } else fail();
+        }).catch(fail);
+      } else fail();
+    };
+  }
+  var drawEl = null, drawState = null;
+  function gvConfetti(container){
+    var colors = ["#ffb35c", "#ff5e8a", "#a678ff", "#4ade80", "#facc15"];
+    for (var i = 0; i < 42; i++) {
+      var c = document.createElement("span");
+      c.className = "gv-confetti";
+      c.style.left = Math.random() * 100 + "%";
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (1.5 + Math.random() * 1.6) + "s";
+      c.style.animationDelay = (Math.random() * 0.3) + "s";
+      container.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 3600); })(c);
+    }
+  }
+  function gvOpenDraw(offerId){
+    var block = blocks[offerId];
+    if (!block) return;
+    if (!drawEl) {
+      drawEl = document.createElement("div");
+      drawEl.className = "gv-modal";
+      drawEl.id = "gvDrawModal";
+      drawEl.innerHTML = '<div class="gv-modal-card"><div class="gv-modal-title" data-t="1"></div><div class="gv-shuffle" data-n="1">Ready-a?</div><div class="gv-winmeta" data-m="1"></div><div class="gv-modal-btns" data-b="1" style="display:none;"><button type="button" class="gv-btn gold" data-s="1">💾 Save Winner</button><button type="button" class="gv-btn ghost" data-a="1">🔁 Draw Again</button><button type="button" class="gv-btn ghost" data-x="1">Close</button></div></div>';
+      document.body.appendChild(drawEl);
+      drawEl.querySelector("[data-x]").addEventListener("click", function(){ drawEl.hidden = true; });
+      drawEl.querySelector("[data-a]").addEventListener("click", function(){ if (drawState) gvRunShuffle(); });
+      drawEl.querySelector("[data-s]").addEventListener("click", function(){ saveDrawWinner(); });
+    }
+    var card = block.root.closest ? block.root.closest(".offer-card") : null;
+    var tEl = card ? card.querySelector("[data-gv-title]") : null;
+    var title = tEl ? tEl.getAttribute("data-gv-title") : "Giveaway";
+    drawEl.querySelector("[data-t]").textContent = "🏆 " + title + " - Winner Draw";
+    drawState = { offerId: offerId, pool: drawPool(offerId), winner: null, saved: false };
+    drawEl.hidden = false;
+    if (!drawState.pool.length) {
+      drawEl.querySelector("[data-n]").textContent = "Eligible participants illa";
+      drawEl.querySelector("[data-m]").textContent = "List empty, illa ella perum already win pannitanga.";
+      drawEl.querySelector("[data-b]").style.display = "none";
+      return;
+    }
+    gvRunShuffle();
+  }
+  function gvRunShuffle(){
+    if (!drawEl || !drawState) return;
+    var pool = drawState.pool;
+    var nameEl = drawEl.querySelector("[data-n]");
+    var metaEl = drawEl.querySelector("[data-m]");
+    var btns = drawEl.querySelector("[data-b]");
+    btns.style.display = "none";
+    metaEl.textContent = "";
+    drawState.winner = null;
+    var start = Date.now(), dur = 2600;
+    (function tick(){
+      var p = pool[Math.floor(Math.random() * pool.length)];
+      nameEl.textContent = p.name || "Participant";
+      var t = Date.now() - start;
+      if (t < dur) setTimeout(tick, 40 + (t / dur) * 190);
+      else {
+        var w = pool[Math.floor(Math.random() * pool.length)];
+        drawState.winner = w;
+        nameEl.innerHTML = "🏆 " + (w.name || "Winner");
+        metaEl.textContent = (w.masked || "") + (w.ref ? " • Ref: " + w.ref : "");
+        btns.style.display = "flex";
+        gvConfetti(drawEl.querySelector(".gv-modal-card"));
+      }
+    })();
+  }
+  function saveDrawWinner(){
+    if (!drawState || !drawState.winner || drawState.saved) return;
+    drawState.saved = true;
+    var w = drawState.winner;
+    var rec = { offerId: drawState.offerId, name: w.name || "", masked: w.masked || "", ref: w.ref || "", ts: Date.now() };
+    var arr = localWinners(rec.offerId);
+    arr.push(rec);
+    try { localStorage.setItem("uvWinners_" + rec.offerId, JSON.stringify(arr)); } catch (e) {}
+    if (mode === "live") {
+      ensureDb().then(function(db){ return db.collection("giveawayWinners").add(rec); }).catch(function(){});
+    }
+    renderWinners(rec.offerId);
+    drawEl.hidden = true;
+    var b = blocks[rec.offerId];
+    if (b && b.showTab) b.showTab(true);
+  }
+
+  /* ---------- Giveaway page (2026-12-04) ---------- */
+  function gvOpenPage(offer, srcBtn){
+    var titleEl = document.getElementById("gvPageTitle");
+    if (titleEl) titleEl.textContent = offer.title || "Giveaway Contest";
+    var prize = "", valid = "", desc = "";
+    var card = srcBtn && srcBtn.closest ? srcBtn.closest(".offer-card") : null;
+    if (card) {
+      var pz = card.querySelector(".offer-prize"); if (pz) prize = pz.textContent;
+      var vl = card.querySelector(".offer-valid"); if (vl) valid = vl.textContent;
+      var ds = card.querySelector(".offer-desc"); if (ds) desc = ds.textContent;
+    }
+    var prizeEl = document.getElementById("gvPagePrize");
+    if (prizeEl) { prizeEl.textContent = prize || desc || ""; prizeEl.hidden = !(prize || desc); }
+    var validEl = document.getElementById("gvPageValid");
+    if (validEl) { validEl.textContent = valid; validEl.hidden = !valid; }
+    var join = document.getElementById("gvPageJoin");
+    if (join) {
+      join.setAttribute("data-gv-id", offer.id || "giveaway");
+      join.setAttribute("data-gv-title", offer.title || "Giveaway Contest");
+      if (!join.__gvWired) {
+        join.__gvWired = true;
+        join.addEventListener("click", function(){
+          currentOffer = { id: join.getAttribute("data-gv-id") || "giveaway", title: join.getAttribute("data-gv-title") || "Giveaway Contest" };
+          if (offerTitleEl) offerTitleEl.textContent = currentOffer.title;
+          showForm();
+          open();
+          ensureDb().catch(function(){ setDemo(); });
+        });
+      }
+    }
+    var host = document.getElementById("gvPageHost");
+    if (host) {
+      host.innerHTML = "";
+      var parts = document.createElement("div");
+      parts.className = "gv-parts";
+      parts.setAttribute("data-offer-id", offer.id || "giveaway");
+      var head = document.createElement("div");
+      head.className = "gv-parts-head";
+      var ht = document.createElement("span");
+      ht.className = "gv-parts-title"; ht.textContent = "\uD83D\uDC65 Participants";
+      var hc = document.createElement("span");
+      hc.className = "gv-count"; hc.textContent = "\u2026";
+      head.appendChild(ht); head.appendChild(hc);
+      var demo = document.createElement("p");
+      demo.className = "gv-demo-note"; demo.hidden = true;
+      demo.textContent = "DEMO \u2014 Firebase is not connected; the list below is only a sample, not real entries.";
+      var ul = document.createElement("ul");
+      ul.className = "gv-list";
+      var emp = document.createElement("p");
+      emp.className = "gv-empty";
+      emp.textContent = "No entries yet \u2014 yours could be the very first! \uD83C\uDF89";
+      parts.appendChild(head); parts.appendChild(demo); parts.appendChild(ul); parts.appendChild(emp);
+      host.appendChild(parts);
+      attachBlock(parts);
+    }
+    if (window.UVapplyView) window.UVapplyView("giveawayView");
+    if (window.UVNav && UVNav.viewOpened) UVNav.viewOpened("giveawayView");
+  }
 
   /* ---------- Entry form popup — open / close (UVNav pattern) ---------- */
   function openDirect(){
@@ -8364,8 +8701,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       title: t.getAttribute("data-gv-title") || "Giveaway Contest"
     };
     if (offerTitleEl) offerTitleEl.textContent = currentOffer.title;
-    showForm();
-    open();
+    gvOpenPage(currentOffer, t);
     ensureDb().catch(function(){ setDemo(); }); /* warm up in the background */
   });
 
@@ -11363,5 +11699,38 @@ window.UV_LOCK_CODES = {
   /* Thank-You popup stays open until the customer closes it (user order 2026-12-03) */ try { var uvSnap = JSON.parse(localStorage.getItem('uvThanksV1') || 'null'); if (uvSnap && thanksPop) { thanksPop.hidden = false; var pw2 = document.getElementById('uvPopWa'); if (pw2 && uvSnap.wa) pw2.href = uvSnap.wa; var pa2 = document.getElementById('uvPopPayAdv'); if (pa2 && uvSnap.adv) pa2.href = uvSnap.adv; var pf2 = document.getElementById('uvPopPayFull'); if (pf2 && uvSnap.full) { pf2.href = uvSnap.full; if (uvSnap.fullText) pf2.textContent = uvSnap.fullText; } } } catch(_){}
 })();
 </script>
+
+<style>
+/* Winner Picker (2026-12-04) */
+.gv-tabs{display:flex;gap:8px;margin:12px 0 2px;}
+.gv-tab{flex:1;padding:9px 6px;border-radius:11px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:800;cursor:pointer;font-size:14px;}
+.gv-tab.on{background:linear-gradient(90deg,#7c3aed,#db2777);border-color:transparent;}
+.gv-owner{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;}
+.gv-owner-btn{background:none;border:1px dashed rgba(255,255,255,.35);color:#e9e2ff;border-radius:999px;padding:6px 13px;font-weight:700;cursor:pointer;font-size:13px;}
+.gv-pick-btn{background:linear-gradient(90deg,#f59e0b,#f97316);border:none;color:#fff;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer;font-size:14.5px;}
+.gv-modal{position:fixed;inset:0;z-index:9998;background:rgba(10,2,24,.74);display:grid;place-items:center;padding:18px;}
+.gv-modal[hidden]{display:none;}
+.gv-modal-card{background:linear-gradient(165deg,#2a1650,#1a0b38);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:24px 20px;width:min(430px,94vw);color:#fff;text-align:center;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+.gv-modal-title{font-size:19px;font-weight:900;margin-bottom:6px;}
+.gv-modal-sub{color:#c9bdf5;font-size:13.5px;margin-bottom:12px;}
+.gv-pass{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:16px;text-align:center;}
+.gv-err{color:#fda4af;font-size:13px;min-height:18px;margin-top:7px;font-weight:700;}
+.gv-modal-btns{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.gv-btn{border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14.5px;border:1px solid rgba(255,255,255,.3);}
+.gv-btn.gold{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;border:none;}
+.gv-btn.ghost{background:rgba(255,255,255,.08);color:#fff;}
+.gv-shuffle{font-size:29px;font-weight:900;min-height:42px;margin:10px 0 2px;}
+.gv-winmeta{color:#e7defc;font-size:15px;min-height:20px;}
+.gv-confetti{position:absolute;top:-12px;width:8px;height:14px;pointer-events:none;animation:gvFall linear forwards;z-index:3;}
+@keyframes gvFall{to{transform:translateY(560px) rotate(680deg);}}
+</style>
+
+<style>
+/* Giveaway page (2026-12-04) */
+.gv-card-note{margin-top:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.78);}
+#gvPageJoin{width:100%;margin-top:14px;}
+#gvPageHost .gv-parts{background:linear-gradient(160deg,rgba(42,22,80,.92),rgba(26,11,56,.95));border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;margin-top:14px;}
+#gvPageHost .gv-list{max-height:none;overflow:visible;}
+</style>
 </body>
 </html>
