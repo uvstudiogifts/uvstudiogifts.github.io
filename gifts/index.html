@@ -1091,6 +1091,7 @@
   .gv-preview[hidden]{display:none}
   .gv-preview-vid{width:132px;height:78px;background:#000}
   .gv-file-name{font-size:12.5px;color:var(--ink-dim);margin:7px 0 0 4px;word-break:break-all}
+.gv-file-hint{margin:6px 0 0;font-size:12.5px;font-weight:600;color:#7c3aed}
   .gv-file-name:empty{display:none}
   .gv-error{
     font-size:14px;font-weight:800;color:#fca5a5;line-height:1.5;
@@ -5262,6 +5263,7 @@ html.skin-anniversary2 .gift-card::before{animation:none}
             <video class="gv-preview gv-preview-vid" id="gvPreviewVid" controls playsinline preload="metadata" hidden></video>
           </div>
           <input type="file" id="gvShot" accept="image/*,video/*" multiple hidden aria-labelledby="gvShotLabel" />
+          <p class="gv-file-hint">You can select multi images at once</p>
           <p class="gv-file-name" id="gvFileName"></p>
         </div>
         <p class="gv-error" id="gvError" role="alert" hidden></p>
@@ -8670,20 +8672,31 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
         phone: entry.whatsapp || "",
         ref: entry.ref || (refValue ? refValue.textContent : "") || ""
       };
-      var send = function(proofs){
-        if (proofs && proofs.length) payload.proofs = proofs;
+      var send = function(p){
         try {
-          fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+          fetch(url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(p) });
         } catch (e) {}
       };
+      /* Stage 1: the text alert goes IMMEDIATELY - it must never
+         wait for (or be lost by) photo compression, or by the
+         page being closed right after submit. */
+      send(payload);
+      /* Stage 2: the proof photos follow as their own alert as
+         soon as compression finishes. */
       var imgs = (shotFiles || []).filter(function(f){ return /^image\//.test(f.type); }).slice(0, 5);
       if (imgs.length && typeof compressShot === "function") {
         Promise.all(imgs.map(function(f){
           return compressShot(f).then(function(d){ return d; }, function(){ return ""; });
         })).then(function(list){
-          send(list.filter(function(x){ return !!x; }));
-        }, function(){ send(null); });
-      } else send(null);
+          var proofs = list.filter(function(x){ return !!x; });
+          if (proofs.length) {
+            var p2 = {};
+            for (var k in payload) p2[k] = payload[k];
+            p2.proofs = proofs;
+            send(p2);
+          }
+        }, function(){});
+      }
     } catch (e) {}
   }
 
