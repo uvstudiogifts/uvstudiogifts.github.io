@@ -8660,7 +8660,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
      On a LIVE entry, POST the entry + all proof photos to the
      owner's alert relay (Apps Script), which forwards them to
      Telegram + email. No-op until UV_GIVEAWAY_ALERT_URL is set. */
-  function gvSendEntryAlert(){
+  function gvSendEntryAlert(entry){
     try {
       var url = window.UV_GIVEAWAY_ALERT_URL || "";
       if (!url || !entry) return;
@@ -8909,7 +8909,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
       });
       var decided = false; /* the visible outcome has been chosen */
       function liveSuccess(){
-        gvSendEntryAlert();
+        gvSendEntryAlert(entry);
         mode = "live";
         reflectMode();
         /* This entry IS saved for real — drop any local-only
