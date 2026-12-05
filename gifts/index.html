@@ -2091,6 +2091,28 @@
   .mf-start svg{width:19px;height:19px}
   .mf-status{min-height:22px;font-size:14px;font-weight:700;color:var(--orange-soft);line-height:1.55;margin:11px 0 0;text-align:center}
   .mf-note{font-size:13px;color:var(--ink-dim);text-align:center;margin:6px 0 0}
+  /* v35: Magic Frame intro popup, instruction tabs, sample photo + share */
+  .mf-intro-pop{position:fixed;inset:0;z-index:9900;background:#000;display:none}
+  .mf-intro-pop.open{display:block}
+  .mf-intro-pop video{width:100%;height:100%;object-fit:contain;background:#000}
+  .mf-pop-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.55);color:#fff;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;font-family:inherit}
+  .mf-ins{margin:18px 0 0;background:#fff;border:1px solid #eadff7;border-radius:18px;padding:14px;box-shadow:0 4px 18px rgba(80,40,160,.08);text-align:left}
+  .mf-tabs{display:flex;gap:8px;margin:0 0 12px}
+  .mf-tab{flex:1;padding:10px 6px;border-radius:12px;border:2px solid #6d28d9;background:#fff;color:#6d28d9;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+  .mf-tab.on{background:#6d28d9;color:#fff}
+  .mf-ins p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:#241b35}
+  .mf-ins ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6;color:#241b35}
+  .mf-ins ol li{margin:0 0 6px}
+  .mf-sample-btn{width:100%;margin:14px 0 0;min-height:54px;border-radius:16px;font-size:16.5px}
+  .mf-wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:16px;background:#25d366;color:#fff;font-weight:700;font-size:16.5px;text-decoration:none;margin:14px 0 6px;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+  .mf-sample-pop{position:fixed;inset:0;z-index:9900;background:#0b0b10;display:none;flex-direction:column}
+  .mf-sample-pop.open{display:flex}
+  .mf-sample-imgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:64px 12px 8px}
+  .mf-sample-imgwrap img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+  .mf-sample-soon{color:#fff;font-size:15px;text-align:center;padding:0 24px}
+  .mf-sample-bar{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#14101f}
+  .mf-share-btn{width:100%;min-height:54px;border-radius:16px;border:0;background:#6d28d9;color:#fff;font-weight:700;font-size:16.5px;cursor:pointer;font-family:inherit}
+  .mf-sample-hint{color:#cfc4e8;font-size:13px;text-align:center;margin:9px 0 0;line-height:1.5}
 
   /* Magic Frame AR view — MindAR camera (from the main site): the
      camera feed sits at z-0 and the WebGL canvas above it; MindAR
@@ -4265,21 +4287,62 @@ html.skin-anniversary2 .gift-card::before{animation:none}
     </div>
     <h3 class="mf-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21 17.5 9.5"/><path d="M15 4l.7 1.8 1.8.7-1.8.7L15 9l-.7-1.8-1.8-.7 1.8-.7Z"/><path d="M19.5 10.5l.45 1.05 1.05.45-1.05.45-.45 1.05-.45-1.05-1.05-.45 1.05-.45Z"/><path d="M8.5 3l.45 1.05L10 4.5l-1.05.45L8.5 6 8.05 4.95 7 4.5l1.05-.45Z"/></svg>Magic Frame</h3>
     <p class="mf-sub">Open the camera and point it at the frame — the photo turns into a video!</p>
-    <div class="mf-steps">
-      <div class="mf-step"><span class="n">1</span><span><b>Start camera</b> — keela iruka &#8220;Start Magic Camera&#8221; button-a press pannunga.</span></div>
-      <div class="mf-step"><span class="n">2</span><span><b>Frame / photo mela phone-a kaatunga</b> — photo full-a camera-kulla varura madhri veinga.</span></div>
-      <div class="mf-step"><span class="n">3</span><span><b>Photo video-va play aagum</b> — phone-a move panna video-um photo oda sethu move aagum!</span></div>
-    </div>
-    <p class="mf-note" id="uvLockNote">🔒 <b>Customer frame?</b> Press Start Magic Camera and you will be asked for your password (mobile number) — the camera opens only with the correct password.</p>
     <button class="btn mf-start" id="btnMagicStart" type="button">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>
       Start Magic Camera
     </button>
     <p class="mf-status" id="magicStatus" role="status" aria-live="polite"></p>
+    <p class="mf-note" id="uvLockNote">🔒 <b>Customer frame?</b> Press Start Magic Camera and you will be asked for your password (mobile number) — the camera opens only with the correct password.</p>
     <p class="mf-note">The camera will ask for permission — please tap Allow. Good lighting gives the best tracking.</p>
+    <div class="mf-ins">
+      <div class="mf-tabs">
+        <button class="mf-tab on" id="mfTabTa" type="button">&#2980;&#2990;&#3007;&#2996;&#3021;</button>
+        <button class="mf-tab" id="mfTabEn" type="button">English</button>
+      </div>
+      <div id="mfInsTa">
+        <p><b>உங்க normal photo frame-அயே Magic Camera மூலம் video-வா பாருங்க!</b> ✨</p>
+        <ol>
+          <li>கீழே இருக்க <b>Sample Photo</b> button-அ click பண்ணுங்க — photo open ஆகும்.</li>
+          <li>அந்த photo-வை <b>வேற ஒரு mobile-க்கு share</b> பண்ணிடுங்க.</li>
+          <li>மேலே இருக்க <b>Start Magic Camera</b>-வை click பண்ணி, <b>View Demo</b>-வை click பண்ணுங்க — camera open ஆகும்.</li>
+          <li>நீங்க share பண்ண photo-வை camera-ல காட்டுங்க — <b>அந்த photo video-வா மாறும்!</b> 🎬</li>
+        </ol>
+      </div>
+      <div id="mfInsEn" hidden>
+        <p><b>Watch your normal photo frame come alive as a video through the Magic Camera!</b> &#10024;</p>
+        <ol>
+          <li>Tap the <b>Sample Photo</b> button below &#8212; the photo will open.</li>
+          <li><b>Share</b> that photo to another mobile.</li>
+          <li>Tap <b>Start Magic Camera</b> above, then tap <b>View Demo</b> &#8212; the camera will open.</li>
+          <li>Point the camera at the photo you shared &#8212; <b>the photo turns into a video!</b> &#127916;</li>
+        </ol>
+      </div>
+    </div>
+    <button class="btn mf-sample-btn" id="btnSamplePhoto" type="button">&#128444;&#65039; Sample Photo</button>
+    <a class="mf-wa" href="https://wa.me/917010744548?text=Hi%20UV%20Studio!%20I%20want%20more%20details%20about%20Magic%20Frame." target="_blank" rel="noopener">&#128172; For More Details, Ask Me on WhatsApp</a>
   </div>
 
-  <!-- ===== Offer Zone — its own view, opened from the Home Offer Zone
+    <!-- ===== v35: Magic Frame intro video popup — full-screen when the
+       Magic Frame view opens; Close returns to the section, where the
+       same video sits in .mf-demo. Sample Photo popup: the Diya demo
+       photo, with a native Share button (WhatsApp / Mail / Bluetooth). -->
+  <div class="mf-intro-pop" id="mfIntroPop" role="dialog" aria-label="Magic Frame demo video">
+    <video id="mfIntroVideo" src="https://uniquevisuals.github.io/uv-media/diya-magic-demo.mp4" muted loop playsinline preload="metadata"></video>
+    <button class="mf-pop-close" id="mfIntroClose" type="button" aria-label="Close">&#10005;</button>
+  </div>
+  <div class="mf-sample-pop" id="mfSamplePop" role="dialog" aria-label="Magic Frame sample photo">
+    <button class="mf-pop-close" id="mfSampleClose" type="button" aria-label="Close">&#10005;</button>
+    <div class="mf-sample-imgwrap">
+      <img id="mfSampleImg" src="https://uniquevisuals.github.io/uv-media/magic/sample-photo.jpg" alt="Magic Frame sample photo">
+      <p class="mf-sample-soon" id="mfSampleSoon" hidden>Sample photo coming soon.</p>
+    </div>
+    <div class="mf-sample-bar">
+      <button class="mf-share-btn" id="mfShareBtn" type="button">&#128228; Share This Photo</button>
+      <p class="mf-sample-hint">Share this photo to another mobile, then open Magic Camera &#8594; View Demo and point the camera at it &#8212; the photo plays as a video!</p>
+    </div>
+  </div>
+
+<!-- ===== Offer Zone — its own view, opened from the Home Offer Zone
        tile. Offers are owner-controlled: they load from offers.json on
        the uv-media repo (same pattern as theme.json); if that file is
        missing or empty, built-in SAMPLE offers show instead, so the
@@ -6834,6 +6897,54 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
     var p = demo.play(); if (p && p.catch) p.catch(function(){});
   }
   function pauseDemo(){ if (demo) demo.pause(); }
+  /* v35: intro popup + sample photo popup/share + instruction tabs */
+  var introPop = document.getElementById('mfIntroPop');
+  var introVideo = document.getElementById('mfIntroVideo');
+  function openIntro(){
+    if (!introPop) return;
+    introPop.classList.add('open');
+    if (introVideo){ introVideo.muted = true; introVideo.playsInline = true; introVideo.setAttribute('playsinline', ''); var p = introVideo.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  function closeIntro(){
+    if (!introPop) return;
+    introPop.classList.remove('open');
+    if (introVideo) introVideo.pause();
+  }
+  var introClose = document.getElementById('mfIntroClose');
+  if (introClose) introClose.addEventListener('click', closeIntro);
+  var samplePop = document.getElementById('mfSamplePop');
+  var sampleBtn = document.getElementById('btnSamplePhoto');
+  if (sampleBtn && samplePop) sampleBtn.addEventListener('click', function(){ samplePop.classList.add('open'); });
+  var sampleClose = document.getElementById('mfSampleClose');
+  if (sampleClose && samplePop) sampleClose.addEventListener('click', function(){ samplePop.classList.remove('open'); });
+  var sampleImg = document.getElementById('mfSampleImg');
+  var sampleSoon = document.getElementById('mfSampleSoon');
+  if (sampleImg) sampleImg.addEventListener('error', function(){ sampleImg.style.display = 'none'; if (sampleSoon) sampleSoon.hidden = false; });
+  var shareBtn = document.getElementById('mfShareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', function(){
+    var url = 'https://uniquevisuals.github.io/uv-media/magic/sample-photo.jpg';
+    function shareUrl(){
+      if (navigator.share){ navigator.share({ title: 'UV Studio - Magic Frame Sample Photo', url: url }).catch(function(){}); }
+      else { window.open(url, '_blank'); }
+    }
+    if (navigator.canShare && window.fetch){
+      fetch(url).then(function(r){ return r.blob(); }).then(function(b){
+        var f = new File([b], 'uv-magic-frame-sample.jpg', { type: b.type || 'image/jpeg' });
+        if (navigator.canShare({ files: [f] })){ navigator.share({ files: [f], title: 'UV Studio - Magic Frame Sample Photo' }).catch(function(){}); }
+        else shareUrl();
+      }).catch(shareUrl);
+    } else shareUrl();
+  });
+  var tabTa = document.getElementById('mfTabTa'), tabEn = document.getElementById('mfTabEn');
+  var insTa = document.getElementById('mfInsTa'), insEn = document.getElementById('mfInsEn');
+  function mfSetTab(ta){
+    if (tabTa) tabTa.classList.toggle('on', ta);
+    if (tabEn) tabEn.classList.toggle('on', !ta);
+    if (insTa) insTa.hidden = !ta;
+    if (insEn) insEn.hidden = ta;
+  }
+  if (tabTa) tabTa.addEventListener('click', function(){ mfSetTab(true); });
+  if (tabEn) tabEn.addEventListener('click', function(){ mfSetTab(false); });
   function warmAll(){ if (window.UV_MAGIC) { window.UV_MAGIC.preload(); window.UV_MAGIC.warmLib(); } }
   /* Tile tap: navigation itself runs through data-goto; this only
      starts the Magic config preload early, like the main site did. */
@@ -6843,7 +6954,7 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   var card = document.getElementById('openMagicFrame');
   if (card) card.addEventListener('click', function(){
     if (window.UVshowView) UVshowView('magicFrameView');
-    playDemo(); warmAll();
+    playDemo(); warmAll(); openIntro();
   });
   /* History-driven switches (phone/browser Back, tab/nav returns):
      wrap the store's UVapplyView so the demo plays only while the
@@ -6851,9 +6962,9 @@ var QA = [{"category":"Photography","service":"General","question":"What photogr
   var applyOrig = window.UVapplyView;
   if (applyOrig) window.UVapplyView = function(id){
     applyOrig(id);
-    if (id === 'magicFrameView'){ playDemo(); warmAll(); }
+    if (id === 'magicFrameView'){ playDemo(); warmAll(); openIntro(); }
     else {
-      pauseDemo();
+      pauseDemo(); closeIntro();
       if (id === 'magicZoneView' && window.UV_MAGIC) window.UV_MAGIC.preload();
     }
   };
