@@ -2067,7 +2067,7 @@
   @media (min-width:720px){ .mf-demo{margin-left:-22px;margin-right:-22px} }
   @media (min-width:1024px){ .mf-demo{margin-left:-32px;margin-right:-32px} }
   @media (min-width:1024px){ .mf-demo{height:520px;max-height:none} .mf-demo video{object-fit:contain;object-position:50% 50%;-webkit-mask-image:none;mask-image:none} }
-  .mf-demo video{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+  .mf-demo video{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
   .mf-demo::after{
     content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,transparent 0%,rgba(18,6,38,.4) 45%,rgba(18,6,38,.85) 78%,var(--bg-deep) 100%);
@@ -2075,6 +2075,13 @@
   .mf-down{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(20,6,44,.45);display:flex;align-items:center;justify-content:center;pointer-events:none}
   .mf-down svg{animation:mfDownBounce 1.6s ease-in-out infinite}
   @keyframes mfDownBounce{0%,100%{transform:translateY(-1px)}50%{transform:translateY(4px)}}
+  /* v39: Magic Frame view — the back/title bar overlays the demo video;
+     the video sits at the very top of the view, right under the app bar */
+  #magicFrameView{position:relative}
+  #magicFrameView .view-topbar{position:absolute;top:10px;left:14px;right:14px;margin:0;z-index:60}
+  @media (min-width:720px){ #magicFrameView .view-topbar{left:22px;right:22px} }
+  @media (min-width:1024px){ #magicFrameView .view-topbar{left:32px;right:32px} }
+  #magicFrameView .mf-demo{margin-top:0}
   .mf-h{font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;line-height:1.15;margin:16px 0 4px;display:flex;align-items:center;gap:9px}
   .mf-h svg{width:23px;height:23px;color:var(--orange-soft);flex:none}
   .mf-sub{color:var(--ink-soft);font-size:14.5px;margin:0 0 16px}
