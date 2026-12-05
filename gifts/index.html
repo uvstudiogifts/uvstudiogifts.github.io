@@ -1658,7 +1658,7 @@
   }
   @media (min-width:1024px){ .diya-bubble{right:26px;bottom:26px} }
   .diya-btn{
-    position:relative;width:60px;height:60px;min-height:60px;border-radius:50%;padding:0;cursor:pointer;
+    position:relative;width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;cursor:pointer;
     border:1px solid rgba(255,255,255,.38);
     background:linear-gradient(145deg,#ffa53a,#f97316);
     box-shadow:0 12px 26px rgba(3,1,10,.55), inset 0 1px 0 rgba(255,255,255,.45);
@@ -1669,7 +1669,7 @@
     transform-origin:50% 88%;animation:diyaWave 5.2s ease-in-out infinite;pointer-events:none;
   }
   .diya-btn .diya-dot{
-    position:absolute;top:1px;right:1px;width:14px;height:14px;border-radius:50%;
+    position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;
     background:#22c55e;border:2.5px solid #1d0b38;box-shadow:0 0 0 3px rgba(34,197,94,.35);
     animation:diyaPulse 2.2s ease-in-out infinite;
   }
@@ -2104,7 +2104,7 @@
   .mf-ins ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6;color:#241b35}
   .mf-ins ol li{margin:0 0 6px}
   .mf-sample-btn{width:100%;margin:14px 0 0;min-height:54px;border-radius:16px;font-size:16.5px}
-  .mf-wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:16px;background:#25d366;color:#fff;font-weight:700;font-size:16.5px;text-decoration:none;margin:14px 0 6px;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+  .mf-wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:16px;background:#25d366;color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;margin:14px 0 6px;box-shadow:0 6px 16px rgba(37,211,102,.35);padding:10px 12px;box-sizing:border-box;text-align:center;line-height:1.3}.mf-wa svg{flex:none}.mf-wa span{min-width:0}
   .mf-sample-pop{position:fixed;inset:0;z-index:9900;background:#0b0b10;display:none;flex-direction:column}
   .mf-sample-pop.open{display:flex}
   .mf-sample-imgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:64px 12px 8px}
@@ -3473,6 +3473,7 @@ html.skin-anniversary header.appbar > .uv-sky{ position:absolute; inset:0; overf
 .mf-pop-side{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .mf-pop-side h3{margin:0;font-family:'Fredoka',sans-serif;font-size:25px}
 .mf-pop-side p{margin:0;color:#d9cdf5;line-height:1.55;font-size:15px}
+.mf-pop-demo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
 .mf-pop-x{position:absolute;top:10px;right:10px;width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:16px;cursor:pointer;z-index:2;line-height:1}
 @media (max-width:560px){.mf-pop-card{flex-direction:column;max-height:92vh;overflow:auto}.mf-pop-media{flex:none}.mf-pop-media video{max-height:290px}}
 </style>
@@ -4319,7 +4320,7 @@ html.skin-anniversary2 .gift-card::before{animation:none}
       </div>
     </div>
     <button class="btn mf-sample-btn" id="btnSamplePhoto" type="button">&#128444;&#65039; Sample Photo</button>
-    <a class="mf-wa" href="https://wa.me/917010744548?text=Hi%20UV%20Studio!%20I%20want%20more%20details%20about%20Magic%20Frame." target="_blank" rel="noopener">&#128172; For More Details, Ask Me on WhatsApp</a>
+    <a class="mf-wa" href="https://wa.me/917010744548?text=Hi%20UV%20Studio!%20I%20want%20more%20details%20about%20Magic%20Frame." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span>For More Details, Ask Me on WhatsApp</span></a>
   </div>
 
     <!-- ===== v35: Magic Frame intro video popup — full-screen when the
@@ -11526,6 +11527,7 @@ s0.parentNode.insertBefore(s1,s0);
     <div class="mf-pop-side">
       <h3>Magic Frame</h3>
       <p>View your photo frame through the phone camera, and the photo <b>speaks as a video</b> — a living photo frame! Ask on WhatsApp for price &amp; full details.</p>
+      <button type="button" class="mf-pop-demo" id="mfPopDemo">&#9654; View Demo</button>
       <a class="btn green" href="https://wa.me/917010744548?text=From%20Gift%3A%20Need%20details%20for%20Magic%20Frames" target="_blank" rel="noopener">Ask Price &amp; Details on WhatsApp</a>
     </div>
   </div>
@@ -11538,6 +11540,8 @@ s0.parentNode.insertBefore(s1,s0);
   function closePop(){ if (!pop) return; pop.hidden = true; if (vid){ try { vid.pause(); } catch (e) {} } }
   if (btn) btn.addEventListener('click', openPop);
   if (x) x.addEventListener('click', closePop);
+  var demoBtn = document.getElementById('mfPopDemo');
+  if (demoBtn) demoBtn.addEventListener('click', function(){ closePop(); if (window.UVapplyView) window.UVapplyView('magicFrameView'); else if (window.UVshowView) window.UVshowView('magicFrameView'); });
   if (pop) pop.addEventListener('click', function(e){ if (e.target === pop) closePop(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pop && !pop.hidden) closePop(); });
 })();
