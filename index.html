@@ -2772,6 +2772,33 @@ html.skin-anniversary2 .svc-tile::before{animation:none}
   #deskNav.open a, #deskNav.open button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;background:transparent;border:0;cursor:pointer}
 }
 </style>
+
+<style id="uv-floating-bottomnav-preview">
+/* Floating pill bottom nav preview — design only; markup/actions unchanged. */
+html body .tabbar.tabbar{
+  left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));
+  width:calc(100% - 24px);max-width:calc(var(--col) - 24px);
+  padding:6px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(28,20,48,.86),rgba(10,7,22,.90));
+  -webkit-backdrop-filter:blur(22px) saturate(1.45);backdrop-filter:blur(22px) saturate(1.45);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 18px 42px rgba(0,0,0,.52),0 4px 14px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16);
+  gap:2px;
+}
+html body .tabbar.tabbar .tab{
+  min-height:56px;padding:6px 2px 5px;border-radius:999px;gap:2px;
+  color:rgba(255,255,255,.72);font-size:10.5px;line-height:1.05;
+  -webkit-tap-highlight-color:transparent;
+}
+html body .tabbar.tabbar .tab svg{width:23px;height:23px;flex:none}
+html body .tabbar.tabbar .tab.on{
+  color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.24);
+}
+html body .tabbar.tabbar .tab.on svg{color:var(--orange-soft)}
+html body .tabbar.tabbar .tab:focus-visible{outline:2px solid var(--orange-soft);outline-offset:-2px}
+@media (min-width:1024px){html body .tabbar.tabbar{display:none}}
+</style>
 </head>
 <body id="top">
   <!-- Splash screen — Model 5 Glitter Sparkle (MOBILE ONLY):
