@@ -11561,13 +11561,11 @@ s0.parentNode.insertBefore(s1,s0);
   </div>
 </div>
 <script id="uvLockJs">
-/* UV CUSTOMER LOCK \u2014 password gate on Start Magic Camera.
-   Preview passwords (frame name -> SHA-256 of the password):
-   AAA 1111, BBB 2222, CCC 3333, DDD 4444, glass 5555, dhashu 6666.
-   Final version: the Maker writes each customer's password hash
-   (mobile number or a custom password) into magic-frames.json as
-   codeHash, and this preview map is removed. Demo frames have no
-   password and always play in Demo mode. */
+/* UV CUSTOMER LOCK — password gate on Start Magic Camera.
+   Customer passwords are set in Magic Frame Maker and stored as
+   SHA-256 codeHash in magic-frames.json. The UV_LOCK_CODES map below
+   is a fallback for existing practice frames only. Demo frames have
+   no password and always play in Demo mode. */
 window.UV_LOCK_CODES = {
   "AAA": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c",
   "BBB": "edee29f882543b956620b26d0ee0e7e950399b1c4222f5de05e06425b4c995e9",
@@ -11636,8 +11634,19 @@ window.UV_LOCK_CODES = {
     var pw = (input.value || "").trim();
     if (!pw){ msg.className = "err"; msg.textContent = "\u2717 Please enter your password."; return; }
     sha256Hex(pw).then(function(h){
-      var name = null;
-      Object.keys(window.UV_LOCK_CODES).forEach(function(n){ if (window.UV_LOCK_CODES[n] === h) name = n; });
+      return fetch("https://uniquevisuals.github.io/uv-media/magic-frames.json", { cache: "no-store" })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .catch(function(){ return null; })
+        .then(function(cfg){
+          var name = null;
+          if (cfg && Array.isArray(cfg.frames)) {
+            cfg.frames.forEach(function(f){ if (f && f.codeHash && String(f.codeHash).toLowerCase() === h) name = f.name || "Customer"; });
+          }
+          if (!name) Object.keys(window.UV_LOCK_CODES || {}).forEach(function(n){ if (window.UV_LOCK_CODES[n] === h) name = n; });
+          return { h: h, name: name };
+        });
+    }).then(function(res){
+      var h = res.h, name = res.name;
       if (name){
         var u = readUnlocked();
         u[h] = name;
