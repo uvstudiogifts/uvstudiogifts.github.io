@@ -12,7 +12,7 @@
 <meta name="twitter:description" content="UV Studio — Photography, Videoshoot, Personalised Photo Gifts, Graphic Design, Website &amp; App Development and இ - சேவை at Pallikaranai, Chennai. Everything under one roof.">
 <meta name="twitter:image" content="https://uniquevisuals.github.io/uv-media/main-share2.jpg">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#170a30">
-<script>try{if(sessionStorage.getItem('uvSplashV24'))document.documentElement.classList.add('uv-splash-seen')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('uvSplashV24')||/^#(home|exclusive|shoots|services|reviews|trusted)$/i.test(location.hash))document.documentElement.classList.add('uv-splash-seen')}catch(e){}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#160a2a;--bg2:#1d0b38;--or:#f97316;--or2:#ff8a2a;--gold:#fbbf24;--tx:#fff7ed;--mut:#cbb8e8}
@@ -452,31 +452,48 @@ const navBtns=[...document.querySelectorAll('nav button')],shadeEl=document.getE
 /* v29: scroll/swipe whoosh sound (tap-sound family, subtle) */
 window.__uvSwipeCount=0;
 (function(){
- var ctx=null,interacted=false;
- ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){addEventListener(ev,function(){interacted=true},{passive:true})});
+ /* v32: single shared AudioContext, pre-created idle (silent), unlocked+resumed on FIRST gesture so tap/scroll sounds are instant */
+ var ctx=null,interacted=false,noiseBuf=null,master=null;
  function muted(){try{return window.UV_SOUND_MUTED===true||localStorage.getItem('uvSoundMuted')==='1'}catch(e){return false}}
- function ensure(){try{if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
+ function makeCtx(){try{
+   if(ctx)return ctx;
+   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+   ctx=new AC();
+   master=ctx.createGain();master.gain.value=1.45;master.connect(ctx.destination);
+   var len=Math.floor(ctx.sampleRate*.28);noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+   var d=noiseBuf.getChannelData(0);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+   return ctx}catch(e){return null}}
+ function ensure(){var ac=makeCtx();if(!ac)return null;
+   if(ac.state==='suspended'){var pr=ac.resume();if(pr&&pr.catch)pr.catch(function(){})}
+   return ac}
+ function unlock(){interacted=true;var ac=ensure();if(!ac)return;
+   try{var b=ac.createBuffer(1,1,ac.sampleRate),src=ac.createBufferSource();src.buffer=b;src.connect(master);src.start(0)}catch(e){}}
+ ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){addEventListener(ev,unlock,{passive:true,capture:true})});
+ /* pre-create context + noise buffer while idle: no sound, just removes creation cost from first gesture */
+ if(window.requestIdleCallback)requestIdleCallback(function(){makeCtx()},{timeout:800});
+ else setTimeout(makeCtx,300);
+ window.UVaudioEnsure=ensure;
+ window.UVaudioDest=function(){var ac=ensure();return ac?(master||ac.destination):null};
+ window.UVaudioState=function(){return ctx?ctx.state:'none'};
  window.UVswipeSound=function(dir){
   if(!interacted||muted())return;
   var ac=ensure();if(!ac)return;
   try{
    window.__uvSwipeCount++;
    var t=ac.currentTime,dur=.28;
-   var len=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
-   for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
-   var src=ac.createBufferSource();src.buffer=buf;
+   var src=ac.createBufferSource();src.buffer=noiseBuf;
    var bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.1;
    bp.frequency.setValueAtTime(dir>0?420:980,t);
    bp.frequency.exponentialRampToValueAtTime(dir>0?980:420,t+dur);
    var g=ac.createGain();g.gain.setValueAtTime(0,t);
    g.gain.linearRampToValueAtTime(.055,t+.07);
    g.gain.exponentialRampToValueAtTime(.001,t+dur);
-   src.connect(bp);bp.connect(g);g.connect(ac.destination);src.start(t);src.stop(t+dur+.02);
+   src.connect(bp);bp.connect(g);g.connect(master||ac.destination);src.start(t);src.stop(t+dur+.02);
    var o=ac.createOscillator(),og=ac.createGain();o.type='sine';
    o.frequency.setValueAtTime(dir>0?520:760,t);
    o.frequency.exponentialRampToValueAtTime(dir>0?760:520,t+.12);
    og.gain.setValueAtTime(.028,t);og.gain.exponentialRampToValueAtTime(.001,t+.14);
-   o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+.15);
+   o.connect(og);og.connect(master||ac.destination);o.start(t);o.stop(t+.15);
   }catch(e){}
  };
  window.UVtickSound=function(){
@@ -485,7 +502,7 @@ window.__uvSwipeCount=0;
   try{var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';
    o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(620,t+.045);
    g.gain.setValueAtTime(.03,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);
-   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.055);}catch(e){}
+   o.connect(g);g.connect(master||ac.destination);o.start(t);o.stop(t+.055);}catch(e){}
  };
 })();
 let pendingDir=0,pendingTarget=null;
@@ -819,8 +836,14 @@ window.__greetHelp=function(){
  starterChips();
 };
 })();
-/* Preview deep-links: ?sheet=about|contact|help  ?stage=0..4 */
-(function(){const q=new URLSearchParams(location.search);const st=q.get('stage');if(st!==null&&!isNaN(+st))showStage(Math.max(0,Math.min(stages.length-1,+st)));const rv=q.get('review');if(rv!==null&&!isNaN(+rv)){revIdx=Math.max(0,Math.min(revCards.length-1,+rv-1));renderReview()}const sh=q.get('sheet');if(sh&&document.getElementById('sheet-'+sh))openSheet(sh)})();
+/* Deep-links: #home #exclusive #shoots #services #reviews (service-page back button -> #services) + preview ?sheet=about|contact|help ?stage=0..4 */
+(function(){const HASH_STAGE={home:0,exclusive:1,shoots:2,services:3,reviews:4,trusted:4};
+function stageFromHash(){const h=(location.hash||'').replace('#','').toLowerCase();return h in HASH_STAGE?HASH_STAGE[h]:null}
+function openHashStage(){const i=stageFromHash();if(i===null)return false;showStage(i);if(reduced)stages[i].scrollIntoView();return true}
+const q=new URLSearchParams(location.search);const st=q.get('stage');
+if(!openHashStage()&&st!==null&&!isNaN(+st))showStage(Math.max(0,Math.min(stages.length-1,+st)));
+addEventListener('hashchange',openHashStage);
+const rv=q.get('review');if(rv!==null&&!isNaN(+rv)){revIdx=Math.max(0,Math.min(revCards.length-1,+rv-1));renderReview()}const sh=q.get('sheet');if(sh&&document.getElementById('sheet-'+sh))openSheet(sh)})();
 </script>
 <script>
 /* Live Chat — Tawk.to LAZY: embed loads ONLY on Help Desk Live Chat click, so bubble never shows from start. hideWidget on load/minimize/end; maximize on open; WhatsApp fallback. */
@@ -847,8 +870,8 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
  window.UVopenLiveChat=openLiveChat;
 })();
 /* tap pop sound (live site: soft WebAudio pop on buttons/links) + content protection */
-(function(){var ctx=null;function ensure(){try{if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC()}if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
-function pop(){var ac=ensure();if(!ac)return;try{var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(250,t+.065);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.075)}catch(e){}}
+(function(){
+function pop(){var ac=window.UVaudioEnsure?window.UVaudioEnsure():null;if(!ac)return;try{var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(700,t);o.frequency.exponentialRampToValueAtTime(250,t+.065);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g);g.connect(window.UVaudioDest?window.UVaudioDest():ac.destination);o.start(t);o.stop(t+.075)}catch(e){}}
 document.addEventListener('click',function(e){if(e.target.closest('a,button,.card'))pop()},true);
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 document.addEventListener('dragstart',function(e){if(e.target&&(e.target.tagName==='IMG'||e.target.tagName==='VIDEO'))e.preventDefault()});
@@ -1281,6 +1304,36 @@ track.addEventListener('pointercancel',endDrag,{passive:true});
  lb.addEventListener(t,function(e){e.stopPropagation()},{passive:true});});
 window.__gal={open:function(i){openGal(SHOOTS[i])},go:go,close:closeGal,
  state:function(){return{open:open,idx:idx,total:items.length,count:countEl.textContent}}};
+})();
+</script>
+<style>
+/* ===== v33: About/Contact/Help panel scroll + close fix =====
+   Root cause: sticky close X had no z-index, so scrolled panel text
+   painted over it and swallowed the tap. Panel also needs explicit
+   pan-y + overscroll containment so stage swipe never steals scroll. */
+.sheet{z-index:120!important}
+.sheet .panel{height:86dvh;max-height:86dvh;overflow-y:auto!important;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+#sheet-help .panel{height:92dvh;max-height:92dvh;padding-bottom:0}
+.sheet .panel .x{position:sticky;top:0;z-index:50;float:right;width:44px;height:44px;font-size:18px;background:rgba(15,5,32,.94);border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 20px rgba(0,0,0,.5);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#sheet-help .panel .x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;z-index:50}
+</style>
+<script>
+(function(){
+ /* Keep stage swipe/wheel handlers completely out of open panels */
+ document.querySelectorAll('.sheet').forEach(function(sh){
+  ['touchstart','touchmove','touchend','wheel'].forEach(function(t){
+   sh.addEventListener(t,function(e){e.stopPropagation()},{passive:true});
+  });
+ });
+ /* Close X: direct tap handler (click suppressor can't block it) */
+ document.querySelectorAll('.sheet .panel .x').forEach(function(b){
+  var close=function(e){e.preventDefault();e.stopPropagation();if(window.closeSheets)closeSheets()};
+  b.addEventListener('touchend',close,{passive:false});
+  b.addEventListener('click',close);
+ });
+ /* Every open starts at panel top */
+ var origOpen=window.openSheet;
+ if(origOpen)window.openSheet=function(a){origOpen(a);var p=document.querySelector('#sheet-'+a+' .panel');if(p)p.scrollTop=0};
 })();
 </script>
 </body></html>
