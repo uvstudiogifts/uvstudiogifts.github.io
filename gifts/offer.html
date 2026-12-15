@@ -1744,7 +1744,7 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
 <script>
 document.addEventListener('contextmenu',e=>e.preventDefault());
 spark.innerHTML=Array.from({length:30},(_,i)=>`<i style="left:${i*37%97}%;top:${i*53%93}%;font-size:${10+i%4*5}px;animation-delay:${i*.13}s">✦</i>`).join('');
-function openP(n){document.getElementById('sheet-'+n).classList.add('open')}
+function openP(n){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('open')});var el=document.getElementById('sheet-'+n);if(el){el.classList.add('open');var p=el.querySelector('.panel');if(p)p.scrollTop=0}if(n==='help'&&window.__greetHelp)window.__greetHelp()}
 function closeP(n){document.getElementById('sheet-'+n).classList.remove('open')}
 </script>
 
