@@ -1531,7 +1531,7 @@ main{position:relative;z-index:1}
 .uv-gal{position:relative;background:#fff;border-radius:18px;overflow:hidden}
 .uv-gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .uv-gal-track::-webkit-scrollbar{display:none}
-.uv-gal-slide{flex:0 0 100%;scroll-snap-align:center;position:relative;background:#fff;display:flex;align-items:center;justify-content:center;min-height:0}
+.uv-gal-slide{flex:0 0 100%;scroll-snap-align:center;position:relative;background:#fff;display:flex;align-items:center;justify-content:center;min-height:320px}
 .prod-media .uv-gal-slide img{width:100%;height:auto;max-height:46vh;object-fit:contain!important;background:#fff;display:block}
 .uv-gal-slide video{width:100%;height:52vh;object-fit:contain;background:#140826;display:block}
 .uv-gal-badge{position:absolute;top:10px;left:10px;background:rgba(20,8,38,.82);color:#ffd782;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;z-index:3}
@@ -1547,10 +1547,11 @@ main{position:relative;z-index:1}
 </style>
 <script id="uv-v4-js">
 (function(){
-/* Karthik product photos/videos send panna, inga per-product update pannalam:
-   'PRODUCT NAME':{images:['url1','url2','url3'],video:'video-url'} */
+/* Per-product media map (empty ipo): Karthik send panna SAME product-oda
+   vera angle/color/position photos + andha product video mattum inga add pannalam.
+   Vera product photo eppavum varadhu.
+   Example: 'HEART HANDLE MAGIC MUG':{images:['angle1','angle2','color2'],video:'magic-mug.mp4'} */
 window.UV_PRODUCT_MEDIA=window.UV_PRODUCT_MEDIA||{};
-var DEMO_VIDEO='../uv-gifts-diya-360-v10.mp4';
 /* Golden Sparkles background */
 var cv=document.createElement('canvas');cv.id='uvSparkles';document.body.prepend(cv);
 var ctx=cv.getContext('2d'),W,H,parts=[];
@@ -1573,26 +1574,23 @@ function build(){
  var name=nameEl.textContent.trim();if(!name||media.dataset.galFor===name)return;
  var prod=null;if(window.CATALOG)CATALOG.prods.forEach(function(p){if(p.n===name)prod=p;});
  var custom=UV_PRODUCT_MEDIA[name];
- var imgs=[],video=DEMO_VIDEO,demo=true;
- if(custom){imgs=(custom.images||[]).slice(0,3);video=custom.video||'';demo=false;}
- if(!imgs.length&&prod){
-   imgs=[prod.img];
-   CATALOG.prods.forEach(function(p){if(imgs.length<3&&p.c===prod.c&&p.img&&imgs.indexOf(p.img)<0)imgs.push(p.img);});
- }
+ var imgs=[],video='';
+ if(custom){imgs=(custom.images||[]).slice(0,4);video=custom.video||'';}
+ if(!imgs.length&&prod&&prod.img)imgs=[prod.img]; /* own photo mattum */
  if(location.search.indexOf('shot')>-1)imgs[0]='shots/demo-pillow.jpg';
  if(!imgs.length)return;
  building=true;media.dataset.galFor=name;
- var slides=imgs.map(function(src,i){return '<div class="uv-gal-slide"><span class="uv-gal-badge">Photo '+(i+1)+'</span><img src="'+esc(src)+'" alt="'+esc(name)+' photo '+(i+1)+'"></div>';}).join('');
- if(video)slides+='<div class="uv-gal-slide"><span class="uv-gal-badge">&#9654; Video'+(demo?' (demo)':'')+'</span><video src="'+esc(video)+'" controls muted loop playsinline preload="metadata"></video></div>';
+ var total0=imgs.length+(video?1:0);var slides=imgs.map(function(src,i){return '<div class="uv-gal-slide">'+(total0>1?'<span class="uv-gal-badge">Photo '+(i+1)+'</span>':'')+'<img src="'+esc(src)+'" alt="'+esc(name)+' photo '+(i+1)+'"></div>';}).join('');
+ if(video)slides+='<div class="uv-gal-slide"><span class="uv-gal-badge">&#9654; Video</span><video src="'+esc(video)+'" controls muted loop playsinline preload="metadata"></video></div>';
  var total=imgs.length+(video?1:0);
  var dots='',thumbs='';
  for(var i=0;i<total;i++){dots+='<button type="button" data-i="'+i+'" aria-label="Slide '+(i+1)+'"></button>';
    thumbs+='<button type="button" data-i="'+i+'">'+(i<imgs.length?'<img src="'+esc(imgs[i])+'" alt="">':'&#9654;')+'</button>';}
- media.innerHTML='<div class="uv-gal"><span class="uv-gal-count">1/'+total+'</span><div class="uv-gal-track">'+slides+'</div><div class="uv-gal-dots">'+dots+'</div><div class="uv-gal-thumbs">'+thumbs+'</div><div class="uv-gal-hint">&#8592; Swipe panni photos / video paarunga &#8594;</div></div>';
+ media.innerHTML='<div class="uv-gal">'+(total>1?'<span class="uv-gal-count">1/'+total+'</span>':'')+'<div class="uv-gal-track">'+slides+'</div>'+(total>1?'<div class="uv-gal-dots">'+dots+'</div><div class="uv-gal-thumbs">'+thumbs+'</div><div class="uv-gal-hint">&#8592; Swipe panni photos / video paarunga &#8594;</div>':'')+'</div>';
  var track=media.querySelector('.uv-gal-track'),count=media.querySelector('.uv-gal-count');
  function setOn(idx){media.querySelectorAll('.uv-gal-dots button').forEach(function(b,i){b.classList.toggle('on',i===idx);});
   media.querySelectorAll('.uv-gal-thumbs button').forEach(function(b,i){b.classList.toggle('on',i===idx);});
-  count.textContent=(idx+1)+'/'+total;
+  if(count)count.textContent=(idx+1)+'/'+total;
   var v=media.querySelector('video');if(v&&idx!==total-1)v.pause();}
  setOn(0);
  track.addEventListener('scroll',function(){setOn(Math.round(track.scrollLeft/track.clientWidth));},{passive:true});
