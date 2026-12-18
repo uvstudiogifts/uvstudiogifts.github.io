@@ -4,6 +4,24 @@ var bySlug={},codeMap={};
 D.categories.forEach(function(c){bySlug[c.slug]=c;c.gifts.forEach(function(g){g.variants.forEach(function(v,i){(codeMap[v.code.toUpperCase()]=codeMap[v.code.toUpperCase()]||[]).push({cat:c,gift:g,variant:v,index:i})})})});
 function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+
+function showAddedPopup(c,g,v){
+ var old=document.getElementById('uvAddedPop');if(old)old.remove();
+ var wrap=document.createElement('div');wrap.id='uvAddedPop';
+ wrap.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(10,2,20,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif';
+ wrap.innerHTML='<div style="width:min(390px,100%);background:linear-gradient(160deg,#3b0764,#1e0533);border:1.5px solid #f59e0b;border-radius:24px;padding:26px 22px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6)">'
+ +'<div style="width:72px;height:72px;margin:0 auto 14px;border-radius:50%;border:2px solid #fbbf24;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fbbf24">✓</div>'
+ +'<div style="font-family:Georgia,serif;font-size:26px;font-weight:800">Added to <span style="color:#fbbf24;font-style:italic">Cart!</span></div>'
+ +'<div style="color:#e9d5ff;margin:12px 0 4px;font-size:16px;font-weight:700">'+esc(g.name)+'</div>'
+ +'<div style="color:#d8b4fe;font-size:14px">'+esc(c.name)+' · Code: '+esc(v.code)+(v.size?' · '+esc(v.size):'')+'</div>'
+ +'<div style="color:#fbbf24;font-size:22px;font-weight:800;margin:12px 0 20px">'+inr(v.price)+'</div>'
+ +'<a href="cart.html" style="display:block;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#2a0640;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:15px;margin-bottom:12px">View Cart</a>'
+ +'<button type="button" id="uvAddedContinue" style="width:100%;background:transparent;color:#fff;border:1.5px solid #a855f7;font-weight:700;font-size:16px;border-radius:999px;padding:14px;cursor:pointer">Continue Shopping</button></div>';
+ document.body.appendChild(wrap);
+ document.getElementById('uvAddedContinue').onclick=function(){wrap.remove()};
+ wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.remove()});
+}
+
 function toast2(m){if(window.toast){toast(m);return}var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;background:#2a0640;color:#fde68a;border:1.5px solid #f59e0b;border-radius:999px;padding:12px 20px;font:700 15px Arial;box-shadow:0 10px 30px rgba(0,0,0,.5)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 var css=document.createElement('style');css.textContent=
 '.uv-ind{max-width:1180px;margin:0 auto;padding:14px 14px 110px;font-family:Arial,sans-serif;color:#fff;position:relative;z-index:2}'+
@@ -294,7 +312,7 @@ if(page=='gift-detail.html'){
      sw.addEventListener('click',function(e){if(Math.abs(e.clientX-downX)>12||Math.abs(e.clientY-downY)>12)return;var im=e.target.closest('img');if(im)openZoom(im.currentSrc||im.src)});
      var note=host.querySelector('.uv-ind-note');if(note)note.textContent='Tap photo to zoom · Note: Product images may vary slightly due to photography lighting.';
    })();
-   document.getElementById('uvIndAdd').onclick=function(){storeItem('uvGiftCartV1',cat,gift,cur(),swipeExtra());toast2('Added to cart')};
+   document.getElementById('uvIndAdd').onclick=function(){var v=cur();storeItem('uvGiftCartV1',cat,gift,v,swipeExtra());showAddedPopup(cat,gift,v)};
    document.getElementById('uvIndWish').onclick=function(){storeItem('uvGiftFavV1',cat,gift,cur(),swipeExtra());toast2('Added to Wishlist')};
    document.getElementById('uvIndOrder').onclick=function(){storeItem('uvGiftCartV1',cat,gift,cur(),swipeExtra());location.href='cart.html'};
   }
