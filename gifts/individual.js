@@ -138,18 +138,35 @@ function uvStartReserve(fingerprint){
  // Pazhaya script-na response varadhu, silent-a fail aagum (alert varadhu).
  uvReservePromise=uvJsonp({action:'reserve',clientId:r.clientId},20000).then(function(res){
   uvReservePromise=null;
-  if(res&&res.ok&&res.orderId){r.orderId=res.orderId;r.ts=Date.now();uvReserveSave(r)}
+  if(res&&res.ok&&res.orderId){r.orderId=res.orderId;r.ts=Date.now();
+   var cur=uvReserveLoad();if(cur&&cur.clientId===r.clientId)uvReserveSave(r)}
   return r;
  });
  return uvReservePromise;
 }
-function uvSyncOrderId(snap,onDone){
+function uvAdoptOrderId(snap,orderId){
+ if(!snap||!orderId)return false;
+ var changed=snap.orderId!==orderId||!snap.serverConfirmed;
+ snap.orderId=orderId;snap.serverConfirmed=true;uvSaveSnap(snap);
+ if(typeof uvFillThanks=='function')uvFillThanks(snap);
+ return changed;
+}
+function uvSyncOrderId(snap,onDone,onId){
  if(!snap||!snap.clientId){if(onDone)onDone(snap);return Promise.resolve(snap)}
  if(snap.serverConfirmed&&snap.orderId){if(onDone)onDone(snap);return Promise.resolve(snap)}
  var key=snap.clientId;
  if(uvSyncBusy[key]){if(onDone)(uvSyncWaiters[key]=uvSyncWaiters[key]||[]).push(onDone);return uvSyncBusy[key]}
  var prom=new Promise(function(resolve){
-  var finished=false,launched=0;
+  var finished=false,launched=0,idKnown=false;
+  function adopt(id){if(!id||idKnown)return;idKnown=true;uvAdoptOrderId(snap,id);if(onId)try{onId(snap)}catch(e){}}
+  // Reserve request in-flight irundha, adhu return panna ID-a udane popup/
+  // receipt-la kaatidu — create response-kaga wait panna vendaam.
+  var _rl=uvReserveLoad();if(_rl&&_rl.clientId===snap.clientId&&_rl.orderId)adopt(_rl.orderId);
+  if(uvReservePromise)uvReservePromise.then(function(r){if(r&&r.clientId===snap.clientId)adopt(r.orderId)});
+  var _poll=setInterval(function(){if(finished){clearInterval(_poll);return}
+   var rr=uvReserveLoad();if(rr&&rr.clientId===snap.clientId&&rr.orderId)adopt(rr.orderId);
+   if(idKnown)clearInterval(_poll)},700);
+  setTimeout(function(){clearInterval(_poll)},25000);
   function finish(){if(finished)return;finished=true;delete uvSyncBusy[key];var w=uvSyncWaiters[key]||[];delete uvSyncWaiters[key];w.forEach(function(f){try{f(snap)}catch(e){}});if(onDone)try{onDone(snap)}catch(e){}resolve(snap)}
   var slimItems=(snap.items||[]).map(function(x){return{category:x.category,code:x.code,name:x.name,model:x.model||'',size:x.size||'',price:x.price,qty:x.qty||1}});
   var det={code:snap.code,itemName:snap.itemName,items:slimItems,lines:snap.lines||[],orderDateTime:snap.orderDateTime||snap.confirmedAt,customer:snap.customer||null};
@@ -157,7 +174,7 @@ function uvSyncOrderId(snap,onDone){
    if(finished||launched>=6)return;launched++;
    uvJsonp({action:'create',clientId:snap.clientId,total:snap.total,items:(snap.lines||[]).join('\n'),details:JSON.stringify(det)},12000).then(function(res){
     if(finished)return;
-    if(res&&res.ok&&res.orderId){snap.orderId=res.orderId;snap.serverConfirmed=true;uvSaveSnap(snap);if(typeof uvFillThanks=='function')uvFillThanks(snap);
+    if(res&&res.ok&&res.orderId){adopt(res.orderId);
      try{uvSendOrderBeacon(snap.clientId,snap.total,snap.lines||[snap.itemName||snap.code],snap.confirmedAt,det)}catch(e){}
      finish();return}
     if(launched<6)setTimeout(attempt,1200);else finish();
@@ -299,6 +316,10 @@ if(page=='frames.html'){
  if(cartBtn)cartBtn.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();location.href='cart.html'},true);
 }
 if(page=='cart.html'){
+ // Order ID reserve cart page-laye start: checkout varaikum ID ready aagidum,
+ // Thank-You popup-la gift code mattum varadhu, Order ID-yum varum.
+ try{var _cItems=loadArr('uvGiftCartV1').concat(loadCustom());
+  if(_cItems.length)uvStartReserve(_cItems.map(function(x){return x.code+'x'+(x.qty||1)}).join(',')+'|'+_cItems.reduce(function(a,x){return a+(x.price||0)*(x.qty||1)},0))}catch(e){}
  function enhanceCart(){
   var a=loadArr('uvGiftCartV1'),all=a.concat(loadCustom());
   document.querySelectorAll('#cartItems .card').forEach(function(card,i){
@@ -463,11 +484,11 @@ function uvBuildThanksMask(snap){
   return m;
 }
 function uvFillThanks(snap){
-  var synced=!!(snap.serverConfirmed&&snap.orderId);
+  var synced=!!snap.orderId;
   // INSTANT: Pay/Share eppavum enable. ID reserve aagirundha ID-oda,
   // illana code-oda pay panna mudiyum, ID vandhadhum note update aagum.
   var payNote=synced?snap.orderId:(snap.code+' '+inr(snap.total));
-  document.querySelectorAll('[id="thanksCode"]').forEach(function(tc){tc.textContent=(synced?'Order ID '+snap.orderId:'Order Confirmed')+' · Code '+snap.code+' · Total '+inr(snap.total)});
+  document.querySelectorAll('[id="thanksCode"]').forEach(function(tc){tc.textContent=(synced?'Order ID '+snap.orderId:'Order ID generating…')+' · Code '+snap.code+' · Total '+inr(snap.total)});
   document.querySelectorAll('[id="receiptPendingNote"]').forEach(function(pn){pn.textContent='Receipt status: '+payStatusText(snap)+(snap.paymentStatus=='advance'?' · Balance '+inr(snap.balance):'')});
   document.querySelectorAll('[id="payAdvance"]').forEach(function(pa){pa.href=upiHref(null,'Advance '+payNote);pa.style.opacity='1';pa.style.pointerEvents='';pa.onclick=function(){snap.paymentIntent='advance';uvSaveSnap(snap)}});
   document.querySelectorAll('[id="payFull"]').forEach(function(pf){pf.textContent='💜 Pay Full '+inr(snap.total);pf.href=upiHref(snap.total,'Full '+payNote);pf.style.opacity='1';pf.style.pointerEvents='';pf.onclick=function(){snap.paymentIntent='full';uvSaveSnap(snap)}});
@@ -484,7 +505,9 @@ function uvCloseThanksManual(){
 function armThanksGuard(){
   var snap=uvThanksSnap();
   if(!snap){try{var rs=JSON.parse(localStorage.getItem('uvReceiptV1')||'null');if(rs&&rs.clientId&&!rs.serverConfirmed)uvSyncOrderId(rs)}catch(e){}return false}
-  if(snap.clientId&&!snap.serverConfirmed)uvSyncOrderId(snap);
+  if(snap.clientId&&!snap.serverConfirmed){var _rr=uvReserveLoad();
+   if(_rr&&_rr.clientId===snap.clientId&&_rr.orderId)uvAdoptOrderId(snap,_rr.orderId);
+   else uvSyncOrderId(snap)}
   if(page=='order-receipt.html')return false; // receipt page-la download panna vidanum; Back vandha popup page
   uvClearCartAfterOrder(); // order place aanadhum cart clear — reopen-layum clear dhaan
   var m=uvBuildThanksMask(snap);uvFillThanks(snap);
@@ -535,7 +558,7 @@ if(page=='order-receipt.html'){
 
  function downloadReceiptImage(){
   if(!snapR||!snapR.code){toast2('No confirmed order yet');return}
-  if(snapR.clientId&&!snapR.serverConfirmed){toast2('Order ID generating… please wait');uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.serverConfirmed)downloadReceiptImage();else toast2('Order ID innum varala, konjam wait panni try pannunga')});return}
+  if(snapR.clientId&&!snapR.orderId){toast2('Order ID generating… please wait');uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.orderId)downloadReceiptImage();else toast2('Order ID innum varala, konjam wait panni try pannunga')},function(){renderReceipt()});return}
   renderReceipt();
   var card=document.getElementById('receiptCard');
   if(!card){downloadReceiptImageLegacy();return}
@@ -551,7 +574,7 @@ if(page=='order-receipt.html'){
  }
  function downloadReceiptImageLegacy(){
   if(!snapR||!snapR.code){toast2('No confirmed order yet');return}
-  if(snapR.clientId&&!snapR.serverConfirmed){toast2('Order ID generating… please wait');uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.serverConfirmed)downloadReceiptImage();else toast2('Order ID innum varala, konjam wait panni try pannunga')});return}
+  if(snapR.clientId&&!snapR.orderId){toast2('Order ID generating… please wait');uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.orderId)downloadReceiptImage();else toast2('Order ID innum varala, konjam wait panni try pannunga')},function(){renderReceipt()});return}
   var W=1080,lines=[];
   lines.push(['Order ID',snapR.orderId||'—']);
   lines.push(['Order Date & Time',fmtDT(snapR.orderDateTime||snapR.confirmedAt)]);
@@ -597,7 +620,7 @@ if(page=='order-receipt.html'){
    var rItems=(snapR.items&&snapR.items.length)?snapR.items:null;
    var rLines=rItems?rItems.map(function(x){return '<div><span><b>'+esc(x.category||'')+' · '+esc(x.code||'')+'</b><br>'+esc(x.name||'')+(x.model?'<br><small>'+esc(x.model)+'</small>':'')+(x.size?'<br><small>'+esc(x.size)+'</small>':'')+'<br><small>Qty '+(x.qty||1)+'</small></span><b>'+inr((x.price||0)*(x.qty||1))+'</b></div>'}).join('')
      :'<div><span>'+esc(snapR.itemName||snapR.code)+'</span><b>'+inr(snapR.total)+'</b></div>';
-   rowsEl.innerHTML='<div><span>Order ID</span><b>'+esc(snapR.serverConfirmed&&snapR.orderId?snapR.orderId:'Generating…')+'</b></div>'
+   rowsEl.innerHTML='<div><span>Order ID</span><b>'+esc(snapR.orderId?snapR.orderId:'Generating…')+'</b></div>'
     +'<div><span>Order Date &amp; Time</span><b>'+esc(fmtDT(snapR.orderDateTime||snapR.confirmedAt))+'</b></div>'+rLines
     +'<div><span>Courier / Designing</span><span>Extra</span></div><div class="total"><span>Total</span><span>'+inr(snapR.total)+'</span></div>'
     +'<div><span>'+(snapR.paymentStatus=='full'?'Paid Amount':snapR.paymentStatus=='advance'?'Advance Received':'Paid Amount')+'</span><b>'+inr(paid)+'</b></div>'
@@ -624,7 +647,7 @@ if(page=='order-receipt.html'){
  window.addEventListener('popstate',function(){var has=false;try{has=!!localStorage.getItem('uvThanksV1')}catch(e){}location.href=has?'order-confirmation.html':'index.html'});
  // Confirm alert server-ku pogalana, receipt open-la same clientId-la marupadiyum anuppum (dedupe, duplicate varadhu)
  if(snapR&&snapR.code&&snapR.clientId&&!snapR.serverConfirmed){
-   uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.serverConfirmed)uvFetchStatus(snapR,function(){renderReceipt()})});
+   uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.serverConfirmed)uvFetchStatus(snapR,function(){renderReceipt()})},function(){renderReceipt()});
    window.addEventListener('pagehide',function(){uvBeaconIfUnsynced(snapR)});
  }
  // Live status hook: owner Telegram-la verify pannadhum receipt refresh-la update aagum.

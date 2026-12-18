@@ -469,7 +469,7 @@ var orderText='Hi UV Studio! I have a doubt about my order:\n'+itemName+' (Code:
 document.getElementById('askBtn').href='https://wa.me/917010744548?text='+encodeURIComponent(orderText);
 function upiLink(amount,note){var u='upi://pay?pa=7010744548@okbizaxis&pn='+encodeURIComponent('UV Studio and Gifts')+'&cu=INR&tn='+encodeURIComponent(note.slice(0,78));if(amount)u+='&am='+amount;return u}
 function fillThanks(snap){
- document.getElementById('thanksCode').textContent='Code '+snap.code+' · Total '+inr(snap.total);
+ document.getElementById('thanksCode').textContent='Order ID '+(snap.orderId||'generating…')+' · Code '+snap.code+' · Total '+inr(snap.total);
  document.getElementById('payAdvance').href=upiLink(null,'Advance payment: '+snap.itemName+' ('+snap.code+'), Photo Frame 12x18');
  var pf=document.getElementById('payFull');pf.textContent='💜 Pay Full '+inr(snap.total);
  pf.href=upiLink(snap.total,'Full payment: '+snap.itemName+' ('+snap.code+'), Photo Frame 12x18');
