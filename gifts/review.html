@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Rate Your Gift — UV Studio and Gifts</title>
+<meta name="description" content="Rate your UV Studio and Gifts order.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(900px 600px at 50% -10%,#4c1d95 0%,#240046 45%,#12001f 100%);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.back{width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#ffe08a,#f5a623);color:#2a1200;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;text-decoration:none;box-shadow:0 4px 0 #9a6206;flex:0 0 auto}
+h1{font-size:30px;letter-spacing:.2px}
+.sub{color:#d8c7ff;font-size:14px;margin-top:3px}
+.card{background:rgba(38,6,72,.92);border:1.5px solid #f5a623;border-radius:22px;padding:20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:16px}
+.hello{font-size:17px;line-height:1.55;color:#f5f3ff}
+.hello b{color:#ffcf6e}
+.orderline{color:#cdb8ff;font-size:13.5px;margin-top:6px}
+label{display:block;color:#ffcf6e;font-size:12px;font-weight:bold;letter-spacing:1.6px;margin:18px 0 8px}
+select,textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid #7c3aed;background:#1b0333;color:#fff;font-size:16px;outline:none;font-family:Arial,Helvetica,sans-serif}
+select:focus,textarea:focus{border-color:#f5a623}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+.itemcard{background:#1e0433;border:1.5px solid rgba(168,85,247,.7);border-radius:16px;padding:14px 16px;margin-top:16px}
+.itemcard .nm{font-size:17px;font-weight:bold;line-height:1.4}
+.itemcard .meta{color:#c4b5fd;font-size:13px;margin-top:4px;line-height:1.5}
+.pick{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+.pick button{background:none;border:0;font-size:46px;line-height:1;color:#5b21b6;cursor:pointer;padding:2px 3px;-webkit-tap-highlight-color:transparent}
+.pick button.on{color:#fbbf24;text-shadow:0 0 16px rgba(245,158,11,.7)}
+.picklabel{text-align:center;color:#e9d5ff;font-size:14px;min-height:20px}
+.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;margin-top:20px;background:linear-gradient(180deg,#ffe08a,#f5a623);color:#2a1200;box-shadow:0 4px 0 #9a6206;font-family:Arial,Helvetica,sans-serif}
+.btn.ghost{background:transparent;color:#ffcf6e;border:1.5px solid #f5a623;box-shadow:none}
+.btn.google{background:#fff;color:#1f2937;box-shadow:0 4px 0 #9ca3af}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.note{color:#d8c7ff;font-size:13px;line-height:1.55;margin-top:12px;text-align:center}
+.error{display:none;color:#fda4af;text-align:center;margin-top:14px;font-size:14.5px;line-height:1.55;font-weight:bold}
+.state{text-align:center;padding:14px 4px}
+.state .big{font-size:44px;line-height:1}
+.state h2{font-size:22px;margin:12px 0 8px}
+.state p{color:#e9d5ff;font-size:15px;line-height:1.6}
+#formCard,#doneCard{display:none}
+.popwrap{position:fixed;inset:0;background:rgba(10,0,24,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.popwrap.show{display:flex}
+.pop{background:linear-gradient(180deg,#2a0640,#160328);border:2px solid #f5a623;border-radius:26px;padding:34px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55);max-width:340px;width:100%;animation:popin .25s ease}
+@keyframes popin{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.pop .tick{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(180deg,#4ade80,#16a34a);display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;box-shadow:0 6px 0 #14532d}
+.pop h2{font-size:24px;line-height:1.35}
+.pop p{color:#e9d5ff;font-size:14.5px;line-height:1.55;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="Back to Gift Store">&#8592;</a>
+    <div><h1>Rate Your Gift</h1><div class="sub">UV Studio and Gifts</div></div>
+  </div>
+
+  <div class="card" id="stateCard">
+    <div class="state">
+      <div class="big" id="stateIcon">⭐</div>
+      <h2 id="stateTitle">Loading your order…</h2>
+      <p id="stateText">Please wait a moment.</p>
+      <a class="btn ghost" id="stateBtn" href="index.html" style="display:none">Go to Gift Store</a>
+    </div>
+  </div>
+
+  <div class="card" id="formCard">
+    <p class="hello" id="hello"></p>
+    <p class="orderline" id="orderLine"></p>
+    <div id="itemArea"></div>
+    <label>YOUR RATING</label>
+    <div class="pick" id="pick">
+      <button type="button" data-star="1" aria-label="1 star">★</button>
+      <button type="button" data-star="2" aria-label="2 stars">★</button>
+      <button type="button" data-star="3" aria-label="3 stars">★</button>
+      <button type="button" data-star="4" aria-label="4 stars">★</button>
+      <button type="button" data-star="5" aria-label="5 stars">★</button>
+    </div>
+    <div class="picklabel" id="pickLabel">Tap the stars to rate</div>
+    <label for="reviewText">YOUR REVIEW <span style="letter-spacing:0;color:#cdb8ff">(optional)</span></label>
+    <textarea id="reviewText" maxlength="600" placeholder="How was the gift quality, packing and delivery?"></textarea>
+    <button class="btn" id="submitBtn" type="button" disabled>Submit Review</button>
+    <div class="error" id="error" role="alert"></div>
+    <p class="note">Your name and rating will be shown on this gift's page with a Verified Purchase badge.</p>
+  </div>
+
+  <div class="card" id="doneCard">
+    <div class="state">
+      <div class="big">🎉</div>
+      <h2>Thank you for your review!</h2>
+      <p>Your rating now shows on the gift page. It helps other customers choose with confidence.</p>
+      <button class="btn" id="anotherBtn" type="button" style="display:none">Rate Another Gift From This Order</button>
+      <a class="btn google" href="https://g.page/r/CWupeZGlWkDsEAE/review" target="_blank" rel="noopener">★ Also review us on Google</a>
+      <a class="btn ghost" href="index.html">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<div class="popwrap" id="thanksPop" role="dialog" aria-label="Thanks for rating">
+  <div class="pop">
+    <div class="tick">✓</div>
+    <h2>Thanks for rating 👍</h2>
+    <p>Your review has been published on the gift page.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+var UV_STATUS_URL=window.UV_ORDER_STATUS_URL||window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
+function uvJsonp(params,timeoutMs){return new Promise(function(resolve){var cb='uvCb'+Date.now()+Math.floor(Math.random()*1e6);var done=false;var sc=document.createElement('script');function fin(v){if(done)return;done=true;try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);resolve(v)}window[cb]=function(v){fin(v)};sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},timeoutMs||15000);var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');sc.src=UV_STATUS_URL+(UV_STATUS_URL.indexOf('?')>=0?'&':'?')+q+'&callback='+cb;document.head.appendChild(sc)})}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+var q=new URLSearchParams(location.search);
+var r=(q.get('r')||'').trim(),token=(q.get('token')||'').trim();
+var stateCard=document.getElementById('stateCard'),formCard=document.getElementById('formCard'),doneCard=document.getElementById('doneCard');
+var errEl=document.getElementById('error'),submitBtn=document.getElementById('submitBtn');
+var items=[],picked=0,reviewedCodes={};
+var LABELS=['Tap the stars to rate','Poor','Fair','Good','Very good','Excellent!'];
+function showState(icon,title,text,showBtn){
+ document.getElementById('stateIcon').textContent=icon;
+ document.getElementById('stateTitle').textContent=title;
+ document.getElementById('stateText').textContent=text;
+ document.getElementById('stateBtn').style.display=showBtn?'block':'none';
+ stateCard.style.display='block';formCard.style.display='none';doneCard.style.display='none';
+}
+function showError(m){errEl.textContent=m;errEl.style.display=m?'block':'none'}
+function currentItem(){
+ var sel=document.getElementById('itemSel');
+ return items[sel?+sel.value:0]||null;
+}
+function renderItems(){
+ var area=document.getElementById('itemArea');
+ var avail=items.map(function(it,i){return{it:it,i:i}}).filter(function(x){return !reviewedCodes[String(x.it.code||'').toUpperCase()]});
+ if(!avail.length){area.innerHTML='';return false}
+ if(items.length>1){
+  area.innerHTML='<label for="itemSel">SELECT THE GIFT TO RATE</label><select id="itemSel">'
+   +avail.map(function(x){var it=x.it;return '<option value="'+x.i+'">'+esc(it.name||'Gift')+(it.code?' — '+esc(it.code):'')+'</option>'}).join('')
+   +'</select>';
+ }else{
+  var it=items[0];
+  var meta=[it.category,it.code?('Code: '+it.code):'',it.price?inr(it.price):'',it.qty&&Number(it.qty)>1?('Qty: '+it.qty):''].filter(Boolean).join(' · ');
+  area.innerHTML='<div class="itemcard"><div class="nm">'+esc(it.name||'Your gift')+'</div>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+'</div>';
+ }
+ return true;
+}
+function resetForm(){
+ picked=0;showError('');
+ document.getElementById('reviewText').value='';
+ document.querySelectorAll('#pick button').forEach(function(b){b.className=''});
+ document.getElementById('pickLabel').textContent=LABELS[0];
+ submitBtn.disabled=true;submitBtn.textContent='Submit Review';
+}
+document.querySelectorAll('#pick button').forEach(function(b){
+ b.addEventListener('click',function(){
+  picked=+b.getAttribute('data-star');
+  document.querySelectorAll('#pick button').forEach(function(x){x.className=(+x.getAttribute('data-star')<=picked?'on':'')});
+  document.getElementById('pickLabel').textContent=LABELS[picked]+' — '+picked+' of 5 stars';
+  submitBtn.disabled=false;showError('');
+ });
+});
+submitBtn.addEventListener('click',function(){
+ var it=currentItem();
+ if(!picked){showError('Please tap the stars to give your rating.');return}
+ if(!it){showError('Please select the gift to rate.');return}
+ showError('');
+ submitBtn.disabled=true;submitBtn.textContent='Submitting…';
+ uvJsonp({action:'submitReview',r:r,token:token,stars:picked,text:document.getElementById('reviewText').value.trim(),code:it.code||''},20000).then(function(res){
+  if(!res){
+   submitBtn.disabled=false;submitBtn.textContent='Submit Review';
+   showError('We could not submit your review right now. Please check your internet connection and try again.');
+   return;
+  }
+  if(!res.ok){
+   submitBtn.disabled=false;submitBtn.textContent='Submit Review';
+   showError(res.error||'This review could not be submitted. Please try again.');
+   return;
+  }
+  reviewedCodes[String(it.code||'').toUpperCase()]=true;
+  var pop=document.getElementById('thanksPop');
+  pop.classList.add('show');
+  setTimeout(function(){
+   pop.classList.remove('show');
+   formCard.style.display='none';stateCard.style.display='none';doneCard.style.display='block';
+   var left=items.some(function(x){return !reviewedCodes[String(x.code||'').toUpperCase()]});
+   document.getElementById('anotherBtn').style.display=(items.length>1&&left)?'block':'none';
+   window.scrollTo({top:0,behavior:'smooth'});
+  },2500);
+ });
+});
+document.getElementById('anotherBtn').addEventListener('click',function(){
+ resetForm();
+ if(renderItems()){doneCard.style.display='none';formCard.style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+});
+if(!r||!token){
+ showState('🔗','This review link is incomplete','Please open the full review link we sent you on WhatsApp after your order was delivered.',true);
+ return;
+}
+uvJsonp({action:'reviewInfo',r:r,token:token},20000).then(function(res){
+ if(!res){showState('📶','We could not load your order','Please check your internet connection and open the review link again.',true);return}
+ if(!res.ok){showState('🔗','This review link is not valid',res.error||'The link may have expired or already been used. Please contact us on WhatsApp if you need help.',true);return}
+ items=(res.items||[]).filter(function(it){return it&&(it.code||it.name)});
+ if(!items.length){showState('🎁','No gift found for this order','Please contact us on WhatsApp if you need help with your review.',true);return}
+ (res.alreadyReviewedCodes||[]).forEach(function(c){reviewedCodes[String(c||'').toUpperCase()]=true});
+ if(res.alreadyReviewed&&items.length<=1)reviewedCodes[String(items[0].code||'').toUpperCase()]=true;
+ var remaining=items.filter(function(it){return !reviewedCodes[String(it.code||'').toUpperCase()]});
+ if(!remaining.length){
+  showState('✓','You have already reviewed this gift','Thank you! Your rating is already showing on the gift page with a Verified Purchase badge.',true);
+  return;
+ }
+ var someReviewed=remaining.length<items.length;
+ var name=(res.customerName||'').trim();
+ document.getElementById('hello').innerHTML=(name?'Hi <b>'+esc(name)+'</b>! ':'Hi! ')+'Thank you for ordering from UV Studio and Gifts. How was your gift?';
+ document.getElementById('orderLine').textContent='Order '+(res.orderId||'')+(someReviewed?' · You have already reviewed one gift from this order — you can rate another gift below.':'');
+ renderItems();
+ stateCard.style.display='none';doneCard.style.display='none';formCard.style.display='block';
+});
+})();
+</script>
+</body>
+</html>

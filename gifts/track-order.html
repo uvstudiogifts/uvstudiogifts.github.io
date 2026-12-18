@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Track Order — UV Studio and Gifts</title>
+<meta name="description" content="Track your UV Studio and Gifts order status with your Order ID and WhatsApp number.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(900px 600px at 50% -10%,#4c1d95 0%,#240046 45%,#12001f 100%);color:#fff;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.back{width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#ffe08a,#f5a623);color:#2a1200;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;text-decoration:none;box-shadow:0 4px 0 #9a6206;flex:0 0 auto}
+h1{font-size:30px;letter-spacing:.2px}
+.sub{color:#d8c7ff;font-size:14px;margin-top:3px}
+.card{background:rgba(38,6,72,.92);border:1.5px solid #f5a623;border-radius:22px;padding:20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:16px}
+label{display:block;color:#ffcf6e;font-size:12px;font-weight:bold;letter-spacing:1.6px;margin:14px 0 8px}
+label:first-child{margin-top:0}
+input{width:100%;padding:15px 14px;border-radius:14px;border:1.5px solid #7c3aed;background:#1b0333;color:#fff;font-size:17px;outline:none}
+input:focus{border-color:#f5a623}
+.btn{display:block;width:100%;text-align:center;border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;margin-top:18px;background:linear-gradient(180deg,#ffe08a,#f5a623);color:#2a1200;box-shadow:0 4px 0 #9a6206;font-family:Arial,Helvetica,sans-serif}
+.btn.green{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;box-shadow:0 4px 0 #14532d}
+.btn.ghost{background:transparent;color:#ffcf6e;border:1.5px solid #f5a623;box-shadow:none}
+.btn:disabled{opacity:.55;cursor:wait}
+.note{color:#d8c7ff;font-size:13px;line-height:1.55;margin-top:12px;text-align:center}
+.orderid{font-size:24px;font-weight:bold;text-align:center;word-break:break-word}
+.orderdate{text-align:center;color:#cdb8ff;font-size:13px;margin-top:5px}
+.items{margin-top:16px;border-top:1px solid rgba(245,166,35,.35);padding-top:14px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(168,85,247,.25);font-size:15px;line-height:1.45}
+.item:last-child{border-bottom:0}
+.item .nm{color:#f5f3ff}
+.item .meta{color:#c4b5fd;font-size:12.5px;margin-top:2px}
+.item .pr{color:#ffcf6e;font-weight:bold;white-space:nowrap}
+.pay{text-align:center;font-weight:bold;margin-top:16px;line-height:1.6}
+.pay .ok{color:#4ade80}
+.pay .pend{color:#ffcf6e}
+.pay .amt{color:#e9e2ff;font-weight:normal;font-size:14px}
+.timeline{margin-top:22px}
+.stage{display:flex;gap:14px;position:relative;padding:0 0 26px}
+.stage:last-child{padding-bottom:2px}
+.stage:before{content:"";position:absolute;left:20px;top:44px;bottom:0;width:3px;background:#7c3aed}
+.stage:last-child:before{display:none}
+.dot{width:43px;height:43px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:bold;background:#2a0652;color:#ffb84d;border:2px solid #f5a623;z-index:1;font-size:16px}
+.stage.done .dot{background:#f5a623;color:#2a1200}
+.stage.now .dot{background:#ec4899;color:#fff;border-color:#fff;box-shadow:0 0 0 5px rgba(236,72,153,.25)}
+.stage h3{font-size:17px;padding-top:3px}
+.stage.now h3{color:#ffcf6e}
+.stage p{color:#cdb8ff;font-size:13px;margin-top:4px;line-height:1.45}
+.badge{display:inline-block;background:#ec4899;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-left:8px;vertical-align:2px}
+#result{display:none}
+.error{display:none;color:#fda4af;text-align:center;margin-top:12px;font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="Back to Gift Store">&#8592;</a>
+    <div><h1>Track Order</h1><div class="sub">UV Studio and Gifts</div></div>
+  </div>
+
+  <div class="card">
+    <label for="orderId">ORDER ID</label>
+    <input id="orderId" type="text" placeholder="UVGIFTS/26/011" autocomplete="off" autocapitalize="characters">
+    <label for="whatsapp">WHATSAPP NUMBER</label>
+    <input id="whatsapp" type="tel" inputmode="numeric" placeholder="Enter your 10-digit WhatsApp number" autocomplete="tel">
+    <button class="btn" id="trackBtn" type="button">Track My Order</button>
+    <div class="error" id="error" role="alert"></div>
+    <p class="note">For your privacy, your order status will be shown only when both details match our records.</p>
+  </div>
+
+  <div class="card" id="result">
+    <div class="orderid" id="resultId"></div>
+    <div class="orderdate" id="resultDate"></div>
+    <div class="items" id="resultItems"></div>
+    <p class="pay" id="resultPay"></p>
+    <div class="timeline" id="timeline"></div>
+    <a class="btn ghost" id="receiptBtn" href="order-receipt.html">View Receipt</a>
+    <a class="btn green" id="waBtn" href="https://wa.me/917010744548?text=Hi%20UV%20Studio%2C%20I%20need%20an%20update%20on%20my%20order." target="_blank" rel="noopener">Ask on WhatsApp</a>
+  </div>
+</div>
+<script>
+(function(){
+var UV_STATUS_URL=window.UV_ORDER_STATUS_URL||window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
+function uvJsonp(params,timeoutMs){return new Promise(function(resolve){var cb='uvCb'+Date.now()+Math.floor(Math.random()*1e6);var done=false;var sc=document.createElement('script');function fin(v){if(done)return;done=true;try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);resolve(v)}window[cb]=function(v){fin(v)};sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},timeoutMs||15000);var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');sc.src=UV_STATUS_URL+(UV_STATUS_URL.indexOf('?')>=0?'&':'?')+q+'&callback='+cb;document.head.appendChild(sc)})}
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+var STAGES=[
+ {t:'Order Confirmed',now:'We have received your order.',done:'We have received your order.'},
+ {t:'Payment Verified',now:'Your payment has been verified by our team.',done:'Your payment has been verified by our team.'},
+ {t:'Designing / Making',now:'Your gift is being designed and prepared with care.',done:'Your gift design and preparation are complete.'},
+ {t:'Waiting for Approval from Customer',now:'Please check the design preview sent to your WhatsApp and confirm your approval.',done:'You have approved the design.'},
+ {t:'Ready to Pickup',now:'Your order is ready. Please visit our studio to collect it.',done:'Your order was ready for pickup.'},
+ {t:'Delivered',now:'Your order has been handed over to you. Thank you for choosing UV Studio!',done:'Your order has been handed over to you.'}
+];
+var btn=document.getElementById('trackBtn'),errEl=document.getElementById('error');
+function showError(m){errEl.textContent=m;errEl.style.display=m?'block':'none'}
+function fmtDate(v){
+ if(!v)return '';
+ var d=new Date(typeof v==='number'||/^\d+$/.test(String(v))?Number(v):v);
+ if(!isNaN(d.getTime())&&(typeof v==='number'||/^\d+$/.test(String(v))||/\d{4}-\d{2}-\d{2}|GMT|UTC/.test(String(v))))
+  return 'Ordered on '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+ return 'Ordered on '+String(v);
+}
+function payHtml(res){
+ var ps=String(res.paymentStatus||'').toLowerCase(),total=Number(res.total||0),paid=Number(res.paidAmount||0);
+ var bal=(res.balance!=null&&res.balance!=='')?Number(res.balance):(total?total-paid:0);
+ var head,cls;
+ if(ps.indexOf('full')>=0||(total>0&&paid>=total&&paid>0)){head='Fully Paid';cls='ok'}
+ else if(ps.indexOf('advance')>=0||paid>0){head='Advance Received';cls='ok'}
+ else if(ps.indexOf('verif')>=0||ps.indexOf('paid')>=0){head='Payment Verified';cls='ok'}
+ else{head='Payment Pending';cls='pend'}
+ var amt=[];
+ if(total>0)amt.push('Total '+inr(total));
+ if(paid>0)amt.push('Paid '+inr(paid));
+ if(bal>0)amt.push('Balance '+inr(bal));
+ return '<span class="'+cls+'">'+head+'</span>'+(amt.length?'<br><span class="amt">'+amt.join(' · ')+'</span>':'');
+}
+function itemsHtml(items){
+ if(!items||!items.length)return '';
+ return items.map(function(it){
+  if(typeof it==='string')return '<div class="item"><div class="nm">'+esc(it)+'</div></div>';
+  var name=it.name||it.itemName||it.title||'Gift';
+  var meta=[it.category,it.code?('Code: '+it.code):'',it.qty&&Number(it.qty)>1?('Qty: '+it.qty):''].filter(Boolean).join(' · ');
+  var price=it.price!=null?Number(it.price)*(Number(it.qty)||1):null;
+  return '<div class="item"><div><div class="nm">'+esc(name)+'</div>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+'</div>'
+   +(price!=null&&price>0?'<div class="pr">'+inr(price)+'</div>':'')+'</div>';
+ }).join('');
+}
+function render(res){
+ var stage=Math.max(1,Math.min(6,parseInt(res.stage,10)||1));
+ document.getElementById('resultId').textContent=res.orderId||'';
+ document.getElementById('resultDate').textContent=fmtDate(res.orderDateTime);
+ document.getElementById('resultItems').innerHTML=itemsHtml(res.items);
+ document.getElementById('resultPay').innerHTML=payHtml(res);
+ document.getElementById('timeline').innerHTML=STAGES.map(function(s,i){
+  var n=i+1,cls='',badge='',dot=String(n),desc='';
+  if(n<stage){cls='done';dot='✓';desc=s.done}
+  else if(n===stage){cls=(stage===6?'done now':'now');dot=(stage===6?'✓':String(n));badge='<span class="badge">'+(stage===6?'COMPLETED':'CURRENT')+'</span>';desc=s.now}
+  else{desc=(n===5?'We will inform you when your order is ready.':n===6?'Your order will be handed over to you.':s.now)}
+  return '<div class="stage '+cls+'"><div class="dot">'+dot+'</div><div><h3>'+esc(s.t)+badge+'</h3><p>'+esc(desc)+'</p></div></div>';
+ }).join('');
+ var m=String(res.orderId||'').match(/(\d{2})\D+(\d{1,4})\s*$/);
+ document.getElementById('receiptBtn').href=m?('order-receipt.html?r='+m[1]+String(m[2]).padStart(3,'0')):'order-receipt.html';
+ document.getElementById('waBtn').href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I need an update on my order '+(res.orderId||'')+'.');
+ var r=document.getElementById('result');
+ r.style.display='block';
+ r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function track(){
+ var id=document.getElementById('orderId').value.trim().toUpperCase();
+ var num=document.getElementById('whatsapp').value.replace(/\D/g,'');
+ if(num.length===12&&num.indexOf('91')===0)num=num.slice(2);
+ if(num.length===11&&num.indexOf('0')===0)num=num.slice(1);
+ if(id.length<4||!/^[6-9]\d{9}$/.test(num)){
+  showError('Please enter your Order ID and your correct 10-digit WhatsApp number.');
+  return;
+ }
+ showError('');
+ document.getElementById('result').style.display='none';
+ btn.disabled=true;btn.textContent='Checking your order…';
+ uvJsonp({action:'track',orderId:id,whatsapp:num},20000).then(function(res){
+  btn.disabled=false;btn.textContent='Track My Order';
+  if(!res){showError('We could not check your order right now. Please check your internet connection and try again.');return}
+  if(!res.ok){showError(res.error||'Order not found. Please check your Order ID and WhatsApp number and try again.');return}
+  render(res);
+ });
+}
+btn.addEventListener('click',track);
+['orderId','whatsapp'].forEach(function(id){
+ document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter')track()});
+});
+var q=new URLSearchParams(location.search),pre=q.get('orderId')||'';
+if(!pre&&/^\d{5}$/.test(q.get('r')||'')){var r=q.get('r');pre='UVGIFTS/'+r.slice(0,2)+'/'+r.slice(2)}
+if(pre)document.getElementById('orderId').value=pre.toUpperCase();
+})();
+</script>
+</body>
+</html>

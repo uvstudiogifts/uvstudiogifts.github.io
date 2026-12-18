@@ -686,5 +686,91 @@ if(page=='order-receipt.html'){
   document.getElementById('demoReset').onclick=function(){snapR.paymentStatus='pending';snapR.paidAmount=0;snapR.balance=snapR.total;snapR.paymentDateTime=null;saveSnap()};
  }
 }
+// ===== Gift Rating & Reviews (LIVE) =====
+// Real reviews only, loaded from Apps Script (action=reviews) by all variant
+// codes of this gift. No rating form here — customers rate only through the
+// private review link sent after delivery (review.html).
+(function(){
+ if(page!='gift-detail.html')return;
+ var q=new URLSearchParams(location.search),cat=bySlug[q.get('cat')];
+ if(!cat)return;
+ var giftId=q.get('gift'),code=q.get('code'),gift=null;
+ if(giftId)gift=cat.gifts.filter(function(g){return g.id==giftId})[0];
+ if(!gift&&code){var hit=(codeMap[code.toUpperCase()]||[]).filter(function(x){return x.cat.slug==cat.slug})[0];if(hit)gift=hit.gift}
+ if(!gift)return;
+ var host=document.getElementById('uvIndividual');if(!host)return;
+ var codes=gift.variants.map(function(v){return String(v.code||'').toUpperCase()}).filter(function(c,i,a){return c&&a.indexOf(c)==i});
+ if(!codes.length)return;
+ var st=document.createElement('style');
+ st.textContent=
+ '.uv-rev{margin-top:18px;background:linear-gradient(180deg,#2a0640,#160328);border:1.5px solid rgba(245,158,11,.6);border-radius:22px;padding:18px;font-family:Arial,sans-serif;color:#fff}'+
+ '.uv-rev h3{font-family:Georgia,serif;font-size:clamp(23px,5vw,32px);margin:0 0 4px}.uv-rev .sub{color:#e9d5ff;font-size:14px;margin:0 0 14px;line-height:1.5}'+
+ '.uv-rev-sum{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:1px solid rgba(245,158,11,.35);padding-bottom:16px;margin-bottom:6px}'+
+ '.uv-rev-avg{text-align:center;min-width:104px}.uv-rev-avg b{font-size:46px;color:#fbbf24;line-height:1}.uv-rev-avg .stars{font-size:20px;color:#fbbf24;letter-spacing:2px;margin:6px 0 2px}.uv-rev-avg span{color:#e9d5ff;font-size:13px}'+
+ '.uv-rev-bars{flex:1;min-width:190px}.uv-rev-bar{display:flex;align-items:center;gap:9px;font-size:13px;color:#e9d5ff;margin:5px 0}.uv-rev-bar .track{flex:1;height:9px;background:#3b0764;border-radius:99px;overflow:hidden}.uv-rev-bar .fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:99px}'+
+ '.uv-rev-item{padding:15px 0;border-bottom:1px solid rgba(168,85,247,.35)}.uv-rev-item:last-of-type{border-bottom:0}'+
+ '.uv-rev-head{display:flex;align-items:center;gap:11px}.uv-rev-ava{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(160deg,#7e22ce,#2a0640);border:1.5px solid #f59e0b;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fbbf24;font-size:17px}'+
+ '.uv-rev-name{font-weight:800;font-size:15.5px}.uv-rev-badge{display:inline-block;background:#14532d;color:#86efac;border:1px solid #22c55e;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-left:7px;vertical-align:2px}'+
+ '.uv-rev-meta{color:#c4b5fd;font-size:12.5px;margin-top:2px}'+
+ '.uv-rev-stars i,.uv-rev-avg .stars i,.uv-rev-topstars i{font-style:normal}.uv-rev-stars{color:#fbbf24;font-size:17px;letter-spacing:2px;margin:8px 0 4px}.uv-rev-stars .off,.uv-rev-avg .stars .off,.uv-rev-topstars .off{color:#5b21b6}'+
+ '.uv-rev-text{color:#f5f3ff;font-size:15px;line-height:1.55;margin:0}'+
+ '.uv-rev-empty{color:#e9d5ff;font-size:15px;line-height:1.6;text-align:center;padding:16px 6px 8px}'+
+ '.uv-rev-topstars{color:#fbbf24;font-size:16px;letter-spacing:2px;margin:2px 0 4px}.uv-rev-topstars span{color:#e9d5ff;font-size:13.5px;letter-spacing:0;margin-left:7px}';
+ document.head.appendChild(st);
+ function starRow(n){var s='';for(var i=1;i<=5;i++)s+='<i class="'+(i<=n?'':'off')+'">★</i>';return s}
+ function fmtRevDate(v){
+  if(!v)return '';
+  var d=new Date(typeof v==='number'||/^\d+$/.test(String(v))?Number(v):v);
+  if(!isNaN(d.getTime())&&(typeof v==='number'||/^\d+$/.test(String(v))||/\d{4}-\d{2}-\d{2}|GMT|UTC/.test(String(v))))
+   return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  return String(v);
+ }
+ var sec=document.createElement('section');sec.className='uv-rev';sec.id='uvReviews';
+ sec.innerHTML='<h3>Customer Reviews</h3><p class="sub">Reviews for this gift only — '+esc(gift.name)+'.</p>'
+  +'<p class="uv-rev-empty">Loading reviews…</p>';
+ host.appendChild(sec);
+ function render(list){
+  list=(list||[]).filter(function(r){return r&&Number(r.stars)>=1&&Number(r.stars)<=5});
+  list.forEach(function(r){r.stars=Math.round(Number(r.stars))});
+  if(!list.length){
+   sec.innerHTML='<h3>Customer Reviews</h3><p class="sub">Reviews for this gift only — '+esc(gift.name)+'.</p>'
+    +'<p class="uv-rev-empty">No ratings yet — be the first after your order is delivered.</p>';
+   return;
+  }
+  var total=list.length,sum=list.reduce(function(a,r){return a+r.stars},0),avg=sum/total,bars=[0,0,0,0,0,0];
+  list.forEach(function(r){bars[r.stars]++});
+  var barsHtml='';
+  for(var i=5;i>=1;i--){var pct=Math.round(bars[i]/total*100);
+   barsHtml+='<div class="uv-rev-bar"><span>'+i+' ★</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span>'+pct+'%</span></div>'}
+  sec.innerHTML=
+   '<h3>Customer Reviews</h3><p class="sub">Reviews for this gift only — '+esc(gift.name)+'.</p>'
+  +'<div class="uv-rev-sum"><div class="uv-rev-avg"><b>'+avg.toFixed(1)+'</b><div class="stars">'+starRow(Math.round(avg))+'</div><span>'+total+(total==1?' rating':' ratings')+'</span></div>'
+  +'<div class="uv-rev-bars">'+barsHtml+'</div></div>'
+  +list.map(function(r){
+     var name=String(r.name||'Customer').trim()||'Customer';
+     var meta=[fmtRevDate(r.date),r.code?('Code: '+r.code):''].filter(Boolean).join(' · ');
+     return '<div class="uv-rev-item"><div class="uv-rev-head"><div class="uv-rev-ava">'+esc(name.charAt(0).toUpperCase())+'</div>'
+     +'<div><span class="uv-rev-name">'+esc(name)+'</span>'
+     +'<span class="uv-rev-badge">✓ Verified Purchase</span>'
+     +(meta?'<div class="uv-rev-meta">'+esc(meta)+'</div>':'')+'</div></div>'
+     +'<div class="uv-rev-stars">'+starRow(r.stars)+'</div>'
+     +(r.text?'<p class="uv-rev-text">'+esc(r.text)+'</p>':'')+'</div>';
+    }).join('');
+  var box=host.querySelector('.uv-ind-box h3');
+  if(box){
+   var old=host.querySelector('.uv-rev-topstars');if(old)old.remove();
+   var line=document.createElement('div');line.className='uv-rev-topstars';
+   line.innerHTML=starRow(Math.round(avg))+'<span>'+avg.toFixed(1)+' · '+total+(total==1?' rating':' ratings')+' · <a href="#uvReviews" style="color:#fde68a">Read reviews</a></span>';
+   box.parentNode.insertBefore(line,box.nextSibling);
+  }
+ }
+ uvJsonp({action:'reviews',codes:codes.join(',')},15000).then(function(res){
+  if(res&&res.ok)render(res.reviews||[]);
+  else{
+   sec.innerHTML='<h3>Customer Reviews</h3><p class="sub">Reviews for this gift only — '+esc(gift.name)+'.</p>'
+    +'<p class="uv-rev-empty">Reviews could not be loaded right now. Please refresh the page to try again.</p>';
+  }
+ });
+})();
 window.UV_INDIVIDUAL_READY=true;
 })();
