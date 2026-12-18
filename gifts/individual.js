@@ -133,10 +133,18 @@ function uvSyncOrderId(snap,onDone){
   function finish(){delete uvSyncBusy[key];var w=uvSyncWaiters[key]||[];delete uvSyncWaiters[key];w.forEach(function(f){try{f(snap)}catch(e){}});if(onDone)try{onDone(snap)}catch(e){}resolve(snap)}
   function attempt(){
    attempts++;
-   var det={code:snap.code,itemName:snap.itemName,items:snap.items||[],lines:snap.lines||[],orderDateTime:snap.orderDateTime||snap.confirmedAt,customer:snap.customer||null};
-   uvJsonp({action:'create',clientId:snap.clientId,total:snap.total,items:(snap.lines||[]).join('\n'),details:JSON.stringify(det)},25000).then(function(res){
-    if(res&&res.ok&&res.orderId){snap.orderId=res.orderId;snap.serverConfirmed=true;uvSaveSnap(snap);if(typeof uvFillThanks=='function')uvFillThanks(snap);finish();return}
-    if(attempts<10){setTimeout(attempt,3000)}else finish();
+   // Payload small-a vechuko: img/strike madhri thevai illadha fields URL-la vendaam
+   var slimItems=(snap.items||[]).map(function(x){return{category:x.category,code:x.code,name:x.name,model:x.model||'',size:x.size||'',price:x.price,qty:x.qty||1}});
+   var det={code:snap.code,itemName:snap.itemName,items:slimItems,lines:snap.lines||[],orderDateTime:snap.orderDateTime||snap.confirmedAt,customer:snap.customer||null};
+   // 8s timeout: first request alert anupura varaikum server slow-a irundhalum,
+   // retry same clientId-la existing Order ID-a fast-a thirumba vaangum (dedupe).
+   uvJsonp({action:'create',clientId:snap.clientId,total:snap.total,items:(snap.lines||[]).join('\n'),details:JSON.stringify(det)},8000).then(function(res){
+    if(res&&res.ok&&res.orderId){snap.orderId=res.orderId;snap.serverConfirmed=true;uvSaveSnap(snap);if(typeof uvFillThanks=='function')uvFillThanks(snap);
+     // ID vandhadhum beacon: v10 script-la alert idhu dhaan trigger pannum.
+     // Pazhaya script-la alert already sent-na server dedupe, duplicate varadhu.
+     try{uvSendOrderBeacon(snap.clientId,snap.total,snap.lines||[snap.itemName||snap.code],snap.confirmedAt,det)}catch(e){}
+     finish();return}
+    if(attempts<20){setTimeout(attempt,1500)}else finish();
    });
   }
   attempt();
