@@ -43,6 +43,11 @@ function loadArr(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');return A
 function normCustom(x){return{category:'Photo Frame',code:x.code||'FRAME',name:x.name||x.n||'Photo Frame',model:x.model||'',size:x.size||'',price:(x.price!=null?x.price:(x.p||0)),qty:(x.qty!=null?x.qty:(x.q||1)),img:x.img||''}}
 function loadCustom(){return loadArr('uvGiftCustomV1').map(normCustom)}
 function upiHref(amount,note){var u='upi://pay?pa=7010744548@okbizaxis&pn='+encodeURIComponent('UV Studio and Gifts')+'&cu=INR&tn='+encodeURIComponent(String(note||'UV Studio order').slice(0,78));if(amount)u+='&am='+amount;return u}
+function fmtOrderId(yy,n){return 'UVGIFTS/'+yy+'/'+String(n).padStart(3,'0')}
+function nextOrderId(){var yy=String(new Date().getFullYear()).slice(-2),st=null;try{st=JSON.parse(localStorage.getItem('uvOrderSeqV1')||'null')}catch(e){}if(!st||st.yy!==yy)st={yy:yy,n:0};st.n=(st.n||0)+1;try{localStorage.setItem('uvOrderSeqV1',JSON.stringify(st))}catch(e){}return fmtOrderId(yy,st.n)}
+function fmtDT(ts){if(!ts)return '—';var d=new Date(ts);return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true})}
+function payStatusText(snap){if(!snap)return 'PAYMENT PENDING';if(snap.paymentStatus=='full')return 'FULLY PAID '+inr(snap.total);if(snap.paymentStatus=='advance')return 'ADVANCE RECEIVED '+inr(snap.paidAmount||0);return 'PAYMENT PENDING'}
+window.UV_FORMAT_ORDER_ID=fmtOrderId;
 function storeItem(key,c,g,v,extra){
  extra=extra||{};var model=extra.model||v.label,img=extra.img||v.image||g.images[0];
  var a=loadArr(key),name=g.name;
@@ -180,50 +185,96 @@ if(page=='order-confirmation.html'){
   if(!items.length){toast2('Your cart is empty');return}
   var codes=items.map(function(x){return x.code}).join(', ');
   var lines=items.map(function(x){return x.category+' · '+x.name+(x.model?' · '+x.model:'')+(x.size?' ('+x.size+')':'')+' (Code: '+x.code+') x'+(x.qty||1)+' = '+inr((x.price||0)*(x.qty||1))});
-  var body={type:'cart-order',total:total,items:lines,ts:new Date().toISOString()};
+  var orderId=nextOrderId(),nowTs=Date.now();var body={type:'cart-order',orderId:orderId,paymentStatus:'pending',total:total,items:lines,ts:new Date(nowTs).toISOString()};
   var url=window.UV_ORDER_ALERT_URL||'';
   if(url)fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).catch(function(){});
-  var snap={code:codes,itemName:lines.join('; '),unit:total,total:total,items:items,lines:lines,confirmedAt:Date.now()};
-  try{localStorage.setItem('uvThanksV1',JSON.stringify(snap));localStorage.removeItem('uvGiftCartV1');localStorage.removeItem('uvGiftCustomV1')}catch(err){}
-  var tc=document.getElementById('thanksCode');if(tc)tc.textContent='Code '+codes+' · Total '+inr(total);
-  var pa=document.getElementById('payAdvance');if(pa)pa.href=upiHref(null,'Advance payment: '+codes);
-  var pf=document.getElementById('payFull');if(pf){pf.textContent='💜 Pay Full '+inr(total);pf.href=upiHref(total,'Full payment: '+codes);}
-  var sr=document.getElementById('shareReceiptBtn');if(sr)sr.href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for my order ('+codes+') Total '+inr(total)+'. Sharing payment receipt.');
+  var snap={orderId:orderId,code:codes,itemName:lines.join('; '),unit:total,total:total,items:items,lines:lines,confirmedAt:nowTs,orderDateTime:nowTs,paymentStatus:'pending',paidAmount:0,balance:total,paymentDateTime:null};
+  try{localStorage.setItem('uvThanksV1',JSON.stringify(snap));localStorage.setItem('uvReceiptV1',JSON.stringify(snap));localStorage.removeItem('uvGiftCartV1');localStorage.removeItem('uvGiftCustomV1')}catch(err){}
+  var tc=document.getElementById('thanksCode');if(tc)tc.textContent='Order ID '+orderId+' · Code '+codes+' · Total '+inr(total);
+  var pa=document.getElementById('payAdvance');if(pa)pa.href=upiHref(null,'Advance '+orderId);pa.onclick=function(){snap.paymentIntent='advance';try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}};
+  var pf=document.getElementById('payFull');if(pf){pf.textContent='💜 Pay Full '+inr(total);pf.href=upiHref(total,'Full '+orderId);pf.onclick=function(){snap.paymentIntent='full';try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}};}
+  var sr=document.getElementById('shareReceiptBtn');if(sr)sr.href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for Order ID '+orderId+' ('+codes+') Total '+inr(total)+'. Sharing my payment screenshot. Please verify and update my receipt.');
   var mask=document.getElementById('thanksMask');if(mask){mask.classList.add('on');document.body.style.overflow='hidden'}
  },true);
 }
 if(page=='order-confirmation.html'){
- try{var savedSnap=JSON.parse(localStorage.getItem('uvThanksV1')||'null');
+ var srBtn=document.getElementById('shareReceiptBtn');
+ if(srBtn&&!document.getElementById('viewReceiptBtn')){
+  var vr=document.createElement('a');vr.id='viewReceiptBtn';vr.href='order-receipt.html';vr.textContent='🧾 View / Download Order Receipt';
+  vr.style.cssText='display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:800;padding:14px 18px;border-radius:999px;margin:10px 0;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#2a0640;box-shadow:0 10px 24px rgba(245,158,11,.35)';
+  srBtn.parentNode.insertBefore(vr,srBtn);
+  var pn=document.createElement('p');pn.id='receiptPendingNote';pn.style.cssText='text-align:center;font-weight:800;color:#fbbf24;margin:2px 0 10px';pn.textContent='Receipt status: PAYMENT PENDING — payment screenshot WhatsApp-la share panna, verify pannadhum Advance Received / Fully Paid nu update aagum.';srBtn.parentNode.insertBefore(pn,srBtn);
+ }
+ try{var savedSnap=JSON.parse(localStorage.getItem('uvThanksV1')||localStorage.getItem('uvReceiptV1')||'null');
   if(savedSnap&&savedSnap.code){
-   var pa2=document.getElementById('payAdvance');if(pa2)pa2.href=upiHref(null,'Advance payment: '+savedSnap.code);
-   var pf2=document.getElementById('payFull');if(pf2){pf2.textContent='💜 Pay Full '+inr(savedSnap.total);pf2.href=upiHref(savedSnap.total,'Full payment: '+savedSnap.code);}
-   var tc2=document.getElementById('thanksCode');if(tc2)tc2.textContent='Code '+savedSnap.code+' · Total '+inr(savedSnap.total);
+   if(!savedSnap.orderId){savedSnap.orderId=nextOrderId();savedSnap.orderDateTime=savedSnap.confirmedAt||Date.now();savedSnap.paymentStatus=savedSnap.paymentStatus||'pending';savedSnap.paidAmount=savedSnap.paidAmount||0;savedSnap.balance=savedSnap.total-(savedSnap.paidAmount||0);try{localStorage.setItem('uvReceiptV1',JSON.stringify(savedSnap))}catch(e3){}}
+   try{if(!localStorage.getItem('uvReceiptV1'))localStorage.setItem('uvReceiptV1',JSON.stringify(savedSnap))}catch(e2){}
+   var pa2=document.getElementById('payAdvance');if(pa2)pa2.href=upiHref(null,'Advance '+savedSnap.orderId);
+   var pf2=document.getElementById('payFull');if(pf2){pf2.textContent='💜 Pay Full '+inr(savedSnap.total);pf2.href=upiHref(savedSnap.total,'Full '+savedSnap.orderId);}
+   var tc2=document.getElementById('thanksCode');if(tc2)tc2.textContent='Order ID '+savedSnap.orderId+' · Code '+savedSnap.code+' · Total '+inr(savedSnap.total);var pn2=document.getElementById('receiptPendingNote');if(pn2)pn2.textContent='Receipt status: '+payStatusText(savedSnap)+(savedSnap.paymentStatus=='advance'?' · Balance '+inr(savedSnap.balance):'');var sr2=document.getElementById('shareReceiptBtn');if(sr2)sr2.href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for Order ID '+savedSnap.orderId+' ('+savedSnap.code+') Total '+inr(savedSnap.total)+'. Sharing my payment screenshot. Please verify and update my receipt.');
   }}catch(e){}
  var closeBtn=document.getElementById('thanksClose');
  if(closeBtn)closeBtn.addEventListener('click',function(){var m=document.getElementById('thanksMask');if(m)m.classList.remove('on');document.body.style.overflow='';try{localStorage.removeItem('uvThanksV1')}catch(e){}});
 }
 if(page=='order-receipt.html'){
- var snapR=null;try{snapR=JSON.parse(localStorage.getItem('uvThanksV1')||'null')}catch(e){}
+ var snapR=null;try{snapR=JSON.parse(localStorage.getItem('uvReceiptV1')||localStorage.getItem('uvThanksV1')||'null')}catch(e){}
  var rowsEl=document.querySelector('#receiptCard .rows');
  var stampEl=document.querySelector('#receiptCard .stamp');
  var shareBtn=document.querySelector('main button.cta');
- if(rowsEl){
+ var printBtn=document.querySelectorAll('main button.ghost')[0];
+ if(printBtn)printBtn.textContent='Download / Print Receipt';
+ function renderReceipt(){
+  if(!rowsEl)return;
   if(snapR&&snapR.code){
+   if(!snapR.orderId){snapR.orderId=nextOrderId();snapR.orderDateTime=snapR.confirmedAt||Date.now();snapR.paymentStatus=snapR.paymentStatus||'pending';snapR.paidAmount=snapR.paidAmount||0;snapR.balance=snapR.total-(snapR.paidAmount||0);try{localStorage.setItem('uvReceiptV1',JSON.stringify(snapR))}catch(e){}}
+   var paid=snapR.paidAmount||0,bal=(snapR.balance!=null?snapR.balance:snapR.total-paid);
    var rItems=(snapR.items&&snapR.items.length)?snapR.items:null;
    var rLines=rItems?rItems.map(function(x){return '<div><span><b>'+esc(x.category||'')+' · '+esc(x.code||'')+'</b><br>'+esc(x.name||'')+(x.model?'<br><small>'+esc(x.model)+'</small>':'')+(x.size?'<br><small>'+esc(x.size)+'</small>':'')+'<br><small>Qty '+(x.qty||1)+'</small></span><b>'+inr((x.price||0)*(x.qty||1))+'</b></div>'}).join('')
      :'<div><span>'+esc(snapR.itemName||snapR.code)+'</span><b>'+inr(snapR.total)+'</b></div>';
-   rowsEl.innerHTML='<div><span>Order Code</span><b>'+esc(snapR.code)+'</b></div>'+rLines
-    +'<div><span>Courier / Designing</span><span>Extra</span></div><div class="total"><span>Total</span><span>'+inr(snapR.total)+'</span></div>';
-   if(stampEl)stampEl.style.display='';
-   var rText='UV Studio & Gifts — Order Receipt\n'+((snapR.lines&&snapR.lines.length)?snapR.lines.join('\n'):(snapR.itemName||snapR.code))+'\nTotal — '+inr(snapR.total)+'\nCourier / Designing Charges extra';
-   window.shareReceipt=function(){if(navigator.share){navigator.share({title:'UV Studio & Gifts Receipt',text:rText})}else{window.open('https://wa.me/?text='+encodeURIComponent(rText),'_blank')}};
+   rowsEl.innerHTML='<div><span>Order ID</span><b>'+esc(snapR.orderId)+'</b></div>'
+    +'<div><span>Order Date &amp; Time</span><b>'+esc(fmtDT(snapR.orderDateTime||snapR.confirmedAt))+'</b></div>'+rLines
+    +'<div><span>Courier / Designing</span><span>Extra</span></div><div class="total"><span>Total</span><span>'+inr(snapR.total)+'</span></div>'
+    +'<div><span>'+(snapR.paymentStatus=='full'?'Paid Amount':snapR.paymentStatus=='advance'?'Advance Received':'Paid Amount')+'</span><b>'+inr(paid)+'</b></div>'
+    +(snapR.paymentStatus=='advance'?'<div><span>Balance to Pay</span><b>'+inr(bal)+'</b></div>':'')
+    +'<div><span>Payment Date &amp; Time</span><b>'+esc(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'</b></div>'
+    +'<div><span>Payment Status</span><b>'+esc(payStatusText(snapR))+'</b></div>';
+   if(stampEl){stampEl.style.display='';stampEl.textContent=payStatusText(snapR);
+    if(snapR.paymentStatus=='pending'||!snapR.paymentStatus){stampEl.style.borderColor='#d97706';stampEl.style.color='#b45309'}
+    else{stampEl.style.borderColor='#16a34a';stampEl.style.color='#15803d'}}
+   var subEl2=document.querySelector('main .sub');
+   if(subEl2)subEl2.textContent=snapR.paymentStatus=='pending'||!snapR.paymentStatus?'Payment screenshot-a WhatsApp-la share pannunga. Verify pannadhum indha receipt Advance Received / Fully Paid nu update aagum.':'Payment verified. Thank you for ordering with UV Studio & Gifts.';
+   var rText='UV Studio & Gifts — Order Receipt\nOrder ID: '+snapR.orderId+'\nOrder Date & Time: '+fmtDT(snapR.orderDateTime||snapR.confirmedAt)+'\n'+((snapR.lines&&snapR.lines.length)?snapR.lines.join('\n'):(snapR.itemName||snapR.code))+'\nTotal — '+inr(snapR.total)+'\nPayment Status: '+payStatusText(snapR)+(snapR.paymentStatus=='advance'?'\nBalance to Pay — '+inr(bal):'')+'\nPayment Date & Time: '+(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'\nCourier / Designing Charges extra';
+   window.shareReceipt=function(){if(navigator.share){navigator.share({title:'UV Studio & Gifts Receipt '+snapR.orderId,text:rText})}else{window.open('https://wa.me/?text='+encodeURIComponent(rText),'_blank')}};
   }else{
-   rowsEl.innerHTML='<div><span>No order yet</span><b>'+inr(0)+'</b></div><div><span>Selected Code</span><b>—</b></div><div class="total"><span>Total</span><span>'+inr(0)+'</span></div>';
+   rowsEl.innerHTML='<div><span>No order yet</span><b>'+inr(0)+'</b></div><div><span>Order ID</span><b>—</b></div><div><span>Order Date &amp; Time</span><b>—</b></div><div class="total"><span>Total</span><span>'+inr(0)+'</span></div><div><span>Payment Date &amp; Time</span><b>—</b></div>';
    if(stampEl)stampEl.style.display='none';
    var subEl=document.querySelector('main .sub');if(subEl)subEl.textContent='No confirmed order yet. Your receipt will appear here after you confirm an order.';
    if(shareBtn){shareBtn.disabled=true;shareBtn.style.opacity='.45';shareBtn.textContent='No Receipt Yet';}
    window.shareReceipt=function(){toast2('No confirmed order yet')};
   }
+ }
+ renderReceipt();
+ // Live status hook (preview-la URL set pannala, so no live call): owner verify pannadhum backend status inga varum.
+ if(snapR&&snapR.orderId&&window.UV_ORDER_STATUS_URL){
+  fetch(window.UV_ORDER_STATUS_URL+(window.UV_ORDER_STATUS_URL.indexOf('?')>=0?'&':'?')+'orderId='+encodeURIComponent(snapR.orderId))
+   .then(function(r){return r.json()}).then(function(st){
+     if(st&&st.paymentStatus){snapR.paymentStatus=st.paymentStatus;snapR.paidAmount=st.paidAmount||0;snapR.balance=snapR.total-(snapR.paidAmount||0);snapR.paymentDateTime=st.paymentDateTime||snapR.paymentDateTime;try{localStorage.setItem('uvReceiptV1',JSON.stringify(snapR))}catch(e){}renderReceipt()}
+   }).catch(function(){});
+ }
+ // PREVIEW ONLY owner-verify simulation (?demo=1) — live-la customer-ku idhu theriyadhu.
+ if(new URLSearchParams(location.search).get('demo')=='1'&&snapR&&snapR.code){
+  var demo=document.createElement('div');
+  demo.style.cssText='max-width:560px;margin:18px auto;padding:16px;border:2px dashed #f59e0b;border-radius:16px;background:#2a0640;color:#fff;font-family:Arial';
+  demo.innerHTML='<b>PREVIEW ONLY — Owner Verify Simulation</b><p style="color:#e9d5ff">Live-la Karthik Telegram/private link-la verify pannuvaru. Inga demo-kaga mattum.</p>'
+   +'<label>Advance amount ₹ <input id="demoAdvAmt" type="number" min="1" style="padding:10px;border-radius:10px;border:1px solid #f59e0b;width:130px"></label> '
+   +'<button id="demoAdv" style="padding:11px 16px;border-radius:999px;border:0;background:#f59e0b;font-weight:800;cursor:pointer">Advance Received</button> '
+   +'<button id="demoFull" style="padding:11px 16px;border-radius:999px;border:0;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">Fully Paid</button> '
+   +'<button id="demoReset" style="padding:11px 16px;border-radius:999px;border:1px solid #f59e0b;background:transparent;color:#fde68a;font-weight:800;cursor:pointer">Reset Pending</button>';
+  var mainEl=document.querySelector('main');if(mainEl)mainEl.appendChild(demo);
+  function saveSnap(){try{localStorage.setItem('uvReceiptV1',JSON.stringify(snapR));localStorage.setItem('uvThanksV1',JSON.stringify(snapR))}catch(e){}renderReceipt()}
+  document.getElementById('demoAdv').onclick=function(){var amt=+document.getElementById('demoAdvAmt').value||0;if(amt<=0||amt>=snapR.total){toast2('Advance amount total-ku keela podunga');return}snapR.paymentStatus='advance';snapR.paidAmount=amt;snapR.balance=snapR.total-amt;snapR.paymentDateTime=Date.now();saveSnap()};
+  document.getElementById('demoFull').onclick=function(){snapR.paymentStatus='full';snapR.paidAmount=snapR.total;snapR.balance=0;snapR.paymentDateTime=Date.now();saveSnap()};
+  document.getElementById('demoReset').onclick=function(){snapR.paymentStatus='pending';snapR.paidAmount=0;snapR.balance=snapR.total;snapR.paymentDateTime=null;saveSnap()};
  }
 }
 window.UV_INDIVIDUAL_READY=true;

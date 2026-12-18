@@ -484,7 +484,25 @@ header{gap:8px}
 #priceBox{min-height:44px;flex-wrap:wrap}
 .btns{flex-wrap:wrap}
 .btns button{flex:1 1 140px}
-</style><style>.uv-line-ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.iconbtn .uv-line-ic{width:21px;height:21px}#topMenu a b{display:grid;place-items:center}#topMenu .uv-line-ic{width:23px;height:23px}</style></head><body>
+</style><style>.uv-line-ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.iconbtn .uv-line-ic{width:21px;height:21px}#topMenu a b{display:grid;place-items:center}#topMenu .uv-line-ic{width:23px;height:23px}</style><style id="frames-responsive-fix-v5">
+/* Size comparison: static, fully responsive, no sideways move */
+.fz-compare{overflow:visible!important;max-width:100%}
+.fz-compare .chart-img{width:100%!important;max-width:100%!important;height:auto!important}
+.v17zoomhint{display:none!important}
+.fz-modal-card{width:min(760px,calc(100vw - 16px))!important;max-height:calc(100dvh - 96px)!important;overflow-y:auto;overflow-x:hidden!important;box-sizing:border-box}
+/* Design folders */
+.fz-folder[aria-expanded="true"]{outline:2px solid #f59e0b;outline-offset:2px}
+.gal-view{scroll-margin-top:90px}
+@media(max-width:640px){.zone-grid{grid-template-columns:1fr 1fr 1fr!important;gap:8px}.fz-folder{padding:14px 4px!important;font-size:12.5px!important}.gal-grid{grid-template-columns:repeat(3,1fr)!important;gap:7px}}
+/* Magic Frame pop responsive */
+.mf-pop-overlay{padding:76px 12px 92px!important;align-items:start!important;box-sizing:border-box}
+.mf-pop-card{width:min(440px,calc(100vw - 24px))!important;max-height:calc(100dvh - 168px)!important;overflow-y:auto;overflow-x:hidden!important;box-sizing:border-box;padding:14px!important}
+.mf-pop-media video{width:100%!important;height:auto!important;max-height:48dvh!important;aspect-ratio:9/16;object-fit:contain!important;background:#000}
+.mf-pop-side h3{margin:12px 0 6px;font-size:24px}
+.mf-pop-side p{margin:0 0 12px;line-height:1.45}
+.mf-pop-x{top:8px!important;right:8px!important}
+@media(min-width:760px){.mf-pop-card{width:min(760px,calc(100vw - 32px))!important;display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:18px;align-items:center}.mf-pop-media video{max-height:70dvh!important}}
+</style></head><body>
 
 <div id="bgFx" aria-hidden="true"></div>
 
@@ -1351,4 +1369,20 @@ if(/cart\.html/.test(location.pathname))renderList('uvGiftCartV1');
 if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
 })();
 </script>
-<script src="individual-data.js"></script><script src="individual.js"></script></body></html>
+<script src="individual-data.js"></script><script src="individual.js"></script><script id="design-folders-fix-v5">
+(function(){
+ var folders=document.querySelectorAll('.fz-folder[data-gal]');
+ folders.forEach(function(btn){
+  btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click',function(){
+   var id=btn.getAttribute('data-gal'), sec=document.getElementById(id);
+   if(!sec)return;
+   var willOpen=sec.hidden;
+   document.querySelectorAll('.gal-view').forEach(function(v){v.hidden=true});
+   folders.forEach(function(b){b.setAttribute('aria-expanded','false')});
+   if(willOpen){sec.hidden=false;btn.setAttribute('aria-expanded','true');
+    setTimeout(function(){sec.scrollIntoView({behavior:'smooth',block:'start'})},30);}
+  });
+ });
+})();
+</script></body></html>
