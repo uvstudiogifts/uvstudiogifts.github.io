@@ -160,7 +160,7 @@ if(page=='gift-detail.html'){
    // Gift photo zoom viewer: tap photo -> fullscreen, pinch / double-tap zoom, drag pan. No download button/menu.
    (function(){
      var zs=document.createElement('style');
-     zs.textContent='.uv-zoom-mask{position:fixed;inset:0;z-index:9999;background:rgba(10,0,20,.96);display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none}.uv-zoom-mask.on{display:flex}.uv-zoom-mask img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;-webkit-touch-callout:none;user-select:none}.uv-zoom-close{position:absolute;top:16px;right:16px;width:52px;height:52px;border-radius:50%;border:1.5px solid #f59e0b;background:#1e0433;color:#fbbf24;font-size:28px;z-index:2}.uv-zoom-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fde68a;background:rgba(30,4,51,.85);border:1px solid rgba(245,158,11,.6);padding:8px 16px;border-radius:999px;font:700 13px Arial;white-space:nowrap}.uv-ind-swipe img{cursor:zoom-in}';
+     zs.textContent='.uv-zoom-mask{position:fixed;inset:0;z-index:9999;background:rgba(10,0,20,.96);display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none}.uv-zoom-mask.on{display:flex}.uv-zoom-mask img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;-webkit-touch-callout:none;user-select:none}.uv-zoom-close{position:absolute;top:16px;right:16px;width:52px;height:52px;border-radius:50%;border:1.5px solid #f59e0b;background:#1e0433;color:#fbbf24;font-size:28px;z-index:10;cursor:pointer;pointer-events:auto;touch-action:manipulation}.uv-zoom-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fde68a;background:rgba(30,4,51,.85);border:1px solid rgba(245,158,11,.6);padding:8px 16px;border-radius:999px;font:700 13px Arial;white-space:nowrap;pointer-events:none;z-index:3}.uv-ind-swipe img{cursor:zoom-in}';
      document.head.appendChild(zs);
      var mask=document.createElement('div');mask.className='uv-zoom-mask';
      mask.innerHTML='<button type="button" class="uv-zoom-close" aria-label="Close">×</button><img alt=""><div class="uv-zoom-hint">Pinch or double-tap to zoom</div>';
@@ -170,9 +170,12 @@ if(page=='gift-detail.html'){
      function reset(){scale=1;tx=0;ty=0;apply()}
      function openZoom(src){zim.src=src;zim.draggable=false;reset();mask.classList.add('on');document.body.style.overflow='hidden'}
      function closeZoom(){mask.classList.remove('on');document.body.style.overflow='';reset()}
-     mask.querySelector('.uv-zoom-close').addEventListener('click',closeZoom);
+     var zclose=mask.querySelector('.uv-zoom-close');
+     zclose.addEventListener('pointerdown',function(e){e.stopPropagation()});
+     zclose.addEventListener('click',function(e){e.stopPropagation();closeZoom()});
+     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mask.classList.contains('on'))closeZoom()});
      mask.addEventListener('contextmenu',function(e){e.preventDefault()});
-     mask.addEventListener('pointerdown',function(e){mask.setPointerCapture(e.pointerId);pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+     mask.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.uv-zoom-close'))return;try{mask.setPointerCapture(e.pointerId)}catch(err){}pointers[e.pointerId]={x:e.clientX,y:e.clientY};
        var pts=Object.values(pointers);
        if(pts.length===2){startDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);startScale=scale}
        else{startX=e.clientX;startY=e.clientY;startTx=tx;startTy=ty;
