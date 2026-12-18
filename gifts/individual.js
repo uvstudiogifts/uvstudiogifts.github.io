@@ -488,7 +488,24 @@ if(page=='order-receipt.html'){
  var shareBtn=document.querySelector('main button.cta');
  var printBtn=document.querySelectorAll('main button.ghost')[0];
  if(printBtn){printBtn.textContent='⬇ Download Receipt Image';printBtn.removeAttribute('onclick');printBtn.onclick=function(){downloadReceiptImage()};}
+
  function downloadReceiptImage(){
+  if(!snapR||!snapR.code){toast2('No confirmed order yet');return}
+  if(snapR.clientId&&!snapR.serverConfirmed){toast2('Order ID generating… please wait');uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.serverConfirmed)downloadReceiptImage();else toast2('Order ID innum varala, konjam wait panni try pannunga')});return}
+  renderReceipt();
+  var card=document.getElementById('receiptCard');
+  if(!card){downloadReceiptImageLegacy();return}
+  function capture(){
+   var scale=Math.max(1.5,Math.min(3,1080/Math.max(1,card.offsetWidth)));
+   window.html2canvas(card,{scale:scale,backgroundColor:'#ffffff',logging:false,useCORS:true}).then(function(c){
+    var fname='UV-Receipt-'+String(snapR.orderId||'order').replace(/\//g,'-')+'.png';
+    c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast2('Receipt image download aachu')},'image/png');
+   }).catch(function(e){console.error('UV receipt capture failed',e);downloadReceiptImageLegacy()});
+  }
+  if(window.html2canvas){capture();return}
+  var sc=document.createElement('script');sc.src='html2canvas.min.js';sc.onload=capture;sc.onerror=function(){downloadReceiptImageLegacy()};document.head.appendChild(sc);
+ }
+ function downloadReceiptImageLegacy(){
   if(!snapR||!snapR.code){toast2('No confirmed order yet');return}
   if(snapR.clientId&&!snapR.serverConfirmed){toast2('Order ID generating… please wait');uvSyncOrderId(snapR,function(){renderReceipt();if(snapR.serverConfirmed)downloadReceiptImage();else toast2('Order ID innum varala, konjam wait panni try pannunga')});return}
   var W=1080,lines=[];
