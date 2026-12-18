@@ -26,23 +26,40 @@ var css=document.createElement('style');css.textContent=
 '.uv-ind-btns button{border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;border-radius:999px;padding:15px 12px;font:800 16px Arial;cursor:pointer}.uv-ind-btns button.order{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border:0}.uv-ind-btns button:active{transform:scale(.98)}'+
 '.uv-wish-row{display:flex;gap:12px;align-items:center;border:1.5px solid rgba(245,158,11,.6);border-radius:18px;padding:10px;margin:12px 0;background:#1e0433}.uv-wish-row img{width:72px;height:90px;object-fit:cover;border-radius:12px}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-row button{border:1.5px solid #f59e0b;background:#2a0640;color:#fde68a;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}.uv-wish-row button.rm{border-color:#fb7185;color:#fda4af}';
 document.head.appendChild(css);
-// Tap sound only (swipe/scroll-ku sound illa): button/link/card tap panna soft tap.
+// Tap sound EVERY tap (link/image/View Details/background enga tap pannalum);
+// swipe/scroll/drag-ku sound illa. Link navigation chinna delay: page maaruradhukku
+// munnadi sound kekkanum (illana click sound page unload-la cut aagidum).
 (function(){
- var actx=null,lastTapSnd=0,downX=0,downY=0;
- document.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY},{passive:true,capture:true});
- document.addEventListener('click',function(e){
-   if(Math.abs(e.clientX-downX)>14||Math.abs(e.clientY-downY)>14)return; // swipe/drag = no sound
-   var t=e.target.closest?e.target.closest('a,button,select,input,label,[onclick],.uv-ind-card,.cat,.tile'):null;
-   if(!t)return;
-   var now=Date.now();if(now-lastTapSnd<90)return;lastTapSnd=now;
+ var actx=null,lastTapSnd=0,downX=0,downY=0,downT=0;
+ function playTap(){
+   var now=Date.now();if(now-lastTapSnd<200)return;lastTapSnd=now;
    try{
      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
      if(actx.state==='suspended')actx.resume();
      var o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime;
      o.type='sine';o.frequency.setValueAtTime(880,t0);o.frequency.exponentialRampToValueAtTime(520,t0+0.07);
-     g.gain.setValueAtTime(0.12,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+0.09);
+     g.gain.setValueAtTime(0.25,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+0.09);
      o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+0.1);
    }catch(err){}
+ }
+ document.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY;downT=Date.now()},{passive:true,capture:true});
+ document.addEventListener('pointerup',function(e){
+   if(Math.abs(e.clientX-downX)>14||Math.abs(e.clientY-downY)>14)return; // swipe/drag = no sound
+   if(Date.now()-downT>600)return; // long-press = no sound
+   playTap();
+ },{passive:true,capture:true});
+ // Link tap: sound kekka 140ms delay-la navigate (ella link-um: image, View Details, menu...)
+ document.addEventListener('click',function(e){
+   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   var a=e.target.closest?e.target.closest('a[href]'):null;
+   if(!a)return;
+   var href=a.getAttribute('href')||'';
+   if(!href||href.charAt(0)==='#'||/^(javascript:|mailto:|tel:|sms:)/i.test(href))return;
+   if(a.target&&a.target!=='_self')return;
+   if(a.hasAttribute('download'))return;
+   e.preventDefault();
+   playTap();
+   setTimeout(function(){window.location.href=a.href},140);
  },true);
 })();
 // Image protection: right-click / touch-hold save menu disable (all Gift Store pages)
