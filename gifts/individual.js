@@ -284,18 +284,72 @@ if(page=='order-confirmation.html'){
   card.innerHTML=items.map(function(x){return '<div><span><b>'+esc(x.category||'')+' · '+esc(x.code||'')+'</b><br>'+esc(x.name||'')+(x.model?'<br><small>'+esc(x.model)+'</small>':'')+(x.size?'<br><small>'+esc(x.size)+'</small>':'')+'<br><small>Qty '+(x.qty||1)+'</small></span><b>'+inr((x.price||0)*(x.qty||1))+'</b></div>'}).join('')
   +'<div><span>Courier / Designing</span><span>Extra</span></div><div class="total"><span>Total</span><span id="sumTotal">'+inr(total)+'</span></div>';
  }
+ // Checkout order form: Name + WhatsApp number mandatory before Confirm.
+ var custForm=null;
+ if(card&&items.length&&!document.getElementById('uvCustomerForm')){
+  var savedCust={};try{savedCust=JSON.parse(localStorage.getItem('uvCustomerV1')||'{}')}catch(e){}
+  custForm=document.createElement('div');custForm.id='uvCustomerForm';custForm.className='card';
+  custForm.style.cssText='text-align:left;padding:16px;margin:14px 0';
+  custForm.innerHTML='<h3 style="margin:0 0 4px;font-size:20px">Your Details</h3>'
+   +'<p style="margin:0 0 12px;color:#e9d5ff;font-size:14px">Please enter your name and WhatsApp number to confirm this order.</p>'
+   +'<label for="uvCustName" style="display:block;font-weight:800;margin:10px 0 6px">Your Name <span style="color:#fbbf24">*</span></label>'
+   +'<input id="uvCustName" name="customerName" type="text" autocomplete="name" required placeholder="Enter your full name" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1.5px solid rgba(251,191,36,.65);background:rgba(255,255,255,.96);color:#1e0433;font-size:16px">'
+   +'<label for="uvCustWhatsApp" style="display:block;font-weight:800;margin:14px 0 6px">WhatsApp Number <span style="color:#fbbf24">*</span></label>'
+   +'<input id="uvCustWhatsApp" name="customerWhatsApp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="10-digit WhatsApp number" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1.5px solid rgba(251,191,36,.65);background:rgba(255,255,255,.96);color:#1e0433;font-size:16px">'
+   +'<p style="margin:10px 0 0;color:#fde68a;font-size:13px;font-weight:700">Confirm Booking will enable only after correct details are entered.</p>'
+   +'<p id="uvCustError" role="alert" style="display:none;margin:10px 0 0;color:#fecaca;font-weight:800"></p>';
+  card.parentNode.insertBefore(custForm,card);
+  var nameEl=document.getElementById('uvCustName'),waEl=document.getElementById('uvCustWhatsApp');
+  if(savedCust.name)nameEl.value=savedCust.name;
+  if(savedCust.whatsapp)waEl.value=savedCust.whatsapp;
+  [nameEl,waEl].forEach(function(el){el.addEventListener('input',function(){el.style.borderColor='rgba(251,191,36,.65)';var er=document.getElementById('uvCustError');if(er)er.style.display='none';uvUpdateConfirmBtn()});el.addEventListener('change',uvUpdateConfirmBtn)});
+ }
+ // Confirm Booking enable ONLY when Name + WhatsApp details correct.
+ function uvCustDigits(v){var d=(v||'').replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);return d}
+ function uvCustIsValid(){
+  var n=document.getElementById('uvCustName'),w=document.getElementById('uvCustWhatsApp');
+  if(!n||!w)return false;
+  return n.value.trim().replace(/\s+/g,' ').length>=2&&/^[6-9]\d{9}$/.test(uvCustDigits(w.value));
+ }
+ function uvUpdateConfirmBtn(){
+  var btn=document.getElementById('confirmBtn');if(!btn)return;
+  if(window.__uvConfirmBusy||btn.textContent.indexOf('Order Confirmed')>-1)return;
+  var ok=items.length>0&&uvCustIsValid();
+  btn.disabled=!ok;
+  btn.setAttribute('aria-disabled',ok?'false':'true');
+  btn.title=ok?'Confirm Booking':'Enter correct name and WhatsApp number to enable Confirm Booking';
+  btn.style.opacity=ok?'1':'.45';
+  btn.style.filter=ok?'':'grayscale(.7)';
+  btn.style.cursor=ok?'pointer':'not-allowed';
+  btn.style.pointerEvents=ok?'':'none';
+ }
+ uvUpdateConfirmBtn();
+ function uvCustomerDetails(){
+  var nameEl=document.getElementById('uvCustName'),waEl=document.getElementById('uvCustWhatsApp'),er=document.getElementById('uvCustError');
+  var name=nameEl?nameEl.value.trim().replace(/\s+/g,' '):'';
+  var digits=waEl?waEl.value.replace(/\D/g,''):'';
+  if(digits.length===12&&digits.indexOf('91')===0)digits=digits.slice(2);
+  if(digits.length===11&&digits.charAt(0)==='0')digits=digits.slice(1);
+  function bad(el,msg){if(er){er.textContent=msg;er.style.display='block'}if(el){el.style.borderColor='#ef4444';el.focus();el.scrollIntoView({behavior:'smooth',block:'center'})}toast2(msg);return null}
+  if(name.length<2)return bad(nameEl,'Please enter your name');
+  if(!/^[6-9]\d{9}$/.test(digits))return bad(waEl,'Please enter a valid 10-digit WhatsApp number');
+  var customer={name:name,whatsapp:digits};
+  try{localStorage.setItem('uvCustomerV1',JSON.stringify(customer))}catch(e){}
+  return customer;
+ }
  var ask=document.getElementById('askBtn');
  if(ask&&items.length)ask.href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I want to ask about my order:\n'+items.map(function(x){return x.category+' · '+x.code+' · '+x.name+(x.size?' ('+x.size+')':'')+' x'+(x.qty||1)+' = '+inr((x.price||0)*(x.qty||1))}).join('\n')+'\nTotal: '+inr(total));
  document.addEventListener('click',function(e){
   if(!e.target.closest||!e.target.closest('#confirmBtn'))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   if(!items.length){toast2('Your cart is empty');return}
+  var customer=uvCustomerDetails();if(!customer)return;
   var codes=items.map(function(x){return x.code}).join(', ');
   var lines=items.map(function(x){return x.category+' · '+x.name+(x.model?' · '+x.model:'')+(x.size?' ('+x.size+')':'')+' (Code: '+x.code+') x'+(x.qty||1)+' = '+inr((x.price||0)*(x.qty||1))});
   if(window.__uvConfirmBusy)return;window.__uvConfirmBusy=true;
   var nowTs=Date.now();var clientId='c'+nowTs+Math.floor(Math.random()*1e9);
   var localOrderId=nextOrderId();
-  var snap={orderId:localOrderId,clientId:clientId,serverConfirmed:false,code:codes,itemName:lines.join('; '),unit:total,total:total,items:items,lines:lines,confirmedAt:nowTs,orderDateTime:nowTs,paymentStatus:'pending',paidAmount:0,balance:total,paymentDateTime:null};
+  var snap={orderId:localOrderId,clientId:clientId,serverConfirmed:false,code:codes,itemName:lines.join('; '),unit:total,total:total,items:items,lines:lines,confirmedAt:nowTs,orderDateTime:nowTs,paymentStatus:'pending',paidAmount:0,balance:total,paymentDateTime:null,customer:customer};
   // Cart clear IMMEDIATELY (network wait panna vendaam) + popup udane
   try{localStorage.setItem('uvThanksV1',JSON.stringify(snap));localStorage.setItem('uvReceiptV1',JSON.stringify(snap))}catch(err){}
   try{localStorage.removeItem('uvGiftCartV1');localStorage.removeItem('uvGiftCustomV1')}catch(err){}
@@ -309,8 +363,8 @@ if(page=='order-confirmation.html'){
   }
   fillThanksNow(localOrderId);armThanksGuard();
   // Alert: sendBeacon (page vittu ponalum pogum) + JSONP server Order ID. Server clientId dedupe pannum, duplicate alert varadhu.
-  uvSendOrderBeacon(clientId,snap.total,lines,nowTs,{code:codes,itemName:lines.join('; '),items:items,lines:lines,orderDateTime:nowTs});
-  uvJsonp({action:'create',clientId:clientId,total:snap.total,items:lines.join('\n'),details:JSON.stringify({code:codes,itemName:lines.join('; '),items:items,lines:lines,orderDateTime:nowTs})},12000).then(function(res){
+  uvSendOrderBeacon(clientId,snap.total,lines,nowTs,{code:codes,itemName:lines.join('; '),items:items,lines:lines,orderDateTime:nowTs,customer:customer});
+  uvJsonp({action:'create',clientId:clientId,total:snap.total,items:lines.join('\n'),details:JSON.stringify({code:codes,itemName:lines.join('; '),items:items,lines:lines,orderDateTime:nowTs,customer:customer})},12000).then(function(res){
    if(res&&res.ok&&res.orderId){snap.orderId=res.orderId;snap.serverConfirmed=true;try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));if(localStorage.getItem('uvThanksV1'))localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}fillThanksNow(res.orderId);}
    window.__uvConfirmBusy=false;
   });
