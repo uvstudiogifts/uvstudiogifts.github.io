@@ -409,26 +409,26 @@ if(page=='order-receipt.html'){
   lines.push(['Payment Status',payStatusText(snapR)]);
   var rowH=92,H=430+lines.length*rowH+170;
   var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
-  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a0640');g.addColorStop(1,'#4c1d95');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.strokeStyle='#f59e0b';x.lineWidth=6;x.strokeRect(28,28,W-56,H-56);
-  x.textAlign='center';x.fillStyle='#fbbf24';x.font='bold 64px Arial';x.fillText('UV STUDIO & GIFTS',W/2,120);
-  x.fillStyle='#fff';x.font='bold 46px Arial';x.fillText('Order Receipt',W/2,190);
-  x.font='32px Arial';x.fillStyle='#e9d5ff';x.fillText('Pallikaranai, Chennai · 7010744548',W/2,245);
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#ffffff');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#000000';x.lineWidth=6;x.strokeRect(28,28,W-56,H-56);
+  x.textAlign='center';x.fillStyle='#000000';x.font='bold 64px Arial';x.fillText('UV STUDIO & GIFTS',W/2,120);
+  x.fillStyle='#000000';x.font='bold 46px Arial';x.fillText('Order Receipt',W/2,190);
+  x.font='32px Arial';x.fillStyle='#000000';x.fillText('Pallikaranai, Chennai · 7010744548',W/2,245);
   var st=payStatusText(snapR);x.save();x.translate(W/2,340);x.rotate(-0.06);
-  x.strokeStyle=(snapR.paymentStatus=='pending'||!snapR.paymentStatus)?'#f59e0b':'#22c55e';x.lineWidth=5;
+  x.strokeStyle='#000000';x.lineWidth=5;
   var tw=x.measureText(st).width+90;x.strokeRect(-tw/2,-52,tw,84);
   x.fillStyle=x.strokeStyle;x.font='bold 42px Arial';x.fillText(st,0,8);x.restore();
   var y=430;x.textAlign='left';
   lines.forEach(function(r,i){
-    if(i>0){x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.beginPath();x.moveTo(80,y-58);x.lineTo(W-80,y-58);x.stroke()}
-    x.fillStyle='#e9d5ff';x.font=(r[0]=='TOTAL'?'bold 40px Arial':'34px Arial');
+    if(i>0){x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=2;x.beginPath();x.moveTo(80,y-58);x.lineTo(W-80,y-58);x.stroke()}
+    x.fillStyle='#000000';x.font=(r[0]=='TOTAL'?'bold 40px Arial':'34px Arial');
     var parts=String(r[0]).split('\n');parts.forEach(function(t,j){x.fillText(t,80,y+j*40)});
-    x.textAlign='right';x.fillStyle=r[0]=='TOTAL'?'#fbbf24':'#fff';x.font='bold 38px Arial';x.fillText(String(r[1]),W-80,y);x.textAlign='left';
+    x.textAlign='right';x.fillStyle='#000000';x.font='bold 38px Arial';x.fillText(String(r[1]),W-80,y);x.textAlign='left';
     y+=rowH;
   });
-  x.textAlign='center';x.fillStyle='#e9d5ff';x.font='32px Arial';
+  x.textAlign='center';x.fillStyle='#000000';x.font='32px Arial';
   x.fillText('Courier / Designing Charges extra',W/2,y+20);
-  x.fillStyle='#fbbf24';x.font='bold 34px Arial';x.fillText('Thank you for ordering with UV Studio!',W/2,y+80);
+  x.fillStyle='#000000';x.font='bold 34px Arial';x.fillText('Thank you for ordering with UV Studio!',W/2,y+80);
   var fname='UV-Receipt-'+String(snapR.orderId||'order').replace(/\//g,'-')+'.png';
   if(c.toBlob){c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast2('Receipt image download aachu')},'image/png')}
   else{var a2=document.createElement('a');a2.href=c.toDataURL('image/png');a2.download=fname;a2.click()}
