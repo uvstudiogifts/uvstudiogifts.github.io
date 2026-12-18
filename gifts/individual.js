@@ -287,27 +287,70 @@ if(page=='order-confirmation.html'){
  },true);
 }
 
-// Back-button guard: popup open irukum bodhu phone/browser Back adicha page vittu pogadhu, popup apdiye irukum. Close tap panna mattum dhaan close aagum.
+// FORCE order popup: Confirm pannadhum popup manual Close varaikum force open.
+// Back / site close pannitu endha Gift Store page reopen pannalum popup marupadiyum varum.
+// Manual Close tap panna mattum close aagum (uvThanksV1 remove). Receipt thaniya irukum.
 var uvThanksGuardArmed=false;
+function uvThanksSnap(){try{var x=JSON.parse(localStorage.getItem('uvThanksV1')||'null');return (x&&x.code)?x:null}catch(e){return null}}
+function uvClearCartAfterOrder(){try{localStorage.removeItem('uvGiftCartV1');localStorage.removeItem('uvGiftCustomV1')}catch(e){}}
+function uvBuildThanksMask(snap){
+  var m=document.getElementById('thanksMask');
+  if(m)return m;
+  m=document.createElement('div');m.id='thanksMask';m.className='thanksmask';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,0,25,.88);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+  m.innerHTML='<div style="width:min(520px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#3b0764,#1e0433);border:2px solid #f59e0b;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 0 38px rgba(245,158,11,.55);color:#fff;font-family:Arial,sans-serif;box-sizing:border-box">'
+   +'<div style="font-size:44px;line-height:1">🎉</div>'
+   +'<h3 style="font-family:Georgia,serif;font-size:30px;margin:8px 0 10px">Thank You for <em style="color:#fbbf24">Your Order!</em></h3>'
+   +'<div id="thanksCode" style="display:inline-block;margin:8px 0;padding:7px 14px;border:1px solid #f59e0b;border-radius:999px;color:#fde68a;font-weight:800"></div>'
+   +'<p style="color:#f3e8ff;line-height:1.6;font-size:15px"><b>100% order confirmation only after we receive your Advance or Full Payment.</b><br>After payment, please share the payment screenshot / receipt on WhatsApp.</p>'
+   +'<p id="receiptPendingNote" style="text-align:center;font-weight:800;color:#fbbf24;margin:2px 0 10px"></p>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0"><a id="payAdvance" href="#" style="text-decoration:none;font-weight:800;padding:14px 10px;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff">💜 Pay Advance</a><a id="payFull" href="#" style="text-decoration:none;font-weight:800;padding:14px 10px;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff">💜 Pay Full</a></div>'
+   +'<a id="viewReceiptBtn" href="order-receipt.html" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:800;padding:14px 18px;border-radius:999px;margin:10px 0;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#2a0640">🧾 View / Download Order Receipt</a>'
+   +'<a id="shareReceiptBtn" href="https://wa.me/917010744548" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:800;padding:14px 18px;border-radius:999px;margin:10px 0;background:#22c55e;color:#052e16">💬 Share Payment Receipt on WhatsApp</a>'
+   +'<p style="font-size:12.5px;color:#d8b4fe;margin-top:12px;line-height:1.5">This popup will not close automatically. It stays here until you tap Close — even if you leave and come back.</p>'
+   +'<button id="thanksClose" type="button" style="width:100%;padding:14px;border-radius:999px;border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;font-weight:800;cursor:pointer;font-size:16px">Close</button></div>';
+  document.body.appendChild(m);
+  m.querySelector('#thanksClose').addEventListener('click',function(){uvCloseThanksManual()});
+  // Mask click / Esc close aagadhu — manual Close mattum
+  m.addEventListener('click',function(e){if(e.target===m){e.preventDefault();e.stopPropagation();toast2('Payment receipt share pannitu Close tap pannunga')}});
+  return m;
+}
+function uvFillThanks(snap){
+  var tc=document.getElementById('thanksCode');if(tc)tc.textContent='Order ID '+(snap.orderId||'—')+' · Code '+snap.code+' · Total '+inr(snap.total);
+  var pn=document.getElementById('receiptPendingNote');if(pn)pn.textContent='Receipt status: '+payStatusText(snap)+(snap.paymentStatus=='advance'?' · Balance '+inr(snap.balance):'');
+  var pa=document.getElementById('payAdvance');if(pa)pa.href=upiHref(null,'Advance '+(snap.orderId||''));
+  var pf=document.getElementById('payFull');if(pf){pf.textContent='💜 Pay Full '+inr(snap.total);pf.href=upiHref(snap.total,'Full '+(snap.orderId||''));}
+  var sr=document.getElementById('shareReceiptBtn');if(sr)sr.href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for Order ID '+(snap.orderId||'')+' ('+snap.code+') Total '+inr(snap.total)+'. Sharing my payment screenshot. Please verify and update my receipt.');
+}
+function uvCloseThanksManual(){
+  uvThanksGuardArmed=false;
+  try{localStorage.removeItem('uvThanksV1')}catch(e){}
+  var m=document.getElementById('thanksMask');if(m){m.classList.remove('on');m.style.display='none'}
+  document.body.style.overflow='';
+  if(page=='order-confirmation.html')location.reload();
+}
 function armThanksGuard(){
-  var m=document.getElementById('thanksMask'); if(!m) return;
-  m.classList.add('on'); document.body.style.overflow='hidden';
-  if(!uvThanksGuardArmed){ try{history.pushState({uvThanks:1},'',location.href)}catch(e){} uvThanksGuardArmed=true; }
+  var snap=uvThanksSnap();if(!snap)return false;
+  if(page=='order-receipt.html')return false; // receipt page-la download panna vidanum; Back vandha popup page
+  uvClearCartAfterOrder(); // order place aanadhum cart clear — reopen-layum clear dhaan
+  var m=uvBuildThanksMask(snap);uvFillThanks(snap);
+  m.classList.add('on');m.style.display='flex';document.body.style.overflow='hidden';
+  if(!uvThanksGuardArmed){try{history.pushState({uvThanks:1},'',location.href)}catch(e){}uvThanksGuardArmed=true}
+  return true;
 }
 window.addEventListener('popstate',function(){
-  var m=document.getElementById('thanksMask');
-  var has=false; try{has=!!localStorage.getItem('uvThanksV1')}catch(e){}
-  if(m&&has){ m.classList.add('on'); document.body.style.overflow='hidden';
-    try{history.pushState({uvThanks:1},'',location.href)}catch(e){}
+  if(uvThanksSnap()&&page!='order-receipt.html'){
+    uvThanksGuardArmed=false;armThanksGuard();
     toast2('Payment receipt share pannitu Close tap pannunga');
   }
 });
 window.addEventListener('pageshow',function(ev){
   if(ev.persisted&&(page=='cart.html'||page=='order-confirmation.html')){location.reload();return}
-  var m=document.getElementById('thanksMask'); if(!m) return;
-  var has=false; try{has=!!localStorage.getItem('uvThanksV1')}catch(e){}
-  if(has) armThanksGuard();
+  armThanksGuard();
 });
+document.addEventListener('visibilitychange',function(){if(!document.hidden)armThanksGuard()});
+// Site close pannitu marupadiyum endha page open pannalum force popup
+armThanksGuard();
 if(page=='order-confirmation.html'){
  var srBtn=document.getElementById('shareReceiptBtn');
  if(srBtn&&!document.getElementById('viewReceiptBtn')){
@@ -316,7 +359,7 @@ if(page=='order-confirmation.html'){
   srBtn.parentNode.insertBefore(vr,srBtn);
   var pn=document.createElement('p');pn.id='receiptPendingNote';pn.style.cssText='text-align:center;font-weight:800;color:#fbbf24;margin:2px 0 10px';pn.textContent='Receipt status: PAYMENT PENDING — payment screenshot WhatsApp-la share panna, verify pannadhum Advance Received / Fully Paid nu update aagum.';srBtn.parentNode.insertBefore(pn,srBtn);
  }
- try{var savedSnap=JSON.parse(localStorage.getItem('uvThanksV1')||localStorage.getItem('uvReceiptV1')||'null');
+ try{var savedSnap=JSON.parse(localStorage.getItem('uvThanksV1')||'null');
   if(savedSnap&&savedSnap.code){
    if(!savedSnap.orderId){savedSnap.orderId=nextOrderId();savedSnap.orderDateTime=savedSnap.confirmedAt||Date.now();savedSnap.paymentStatus=savedSnap.paymentStatus||'pending';savedSnap.paidAmount=savedSnap.paidAmount||0;savedSnap.balance=savedSnap.total-(savedSnap.paidAmount||0);try{localStorage.setItem('uvReceiptV1',JSON.stringify(savedSnap))}catch(e3){}}
    try{if(!localStorage.getItem('uvReceiptV1'))localStorage.setItem('uvReceiptV1',JSON.stringify(savedSnap))}catch(e2){}
@@ -325,7 +368,7 @@ if(page=='order-confirmation.html'){
    var tc2=document.getElementById('thanksCode');if(tc2)tc2.textContent='Order ID '+savedSnap.orderId+' · Code '+savedSnap.code+' · Total '+inr(savedSnap.total);var pn2=document.getElementById('receiptPendingNote');if(pn2)pn2.textContent='Receipt status: '+payStatusText(savedSnap)+(savedSnap.paymentStatus=='advance'?' · Balance '+inr(savedSnap.balance):'');var sr2=document.getElementById('shareReceiptBtn');if(sr2)sr2.href='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for Order ID '+savedSnap.orderId+' ('+savedSnap.code+') Total '+inr(savedSnap.total)+'. Sharing my payment screenshot. Please verify and update my receipt.');armThanksGuard();
   }}catch(e){}
  var closeBtn=document.getElementById('thanksClose');
- if(closeBtn)closeBtn.addEventListener('click',function(){uvThanksGuardArmed=false;var m=document.getElementById('thanksMask');if(m)m.classList.remove('on');document.body.style.overflow='';try{localStorage.removeItem('uvThanksV1')}catch(e){}location.reload();});
+ if(closeBtn&&!closeBtn.__uvManualClose){closeBtn.__uvManualClose=true;closeBtn.addEventListener('click',function(){uvCloseThanksManual()});}
 }
 if(page=='order-receipt.html'){
  var snapR=null;try{snapR=JSON.parse(localStorage.getItem('uvReceiptV1')||localStorage.getItem('uvThanksV1')||'null')}catch(e){}
