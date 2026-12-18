@@ -103,21 +103,21 @@ function payStatusText(snap){if(!snap)return 'PAYMENT PENDING';if(snap.paymentSt
 window.UV_FORMAT_ORDER_ID=fmtOrderId;
 var UV_STATUS_URL=window.UV_ORDER_STATUS_URL||window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
 function uvJsonp(params,timeoutMs){return new Promise(function(resolve){var cb='uvCb'+Date.now()+Math.floor(Math.random()*1e6);var done=false;var sc=document.createElement('script');function fin(v){if(done)return;done=true;try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);resolve(v)}window[cb]=function(v){fin(v)};sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},timeoutMs||8000);var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');sc.src=UV_STATUS_URL+(UV_STATUS_URL.indexOf('?')>=0?'&':'?')+q+'&callback='+cb;document.head.appendChild(sc)})}
-function uvFetchStatus(snap,apply){if(!snap||!snap.orderId)return;uvJsonp({action:'status',orderId:snap.orderId}).then(function(st){if(st&&st.ok&&st.paymentStatus){snap.paymentStatus=st.paymentStatus;snap.paidAmount=st.paidAmount||0;snap.balance=(st.balance!=null?st.balance:snap.total-snap.paidAmount);snap.paymentDateTime=st.paymentDateTime||snap.paymentDateTime;if(st.total)snap.total=st.total;if(st.orderDateTime&&!snap.orderDateTime)snap.orderDateTime=st.orderDateTime;try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));if(localStorage.getItem('uvThanksV1'))localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}if(apply)apply(st)}})}
+function uvFetchStatus(snap,apply){if(!snap||!snap.orderId)return;uvJsonp({action:'status',orderId:snap.orderId}).then(function(st){if(st&&st.ok&&st.paymentStatus){snap.paymentStatus=st.paymentStatus;snap.paidAmount=st.paidAmount||0;snap.balance=(st.balance!=null?st.balance:snap.total-snap.paidAmount);snap.paymentDateTime=st.paymentDateTime||snap.paymentDateTime;if(st.total)snap.total=st.total;if(st.orderDateTime)snap.orderDateTime=st.orderDateTime;if(st.details){try{var _d=typeof st.details=='string'?JSON.parse(st.details):st.details;if(_d){if(_d.code)snap.code=_d.code;if(_d.items&&_d.items.length)snap.items=_d.items;if(_d.lines)snap.lines=_d.lines;if(_d.itemName)snap.itemName=_d.itemName;if(_d.orderDateTime)snap.orderDateTime=_d.orderDateTime}}catch(e){}}if((!snap.items||!snap.items.length)&&st.items&&st.items.length){snap.lines=st.items;snap.itemName=st.items.join('; ');if(!snap.code||snap.code=='—')snap.code='—'}try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));if(localStorage.getItem('uvThanksV1'))localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}if(apply)apply(st)}})}
 function uvReceiptLink(snap,absolute){
-  var base=(absolute?location.origin+location.pathname.replace(/[^/]*$/,''):'')+'order-receipt.html';
+  var base=(absolute?'https://uvstudiogifts.github.io/gifts/':'')+'order-receipt.html';
   if(!snap||!snap.orderId)return base;
-  var mini={orderId:snap.orderId,code:snap.code||'',itemName:snap.itemName||'',total:snap.total||0,orderDateTime:snap.orderDateTime||snap.confirmedAt||null,lines:snap.lines||[],items:(snap.items||[]).map(function(x){return{category:x.category||'',code:x.code||'',name:x.name||'',model:x.model||'',size:x.size||'',price:x.price||0,qty:x.qty||1}})};
-  var d='';try{d=btoa(unescape(encodeURIComponent(JSON.stringify(mini)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){}
-  return base+'?oid='+encodeURIComponent(snap.orderId)+(d?'&d='+d:'');
+  var m=String(snap.orderId).match(/UVGIFTS\/(\d{2})\/(\d{3})/);
+  if(m)return base+'?r='+m[1]+m[2];
+  return base+'?oid='+encodeURIComponent(snap.orderId);
 }
 function uvDecodeReceiptData(d){
   try{var b=String(d).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';return JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}
 }
 function uvShareWaHref(snap){
-  return 'https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for Order ID '+(snap.orderId||'')+' ('+(snap.code||'')+') Total '+inr(snap.total)+'. Sharing my payment screenshot. Please verify.\n\n🧾 My Updated Receipt Link (verify pannadhum indha link-a touch panna Advance Received / Fully Paid status theriyum):\n'+uvReceiptLink(snap,true));
+  return 'https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio, I have paid for Order ID '+(snap.orderId||'')+' ('+(snap.code||'')+') Total '+inr(snap.total)+'. Sharing my payment screenshot. Please verify.');
 }
-function uvSendOrderBeacon(clientId,total,lines,nowTs){try{var body=JSON.stringify({type:'cart-order',clientId:clientId,paymentStatus:'pending',total:total,items:lines,ts:new Date(nowTs||Date.now()).toISOString()});var url=window.UV_ORDER_ALERT_URL||UV_STATUS_URL;if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'})))return true;fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});return true}catch(e){return false}}
+function uvSendOrderBeacon(clientId,total,lines,nowTs,details){try{var body=JSON.stringify({type:'cart-order',clientId:clientId,paymentStatus:'pending',total:total,items:lines,details:details||null,ts:new Date(nowTs||Date.now()).toISOString()});var url=window.UV_ORDER_ALERT_URL||UV_STATUS_URL;if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'})))return true;fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:body}).catch(function(){});return true}catch(e){return false}}
 
 function storeItem(key,c,g,v,extra){
  extra=extra||{};var model=extra.model||v.label,img=extra.img||v.image||g.images[0];
@@ -309,8 +309,8 @@ if(page=='order-confirmation.html'){
   }
   fillThanksNow(localOrderId);armThanksGuard();
   // Alert: sendBeacon (page vittu ponalum pogum) + JSONP server Order ID. Server clientId dedupe pannum, duplicate alert varadhu.
-  uvSendOrderBeacon(clientId,snap.total,lines,nowTs);
-  uvJsonp({action:'create',clientId:clientId,total:snap.total,items:lines.join('\n')},12000).then(function(res){
+  uvSendOrderBeacon(clientId,snap.total,lines,nowTs,{code:codes,itemName:lines.join('; '),items:items,lines:lines,orderDateTime:nowTs});
+  uvJsonp({action:'create',clientId:clientId,total:snap.total,items:lines.join('\n'),details:JSON.stringify({code:codes,itemName:lines.join('; '),items:items,lines:lines,orderDateTime:nowTs})},12000).then(function(res){
    if(res&&res.ok&&res.orderId){snap.orderId=res.orderId;snap.serverConfirmed=true;try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));if(localStorage.getItem('uvThanksV1'))localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}fillThanksNow(res.orderId);}
    window.__uvConfirmBusy=false;
   });
@@ -329,7 +329,7 @@ function uvBuildThanksMask(snap){
   m=document.createElement('div');m.id='thanksMask';m.className='thanksmask';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
   m.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,0,25,.88);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
   m.innerHTML='<div style="width:min(520px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#3b0764,#1e0433);border:2px solid #f59e0b;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 0 38px rgba(245,158,11,.55);color:#fff;font-family:Arial,sans-serif;box-sizing:border-box">'
-   +'<div style="font-size:44px;line-height:1">🎉</div>'
+   +'<div style="width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:#4c1d95;border:3px solid #f59e0b;display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px rgba(245,158,11,.55)"><svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="27"/><path d="M20 33l8 8 16-18"/></svg></div>'
    +'<h3 style="font-family:Georgia,serif;font-size:30px;margin:8px 0 10px">Thank You for <em style="color:#fbbf24">Your Order!</em></h3>'
    +'<div id="thanksCode" style="display:inline-block;margin:8px 0;padding:7px 14px;border:1px solid #f59e0b;border-radius:999px;color:#fde68a;font-weight:800"></div>'
    +'<p style="color:#f3e8ff;line-height:1.6;font-size:15px"><b>100% order confirmation only after we receive your Advance or Full Payment.</b><br>After payment, please share the payment screenshot / receipt on WhatsApp.</p>'
@@ -402,7 +402,7 @@ if(page=='order-confirmation.html'){
 }
 if(page=='order-receipt.html'){
  var snapR=null;try{snapR=JSON.parse(localStorage.getItem('uvReceiptV1')||localStorage.getItem('uvThanksV1')||'null')}catch(e){}
- var rq=new URLSearchParams(location.search),linkOid=rq.get('oid'),linkData=rq.get('d')?uvDecodeReceiptData(rq.get('d')):null;
+ var rq=new URLSearchParams(location.search),linkOid=rq.get('oid'),linkData=rq.get('d')?uvDecodeReceiptData(rq.get('d')):null;var _r=rq.get('r');if(_r&&/^\d{5}$/.test(_r))linkOid='UVGIFTS/'+_r.slice(0,2)+'/'+_r.slice(2);
  if(linkData&&linkData.orderId){snapR=Object.assign({},linkData,{paymentStatus:'pending',paidAmount:0,balance:linkData.total||0,paymentDateTime:null,serverConfirmed:true});try{localStorage.setItem('uvReceiptV1',JSON.stringify(snapR))}catch(e){}}
  else if(linkOid&&(!snapR||snapR.orderId!==linkOid)){snapR={orderId:linkOid,code:'—',itemName:'Order '+linkOid,total:0,orderDateTime:null,paymentStatus:'pending',paidAmount:0,balance:0,paymentDateTime:null,serverConfirmed:true};}
  var rowsEl=document.querySelector('#receiptCard .rows');
@@ -468,7 +468,7 @@ if(page=='order-receipt.html'){
     stampEl.style.borderColor='#000000';stampEl.style.color='#000000'}
    var subEl2=document.querySelector('main .sub');
    if(subEl2)subEl2.textContent=snapR.paymentStatus=='pending'||!snapR.paymentStatus?'Payment screenshot-a WhatsApp-la share pannunga. Verify pannadhum indha receipt Advance Received / Fully Paid nu update aagum.':'Payment verified. Thank you for ordering with UV Studio & Gifts.';
-   var rText='UV Studio & Gifts — Order Receipt\nOrder ID: '+snapR.orderId+'\nOrder Date & Time: '+fmtDT(snapR.orderDateTime||snapR.confirmedAt)+'\n'+((snapR.lines&&snapR.lines.length)?snapR.lines.join('\n'):(snapR.itemName||snapR.code))+'\nTotal — '+inr(snapR.total)+'\nPayment Status: '+payStatusText(snapR)+(snapR.paymentStatus=='advance'?'\nBalance to Pay — '+inr(bal):'')+'\nPayment Date & Time: '+(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'\nCourier / Designing Charges extra\n\n🧾 Updated Receipt Link:\n'+uvReceiptLink(snapR,true);
+   var rText='UV Studio & Gifts — Order Receipt\nOrder ID: '+snapR.orderId+'\nOrder Date & Time: '+fmtDT(snapR.orderDateTime||snapR.confirmedAt)+'\n'+((snapR.lines&&snapR.lines.length)?snapR.lines.join('\n'):(snapR.itemName||snapR.code))+'\nTotal — '+inr(snapR.total)+'\nPayment Status: '+payStatusText(snapR)+(snapR.paymentStatus=='advance'?'\nBalance to Pay — '+inr(bal):'')+'\nPayment Date & Time: '+(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'\nCourier / Designing Charges extra';
    window.shareReceipt=function(){if(navigator.share){navigator.share({title:'UV Studio & Gifts Receipt '+snapR.orderId,text:rText})}else{window.open('https://wa.me/?text='+encodeURIComponent(rText),'_blank')}};
   }else{
    rowsEl.innerHTML='<div><span>No order yet</span><b>'+inr(0)+'</b></div><div><span>Order ID</span><b>—</b></div><div><span>Order Date &amp; Time</span><b>—</b></div><div class="total"><span>Total</span><span>'+inr(0)+'</span></div><div><span>Payment Date &amp; Time</span><b>—</b></div>';
@@ -479,23 +479,18 @@ if(page=='order-receipt.html'){
   }
  }
  renderReceipt();
- if(snapR&&snapR.orderId&&printBtn&&!document.getElementById('copyReceiptLinkBtn')){
-  var cl=document.createElement('button');cl.id='copyReceiptLinkBtn';cl.type='button';cl.className=printBtn.className;cl.textContent='🔗 Copy Updated Receipt Link';
-  cl.onclick=function(){var link=uvReceiptLink(snapR,true);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){toast2('Updated receipt link copy aachu')},function(){prompt('Receipt link copy pannunga:',link)})}else prompt('Receipt link copy pannunga:',link)};
-  printBtn.parentNode.insertBefore(cl,printBtn.nextSibling);
- }
  // Back: main page pogama, order popup page-kku dhaan poganum
  try{history.pushState({uvReceipt:1},'',location.href)}catch(e){}
  window.addEventListener('popstate',function(){var has=false;try{has=!!localStorage.getItem('uvThanksV1')}catch(e){}location.href=has?'order-confirmation.html':'index.html'});
  // Confirm alert server-ku pogalana, receipt open-la same clientId-la marupadiyum anuppum (dedupe, duplicate varadhu)
  if(snapR&&snapR.code&&snapR.clientId&&!snapR.serverConfirmed){
-   uvSendOrderBeacon(snapR.clientId,snapR.total,snapR.lines||[snapR.itemName||snapR.code],snapR.confirmedAt);
-   uvJsonp({action:'create',clientId:snapR.clientId,total:snapR.total,items:(snapR.lines||[]).join('\n')},12000).then(function(res){
+   uvSendOrderBeacon(snapR.clientId,snapR.total,snapR.lines||[snapR.itemName||snapR.code],snapR.confirmedAt,{code:snapR.code,itemName:snapR.itemName,items:snapR.items||[],lines:snapR.lines||[],orderDateTime:snapR.orderDateTime||snapR.confirmedAt});
+   uvJsonp({action:'create',clientId:snapR.clientId,total:snapR.total,items:(snapR.lines||[]).join('\n'),details:JSON.stringify({code:snapR.code,itemName:snapR.itemName,items:snapR.items||[],lines:snapR.lines||[],orderDateTime:snapR.orderDateTime||snapR.confirmedAt})},12000).then(function(res){
      if(res&&res.ok&&res.orderId){snapR.orderId=res.orderId;snapR.serverConfirmed=true;try{localStorage.setItem('uvReceiptV1',JSON.stringify(snapR));if(localStorage.getItem('uvThanksV1'))localStorage.setItem('uvThanksV1',JSON.stringify(snapR))}catch(e){}renderReceipt();uvFetchStatus(snapR,function(){renderReceipt()});}
    });
  }
  // Live status hook: owner Telegram-la verify pannadhum receipt refresh-la update aagum.
- uvFetchStatus(snapR,function(){renderReceipt()});
+ uvFetchStatus(snapR,function(){renderReceipt();if(rq.get('dl')=='1')setTimeout(downloadReceiptImage,400)});if(rq.get('dl')=='1')setTimeout(function(){if(snapR&&snapR.code&&snapR.total)downloadReceiptImage()},3500);
  // PREVIEW ONLY owner-verify simulation (?demo=1) — live-la customer-ku idhu theriyadhu.
  if(new URLSearchParams(location.search).get('demo')=='1'&&snapR&&snapR.code){
   var demo=document.createElement('div');
