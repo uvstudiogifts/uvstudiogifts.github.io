@@ -22,7 +22,7 @@ var GIFT_VIDEOS={
  'heart-mug':['assets/gift-videos/ceramic-mug-heart-handle.mp4'],
  'certificate-plaque-saint':['assets/gift-videos/certificate-plaque-saint.mp4'],
  'chocolate-gift-box':['assets/gift-videos/chocolate-gift-box.mp4'],
- 'hexagon-collage':['assets/gift-videos/collage-frame.mp4'],
+ '4-frames-collage':['assets/gift-videos/collage-frame.mp4'],
  'teddy-bear':['assets/gift-videos/couple-teddy-bear.mp4'],
  'cute-fur-heart-pillow':['assets/gift-videos/cute-fur-heart-pillow.mp4'],
  'cube-clock':['assets/gift-videos/digital-clock-cube.mp4'],
