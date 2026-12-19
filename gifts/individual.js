@@ -843,6 +843,74 @@ if(page=='order-receipt.html'){
  var rq=new URLSearchParams(location.search),linkOid=rq.get('oid'),linkData=rq.get('d')?uvDecodeReceiptData(rq.get('d')):null;var _r=rq.get('r');if(_r&&/^\d{5}$/.test(_r))linkOid='UVGIFTS/'+_r.slice(0,2)+'/'+_r.slice(2);
  if(linkData&&linkData.orderId){snapR=Object.assign({},linkData,{paymentStatus:'pending',paidAmount:0,balance:linkData.total||0,paymentDateTime:null,serverConfirmed:true});try{localStorage.setItem('uvReceiptV1',JSON.stringify(snapR))}catch(e){}}
  else if(linkOid&&(!snapR||snapR.orderId!==linkOid)){snapR={orderId:linkOid,code:'—',itemName:'Order '+linkOid,total:0,orderDateTime:null,paymentStatus:'pending',paidAmount:0,balance:0,paymentDateTime:null,serverConfirmed:true};}
+
+ function uvReceiptWords(n){
+  n=Math.round(Math.abs(Number(n)||0));
+  var ones=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(x){return x<20?ones[x]:tens[Math.floor(x/10)]+(x%10?' '+ones[x%10]:'')}
+  function three(x){return (x>=100?ones[Math.floor(x/100)]+' Hundred'+(x%100?' and ':''):'')+(x%100?two(x%100):'')}
+  if(!n)return 'Rupees Zero Only';
+  var parts=[],cr=Math.floor(n/10000000),lk=Math.floor(n%10000000/100000),th=Math.floor(n%100000/1000),rest=n%1000;
+  if(cr)parts.push(three(cr)+' Crore');
+  if(lk)parts.push(two(lk)+' Lakh');
+  if(th)parts.push(two(th)+' Thousand');
+  if(rest)parts.push(three(rest));
+  return 'Rupees '+parts.join(' ')+' Only';
+ }
+ function uvReceiptAmt(n){return '\u20B9 '+Number(n||0).toLocaleString('en-IN')+'.00'}
+ function uvReceiptDate(ts){if(!ts)return '—';var d=new Date(ts);if(isNaN(d))return '—';var p=function(x){return String(x).padStart(2,'0')};return p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear()}
+ function uvReceiptTime(ts){if(!ts)return '';var d=new Date(ts);if(isNaN(d))return '';return d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true})}
+ function uvReceiptCardHtml(snap){
+  var has=!!(snap&&snap.code);
+  var total=has?Number(snap.total||0):0;
+  var paid=has?Number(snap.paidAmount||0):0;
+  var bal=has?(snap.balance!=null?Number(snap.balance):total-paid):0;
+  var status=has?(snap.paymentStatus||'pending'):'pending';
+  var cust=(has&&snap.customer)?snap.customer:{};
+  var contact=cust.whatsapp?String(cust.whatsapp).replace(/(\d{5})(\d{5})$/,'$1 $2'):'—';
+  var rows='';
+  if(has&&snap.items&&snap.items.length){
+   rows=snap.items.map(function(x,i){
+    var bits=[];if(x.category)bits.push(x.category);if(x.code)bits.push(x.code);
+    if(x.model)bits.push(x.model);if(x.size&&x.size!==x.model)bits.push(x.size);
+    bits.push('Qty '+(x.qty||1));
+    return '<tr><td class="uvrc-c">'+(i+1)+'</td><td>'+esc(x.name||x.code||'')+'<small>'+esc(bits.join(' · '))+'</small></td><td class="uvrc-r">'+Number((x.price||0)*(x.qty||1)).toLocaleString('en-IN')+'.00</td></tr>';
+   }).join('');
+   rows+='<tr><td class="uvrc-c">'+(snap.items.length+1)+'</td><td>Courier / Designing Charges<small>Extra</small></td><td class="uvrc-r">Extra</td></tr>';
+  }else if(has){
+   rows='<tr><td class="uvrc-c">1</td><td>'+esc(snap.itemName||snap.code)+'<small>'+esc(snap.code||'')+'</small></td><td class="uvrc-r">'+total.toLocaleString('en-IN')+'.00</td></tr>'
+    +'<tr><td class="uvrc-c">2</td><td>Courier / Designing Charges<small>Extra</small></td><td class="uvrc-r">Extra</td></tr>';
+  }else{
+   rows='<tr><td class="uvrc-c">1</td><td>No order yet</td><td class="uvrc-r">0.00</td></tr>';
+  }
+  var wordsAmt=(status=='advance')?bal:total;
+  var payLabel=(status=='advance')?'Advance Payment Date &amp; Time':'Payment Date &amp; Time';
+  var payVal=(has&&snap.paymentDateTime)?(uvReceiptDate(snap.paymentDateTime)+', '+uvReceiptTime(snap.paymentDateTime)):'-';
+  var statusCls=status=='full'?' uvrc-full':status=='advance'?' uvrc-adv':'';
+  return '<svg class="uvrc-swoosh" viewBox="0 0 190 56" preserveAspectRatio="none"><path d="M40 56 C95 10 145 0 190 0 L190 22 C135 22 95 40 62 56 Z" fill="#f97316"/><path d="M74 56 C115 25 155 15 190 15 L190 35 C145 35 115 45 94 56 Z" fill="#7e22ce" opacity=".85"/></svg>'
+   +'<div class="uvrc-head"><img class="uvrc-logo" src="assets/receipt-logo.png" alt="UV Studio">'
+   +'<div class="uvrc-ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg>RECEIPT</div></div>'
+   +'<div class="uvrc-addr"><b>UV Studio and Gifts</b>, 150, Velachery Main Rd, Pallikaranai, Medavakkam, Chennai, Tamil Nadu 600100<br><b>Contact:</b> 7010744548</div>'
+   +'<div class="uvrc-meta">'
+   +'<div class="uvrc-row"><span class="uvrc-lab">Order ID :</span><span class="uvrc-val">'+esc(has?(snap.orderId||'Generating…'):'—')+'</span></div>'
+   +'<div class="uvrc-row"><span class="uvrc-lab">To :</span><span class="uvrc-val">'+esc(cust.name||'—')+'</span></div>'
+   +'<div class="uvrc-row"><span class="uvrc-lab">Date :</span><span class="uvrc-val">'+esc(has?uvReceiptDate(snap.orderDateTime||snap.confirmedAt):'—')+(has&&uvReceiptTime(snap.orderDateTime||snap.confirmedAt)?'<small>'+esc(uvReceiptTime(snap.orderDateTime||snap.confirmedAt))+'</small>':'')+'</span></div>'
+   +'<div class="uvrc-row"><span class="uvrc-lab">Contact No :</span><span class="uvrc-val">'+esc(contact)+'</span></div></div>'
+   +'<div class="uvrc-status'+statusCls+'"><span>'+esc(has?payStatusText(snap):'PAYMENT PENDING')+'</span></div>'
+   +'<table><tr><th>S.No</th><th>Particulars</th><th>Amount (\u20B9)</th></tr>'+rows+'</table>'
+   +'<div class="uvrc-bars">'
+   +'<div class="uvrc-bar uvrc-total"><span>Total Amount</span><span class="uvrc-amt">'+uvReceiptAmt(total)+'</span></div>'
+   +'<div class="uvrc-bar uvrc-recv"><span>Amount Received</span><span class="uvrc-amt">'+uvReceiptAmt(paid)+'</span></div>'
+   +(status=='full'?'':'<div class="uvrc-bar uvrc-bal"><span>Balance Amount</span><span class="uvrc-amt">'+uvReceiptAmt(bal)+'</span></div>')
+   +'</div>'
+   +'<div class="uvrc-words"><b>Amount in Words :</b><i>'+esc(uvReceiptWords(wordsAmt))+'</i></div>'
+   +'<div class="uvrc-paydt">'+payLabel+' : '+esc(payVal)+'</div>'
+   +'<div class="uvrc-foot"><div class="uvrc-thanks"><img src="assets/receipt-thanks.png" alt="Thank You!"></div>'
+   +'<div class="uvrc-sigwrap"><svg class="uvrc-seal" viewBox="0 0 120 120" aria-label="UV Studio and Gifts seal"><defs><path id="uvSealArc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="#6d28d9" stroke-width="3"/><circle cx="60" cy="60" r="51" fill="rgba(109,40,217,.05)" stroke="#f97316" stroke-width="1.6"/><circle cx="60" cy="60" r="33" fill="none" stroke="#6d28d9" stroke-width="1.6"/><text font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#4c1d95"><textPath href="#uvSealArc">UV STUDIO AND GIFTS &#8226; PALLIKARANAI &#8226;</textPath></text><text x="60" y="57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="900" fill="#4c1d95">UV</text><path d="M42 66h36" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/><text x="60" y="79" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="800" letter-spacing="2" fill="#f97316">CHENNAI</text></svg><div class="uvrc-sig"><img src="assets/receipt-signature.png" alt="Karthikraj signature"><div class="uvrc-line"></div>Authorized Signature</div></div></div>'
+   +'<svg class="uvrc-wave" viewBox="0 0 560 64" preserveAspectRatio="none"><path d="M0 64 L0 34 C90 58 170 10 300 26 C420 40 490 18 560 30 L560 64 Z" fill="#f97316"/><path d="M0 64 L0 48 C110 64 220 22 360 38 C460 48 520 36 560 44 L560 64 Z" fill="#4c1d95"/><path d="M0 30 C40 44 70 52 110 54 L0 64 Z" fill="#f97316" opacity=".9"/></svg>';
+ }
+
  var rowsEl=document.querySelector('#receiptCard .rows');
  var stampEl=document.querySelector('#receiptCard .stamp');
  var shareBtn=document.querySelector('main button.cta');
@@ -877,7 +945,8 @@ if(page=='order-receipt.html'){
   lines.push(['TOTAL',inr(snapR.total)]);
   lines.push([snapR.paymentStatus=='advance'?'Advance Received':'Paid Amount',inr(snapR.paidAmount||0)]);
   if(snapR.paymentStatus=='advance')lines.push(['Balance to Pay',inr(snapR.balance!=null?snapR.balance:snapR.total-(snapR.paidAmount||0))]);
-  lines.push(['Payment Date & Time',snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—']);
+  lines.push([snapR.paymentStatus=='advance'?'Advance Payment Date & Time':'Payment Date & Time',snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—']);
+  lines.push(['Amount in Words',uvReceiptWords(snapR.paymentStatus=='advance'?(snapR.balance!=null?snapR.balance:snapR.total-(snapR.paidAmount||0)):snapR.total)]);
   lines.push(['Payment Status',payStatusText(snapR)]);
   var rowH=92,H=430+lines.length*rowH+170;
   var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
@@ -906,29 +975,20 @@ if(page=='order-receipt.html'){
   else{var a2=document.createElement('a');a2.href=c.toDataURL('image/png');a2.download=fname;a2.click()}
  }
  function renderReceipt(){
-  if(!rowsEl)return;
+  var card=document.getElementById('receiptCard');
+  if(!card)return;
+  card.className='receipt uvrc';
   if(snapR&&snapR.code){
    snapR.orderDateTime=snapR.orderDateTime||snapR.confirmedAt||Date.now();snapR.paymentStatus=snapR.paymentStatus||'pending';snapR.paidAmount=snapR.paidAmount||0;if(snapR.balance==null)snapR.balance=snapR.total-(snapR.paidAmount||0);
    var paid=snapR.paidAmount||0,bal=(snapR.balance!=null?snapR.balance:snapR.total-paid);
-   var rItems=(snapR.items&&snapR.items.length)?snapR.items:null;
-   var rLines=rItems?rItems.map(function(x){return '<div><span><b>'+esc(x.category||'')+' · '+esc(x.code||'')+'</b><br>'+esc(x.name||'')+(x.model?'<br><small>'+esc(x.model)+'</small>':'')+(x.size?'<br><small>'+esc(x.size)+'</small>':'')+'<br><small>Qty '+(x.qty||1)+'</small></span><b>'+inr((x.price||0)*(x.qty||1))+'</b></div>'}).join('')
-     :'<div><span>'+esc(snapR.itemName||snapR.code)+'</span><b>'+inr(snapR.total)+'</b></div>';
-   rowsEl.innerHTML='<div><span>Order ID</span><b>'+esc(snapR.orderId?snapR.orderId:'Generating…')+'</b></div>'
-    +'<div><span>Order Date &amp; Time</span><b>'+esc(fmtDT(snapR.orderDateTime||snapR.confirmedAt))+'</b></div>'+rLines
-    +'<div><span>Courier / Designing</span><span>Extra</span></div><div class="total"><span>Total</span><span>'+inr(snapR.total)+'</span></div>'
-    +'<div><span>'+(snapR.paymentStatus=='full'?'Paid Amount':snapR.paymentStatus=='advance'?'Advance Received':'Paid Amount')+'</span><b>'+inr(paid)+'</b></div>'
-    +(snapR.paymentStatus=='advance'?'<div><span>Balance to Pay</span><b>'+inr(bal)+'</b></div>':'')
-    +'<div><span>Payment Date &amp; Time</span><b>'+esc(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'</b></div>'
-    +'<div><span>Payment Status</span><b>'+esc(payStatusText(snapR))+'</b></div>';
-   if(stampEl){stampEl.style.display='';stampEl.textContent=payStatusText(snapR);
-    stampEl.style.borderColor='#000000';stampEl.style.color='#000000'}
+   card.innerHTML=uvReceiptCardHtml(snapR);
    var subEl2=document.querySelector('main .sub');
    if(subEl2)subEl2.textContent=snapR.paymentStatus=='pending'||!snapR.paymentStatus?'Payment screenshot-a WhatsApp-la share pannunga. Verify pannadhum indha receipt Advance Received / Fully Paid nu update aagum.':'Payment verified. Thank you for ordering with UV Studio & Gifts.';
-   var rText='UV Studio & Gifts — Order Receipt\nOrder ID: '+snapR.orderId+'\nOrder Date & Time: '+fmtDT(snapR.orderDateTime||snapR.confirmedAt)+'\n'+((snapR.lines&&snapR.lines.length)?snapR.lines.join('\n'):(snapR.itemName||snapR.code))+'\nTotal — '+inr(snapR.total)+'\nPayment Status: '+payStatusText(snapR)+(snapR.paymentStatus=='advance'?'\nBalance to Pay — '+inr(bal):'')+'\nPayment Date & Time: '+(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'\nCourier / Designing Charges extra';
+   var payLbl=snapR.paymentStatus=='advance'?'Advance Payment Date & Time':'Payment Date & Time';
+   var rText='UV Studio & Gifts — Order Receipt\nOrder ID: '+snapR.orderId+'\nOrder Date & Time: '+fmtDT(snapR.orderDateTime||snapR.confirmedAt)+'\n'+((snapR.lines&&snapR.lines.length)?snapR.lines.join('\n'):(snapR.itemName||snapR.code))+'\nTotal — '+inr(snapR.total)+'\nPayment Status: '+payStatusText(snapR)+(snapR.paymentStatus=='advance'?'\nBalance to Pay — '+inr(bal):'')+'\n'+payLbl+': '+(snapR.paymentDateTime?fmtDT(snapR.paymentDateTime):'—')+'\nCourier / Designing Charges extra';
    window.shareReceipt=function(){if(navigator.share){navigator.share({title:'UV Studio & Gifts Receipt '+snapR.orderId,text:rText})}else{window.open('https://wa.me/?text='+encodeURIComponent(rText),'_blank')}};
   }else{
-   rowsEl.innerHTML='<div><span>No order yet</span><b>'+inr(0)+'</b></div><div><span>Order ID</span><b>—</b></div><div><span>Order Date &amp; Time</span><b>—</b></div><div class="total"><span>Total</span><span>'+inr(0)+'</span></div><div><span>Payment Date &amp; Time</span><b>—</b></div>';
-   if(stampEl)stampEl.style.display='none';
+   card.innerHTML=uvReceiptCardHtml(null);
    var subEl=document.querySelector('main .sub');if(subEl)subEl.textContent='No confirmed order yet. Your receipt will appear here after you confirm an order.';
    if(shareBtn){shareBtn.disabled=true;shareBtn.style.opacity='.45';shareBtn.textContent='No Receipt Yet';}
    window.shareReceipt=function(){toast2('No confirmed order yet')};
