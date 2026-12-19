@@ -2,6 +2,72 @@
 var D=window.UV_INDIVIDUAL;if(!D)return;
 var bySlug={},codeMap={};
 D.categories.forEach(function(c){bySlug[c.slug]=c;c.gifts.forEach(function(g){g.variants.forEach(function(v,i){(codeMap[v.code.toUpperCase()]=codeMap[v.code.toUpperCase()]||[]).push({cat:c,gift:g,variant:v,index:i})})})});
+// Gift videos (preview): gift id -> video file(s) in assets/gift-videos/.
+// Code-specific videos attach at gift level; 2 videos = swipe inside Video view.
+var GIFT_VIDEOS={
+ '12-pic-heart-sublimation-clock':['assets/gift-videos/12-pic-heart-sublimation-clock.mp4'],
+ '12-pics-rectangle-clock':['assets/gift-videos/12-pics-rectangle-clock.mp4'],
+ '15-hearts-sublimation-frame':['assets/gift-videos/15-hearts-sublimation-frame.mp4'],
+ '2-heart-wood':['assets/gift-videos/2-heart-wood.mp4'],
+ '3-hearts':['assets/gift-videos/3-hearts-mdff036.mp4'],
+ '3-in-1-diary-combo':['assets/gift-videos/3-in-1-diary-combo.mp4'],
+ '3d-crystal-cube-double-head':['assets/gift-videos/3d-crystal-cube-with-base-2.mp4'],
+ '3d-crystal-cube-single-head':['assets/gift-videos/3d-crystal-cube-with-base.mp4'],
+ '4-pic-frame-happy-birthday':['assets/gift-videos/4-pic-frame-happy-birthday.mp4'],
+ 'acrylic-photo-print':['assets/gift-videos/acrylic-frame.mp4'],
+ 'acrylic-name-plate':['assets/gift-videos/acrylic-name-plate.mp4'],
+ 'artist-works-pencil-art-digital':['assets/gift-videos/art-drawings.mp4'],
+ 'bg-collage-cutout':['assets/gift-videos/bg-collage-cutout.mp4'],
+ 'wall-mounted-canvas-print':['assets/gift-videos/canvas-frame.mp4','assets/gift-videos/canvas-frame-2.mp4'],
+ 'heart-mug':['assets/gift-videos/ceramic-mug-heart-handle.mp4'],
+ 'certificate-plaque-saint':['assets/gift-videos/certificate-plaque-saint.mp4'],
+ 'chocolate-gift-box':['assets/gift-videos/chocolate-gift-box.mp4'],
+ 'hexagon-collage':['assets/gift-videos/collage-frame.mp4'],
+ 'teddy-bear':['assets/gift-videos/couple-teddy-bear.mp4'],
+ 'cute-fur-heart-pillow':['assets/gift-videos/cute-fur-heart-pillow.mp4'],
+ 'cube-clock':['assets/gift-videos/digital-clock-cube.mp4'],
+ 'digital-clock-pen-stand':['assets/gift-videos/digital-clock-pen-stand.mp4'],
+ 'doctor-coat-pen-stand':['assets/gift-videos/doctor-coat-pen-stand.mp4'],
+ 'exclusive-4-in-1-diary-combo':['assets/gift-videos/exclusive-4-in-1-diary-combo.mp4'],
+ 'traditional-farman':['assets/gift-videos/farman.mp4'],
+ '3d-flip-name':['assets/gift-videos/flip-name.mp4','assets/gift-videos/flip-name2.mp4'],
+ '2d-photo-flip-in-1-frame':['assets/gift-videos/flip-photo-frame.mp4'],
+ 'frame-resin-art-work':['assets/gift-videos/frame-resin-art-work.mp4'],
+ 'glossy-mdf-cake-calendar':['assets/gift-videos/glossy-mdf-cake-calendar.mp4'],
+ 'crystal-key-chain':['assets/gift-videos/heart-acrylic-keychian.mp4'],
+ 'heart-box-12-pic-puzzle':['assets/gift-videos/heart-box-12pic.mp4'],
+ 'photo-metal-key-chain':['assets/gift-videos/heart-metal-keychain.mp4'],
+ 'metal-fridge-magnet':['assets/gift-videos/heartshape-fridge-magnet.mp4'],
+ 'long-lasting-polymer-key-chain':['assets/gift-videos/heartshape-polymer-keychain.mp4'],
+ 'photo-print-on-ceramic-tile':['assets/gift-videos/heartshape-tile.mp4'],
+ 'led-back-light-photo-frame':['assets/gift-videos/led-backlight-photo-frame.mp4'],
+ 'led-table-top-line-drawing':['assets/gift-videos/line-drawing-led.mp4'],
+ 'love-5-photo-insert-frame':['assets/gift-videos/love-5-photo-insert-frame.mp4'],
+ 'magic-mirror':['assets/gift-videos/magic-mirror-round.mp4','assets/gift-videos/magic-mirror-heart-shape-big.mp4'],
+ 'mdf-standy-cutouts-wedding-heart-cut-out':['assets/gift-videos/mdf-standy-cutouts-wedding-heart-cut-out.mp4'],
+ 'mdf-calendar':['assets/gift-videos/mdf-calendar.mp4'],
+ 'mdf-wall-clock':['assets/gift-videos/mdf-wall-clock.mp4','assets/gift-videos/mdf-wall-clock-round.mp4','assets/gift-videos/mdf-clock-heart-shape.mp4'],
+ 'metal-sheet-frames':['assets/gift-videos/metal-sheet-frame.mp4'],
+ 'moon-lamp-engraving':['assets/gift-videos/moon-lamp.mp4'],
+ 'multi-hearts-laminated-frame':['assets/gift-videos/multi-hearts-laminated-frame.mp4'],
+ 'magic-mug':['assets/gift-videos/normal-handle-magic-mug.mp4'],
+ 'ball-point-pen':['assets/gift-videos/pens.mp4'],
+ 'photo-album-pillow':['assets/gift-videos/photo-album-pillow.mp4'],
+ 'mdf-customized-cutouts-6x8-inches':['assets/gift-videos/photo-cutout.mp4'],
+ 'mdf-customized-cutouts-12x8-inches':['assets/gift-videos/photo-cutout.mp4'],
+ 'mdf-customized-cutouts-12x18-inches':['assets/gift-videos/photo-cutout.mp4'],
+ 'premium-diary-pen-set':['assets/gift-videos/premium-diary-pen-set.mp4'],
+ 'photo-print-on-rock-stone':['assets/gift-videos/rocks.mp4'],
+ 'satin-pillow':['assets/gift-videos/satin-pillow.mp4'],
+ 'special-cutouts-mdf':['assets/gift-videos/special-cutouts-mdf.mp4'],
+ 'spinner-mdf-sublimation':['assets/gift-videos/spinner-mdf-frame.mp4'],
+ 'spotify-led-table-top':['assets/gift-videos/spotify-led-lamp.mp4','assets/gift-videos/spotify-led-lamp-2.mp4'],
+ 'ss-plate':['assets/gift-videos/ss-plate.mp4'],
+ 'tree-frames-collage':['assets/gift-videos/tree-frame.mp4'],
+ 'twin-frame':['assets/gift-videos/twin-photo-frame.mp4','assets/gift-videos/twin-frame-2.mp4'],
+ 'gold-round-clock':['assets/gift-videos/wall-clock-round.mp4'],
+ 'wood-engraving':['assets/gift-videos/wood-engraving.mp4']
+};
 function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
 
@@ -66,7 +132,11 @@ var css=document.createElement('style');css.textContent=
 '.uv-ind-card{position:relative}.uv-ind-cardlink{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}.uv-ind-imgwrap{position:relative}.uv-ind-save{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;box-shadow:none}.uv-ind-save svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.55))}.uv-ind-save.saved svg{fill:#ef4444;stroke:#ef4444}.uv-ind-save:active{transform:scale(.92)}'+
 '.uv-ind-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px}.uv-ind-orderbtn{width:100%;margin-top:18px;border:0;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border-radius:999px;padding:16px 12px;font:800 17px Arial;cursor:pointer}.uv-ind-orderbtn:active{transform:scale(.98)}'+
 '.uv-ind-btns button{border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;border-radius:999px;padding:11px 4px;font:800 13px/1.25 Arial;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px}.uv-ind-btns button .ic{display:flex;line-height:1}.uv-ind-btns button .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.uv-ind-btns button.saved .ic{color:#ef4444}.uv-ind-btns button.saved .ic svg{fill:#ef4444;stroke:#ef4444}.uv-ind-btns button:active{transform:scale(.98)}'+
-'.uv-wish-row{display:flex;gap:12px;align-items:center;border:1.5px solid rgba(245,158,11,.6);border-radius:18px;padding:10px;margin:12px 0;background:#1e0433}.uv-wish-row img{width:72px;height:90px;object-fit:cover;border-radius:12px}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-row button{border:1.5px solid #f59e0b;background:#2a0640;color:#fde68a;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}.uv-wish-row button.rm{border-color:#fb7185;color:#fda4af}';
+'.uv-wish-row{display:flex;gap:12px;align-items:center;border:1.5px solid rgba(245,158,11,.6);border-radius:18px;padding:10px;margin:12px 0;background:#1e0433}.uv-wish-row img{width:72px;height:90px;object-fit:cover;border-radius:12px}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-row button{border:1.5px solid #f59e0b;background:#2a0640;color:#fde68a;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}.uv-wish-row button.rm{border-color:#fb7185;color:#fda4af}'+
+'.uv-media-tabs{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}'+
+'.uv-media-tabs button{padding:6px 18px;border-radius:999px;border:1px solid #6d3fc4;background:transparent;color:#d9c8ff;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,sans-serif}'+
+'.uv-media-tabs button.on{background:#f5b921;color:#241047;border-color:#f5b921}'+
+'.uv-vid-swipe video{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;scroll-snap-align:start;display:block;background:#f3e8ff}@media(min-width:760px){.uv-vid-swipe video{aspect-ratio:16/11}}';
 document.head.appendChild(css);
 // Tap sound EVERY tap (link/image/View Details/background enga tap pannalum);
 // swipe/scroll/drag-ku sound illa. Link navigation chinna delay: page maaruradhukku
@@ -278,9 +348,13 @@ if(page=='gift-detail.html'){
   }else{
    document.title=gift.name+' | '+cat.name+' | UV Studio & Gifts';
    host.classList.add('uv-ind-detail');
+   var giftVideos=GIFT_VIDEOS[gift.id]||[];
    host.innerHTML='<div class="uv-ind-bar"><a class="uv-ind-back" href="gift-detail.html?cat='+cat.slug+'" aria-label="Back">‹</a><div><h2>'+esc(cat.name)+'</h2><p>Individual gift details</p></div></div>'
    +'<div class="uv-ind-swipe" id="uvIndSwipe">'+gift.images.map(function(im,i){return '<img '+(i?'loading="lazy"':'')+' src="'+esc(im)+'" alt="'+esc(gift.name)+' image '+(i+1)+'">'}).join('')+'</div>'
+   +(giftVideos.length?'<div class="uv-ind-swipe uv-vid-swipe" id="uvVidSwipe" style="display:none">'+giftVideos.map(function(src,i){return '<video controls playsinline preload="none" poster="'+esc(gift.images[0]||'')+'" data-src="'+esc(src)+'" aria-label="'+esc(gift.name)+' video '+(i+1)+'"></video>'}).join('')+'</div>':'')
    +(gift.images.length>1?'<div class="uv-ind-dots" id="uvIndDots">'+gift.images.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>'}).join('')+'</div>':'')
+   +(giftVideos.length>1?'<div class="uv-ind-dots" id="uvVidDots" style="display:none">'+giftVideos.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>'}).join('')+'</div>':'')
+   +(giftVideos.length?'<div class="uv-media-tabs"'+(gift.images.length>1?'':' style="margin-top:12px"')+'><button type="button" id="uvTabImages" class="on" aria-pressed="true">Images</button><button type="button" id="uvTabVideo" aria-pressed="false">Video</button></div>':'')
    +'<p class="uv-ind-note">Note: Product images may vary slightly due to photography lighting.</p>'
    +'<div class="uv-ind-box"><span class="uv-ind-code" id="uvIndCode"></span><h3>'+esc(gift.name)+'</h3>'
    +(gift.variants.length>1?'<div class="uv-var-head"><span class="k">'+varKind(gift)+':</span><span class="v" id="uvVarName"></span></div><div class="uv-var-swipe" id="uvVarSwipe">'+gift.variants.map(function(v,i){return '<button type="button" class="uv-var-card" data-var="'+i+'" aria-pressed="false"><span class="t">'+esc(varTitle(gift,v))+'</span><span class="p">'+inr(v.price)+'<s>'+inr(v.strike)+'</s></span></button>'}).join('')+'</div>':'')
@@ -353,6 +427,46 @@ if(page=='gift-detail.html'){
      sw.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY});
      sw.addEventListener('click',function(e){if(Math.abs(e.clientX-downX)>12||Math.abs(e.clientY-downY)>12)return;var im=e.target.closest('img');if(im)openZoom(im.currentSrc||im.src)});
      var note=host.querySelector('.uv-ind-note');if(note)note.textContent='Tap photo to zoom · Note: Product images may vary slightly due to photography lighting.';
+   })();
+   // Gift videos: Images | Video pills above the note (demo v2 style).
+   // Video files load only on first Video tap (data-src -> src); back to
+   // Images pauses every video. Photo zoom stays Images-view only.
+   (function(){
+     if(!giftVideos.length)return;
+     var vsw=document.getElementById('uvVidSwipe'),vids=vsw?vsw.querySelectorAll('video'):[];
+     var bImg=document.getElementById('uvTabImages'),bVid=document.getElementById('uvTabVideo');
+     var iDots=document.getElementById('uvIndDots'),vDots=document.getElementById('uvVidDots');
+     var tabs=bImg?bImg.parentNode:null,vidLoaded=false,vidIdx=0;
+     function setTabs(video){
+       bImg.classList.toggle('on',!video);bVid.classList.toggle('on',video);
+       bImg.setAttribute('aria-pressed',video?'false':'true');
+       bVid.setAttribute('aria-pressed',video?'true':'false');
+       if(tabs)tabs.style.marginTop=((video?vDots:iDots)?'2px':'12px');
+     }
+     function showImages(){
+       vids.forEach(function(v){try{v.pause()}catch(e){}});
+       if(vsw)vsw.style.display='none';sw.style.display='';
+       if(iDots)iDots.style.display='';if(vDots)vDots.style.display='none';
+       setTabs(false);
+       programmatic=true;sw.scrollTo({left:viewIdx*sw.clientWidth,behavior:'auto'});
+       setTimeout(function(){programmatic=false},80);
+     }
+     function showVideo(){
+       sw.style.display='none';if(vsw)vsw.style.display='';
+       if(iDots)iDots.style.display='none';if(vDots)vDots.style.display='';
+       setTabs(true);
+       if(!vidLoaded){vidLoaded=true;vids.forEach(function(v){if(!v.getAttribute('src'))v.setAttribute('src',v.getAttribute('data-src'))})}
+       var v=vids[vidIdx]||vids[0];
+       if(v&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+     }
+     bImg.addEventListener('click',showImages);
+     bVid.addEventListener('click',showVideo);
+     if(vsw)vsw.addEventListener('scroll',function(){
+       var i=Math.round(vsw.scrollLeft/Math.max(1,vsw.clientWidth));
+       vidIdx=Math.max(0,Math.min(giftVideos.length-1,i));
+       document.querySelectorAll('#uvVidDots i').forEach(function(dd,j){dd.className=j==i?'on':''});
+     });
+     vids.forEach(function(v){v.addEventListener('play',function(){vids.forEach(function(o){if(o!==v){try{o.pause()}catch(e){}}})})});
    })();
    document.getElementById('uvIndAdd').onclick=function(){var v=cur();storeItem('uvGiftCartV1',cat,gift,v,swipeExtra());showAddedPopup(cat,gift,v)};
    function syncWishBtn(){var b=document.getElementById('uvIndWish');var s=isGiftSaved(cat,gift);b.classList.toggle('saved',s);b.innerHTML='<span class="ic">'+HEART_SVG+'</span>Add to Wishlist'}
