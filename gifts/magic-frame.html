@@ -4,6 +4,7 @@
 <meta name="google" content="notranslate">
 <meta property="og:title" content="Magic Camera — Magic Frame | UV Studio &amp; Gifts">
 <meta property="og:image" content="https://uniquevisuals.github.io/uv-media/gifts-share.jpg">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=apphome1"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=apphome1"><link rel="manifest" href="manifest.webmanifest?v=apphome1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UV Gifts"><meta name="theme-color" content="#1d0433">
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}body{background:#16042a;color:#fff;overflow:hidden;position:fixed;inset:0}a{text-decoration:none;color:inherit}
@@ -102,21 +103,21 @@ h2 span{background:linear-gradient(90deg,#ffe082,#f6c453,#ff2e9a);-webkit-backgr
 @media(max-height:700px){.stage{padding-top:76px}.title3d .l1,.title3d .l2{font-size:46px}.camWrap{margin-top:26px}.card{padding:15px 12px}.spec div{padding:10px 14px}}
 
 /* v5 single screen + demo instructions */
-#demoPanel{position:fixed;inset:0;z-index:70;background:rgba(13,2,24,.88);display:none;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+#demoPanel{position:fixed;inset:0;z-index:70;background:rgba(13,2,24,.88);display:none;overflow-y:auto;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
 #demoPanel.open{display:block}
-.demoWrap{width:min(560px,100%);margin:0 auto;animation:stageIn .5s cubic-bezier(.2,.9,.3,1.15) both}
-.demoTop{display:flex;justify-content:flex-end;margin-bottom:10px}
-.panelClose{width:44px;height:44px;border-radius:50%;border:2px solid #f6c453;background:rgba(42,10,69,.85);color:#ffe082;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #6d4c02}
-.insCard{background:#fff;color:#1d1430;border-radius:30px;padding:22px 22px 26px;box-shadow:0 30px 70px rgba(0,0,0,.67)}
-.insTabs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.insTab{padding:16px 10px;border-radius:18px;border:3px solid #7c1ff2;background:#fff;color:#7c1ff2;font-size:21px;font-weight:800;cursor:pointer}
+.demoWrap{width:min(560px,100%);min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;animation:stageIn .5s cubic-bezier(.2,.9,.3,1.15) both}
+.demoTop{display:flex;justify-content:flex-end;margin-bottom:6px}
+.panelClose{width:36px;height:36px;border-radius:50%;border:2px solid #f6c453;background:rgba(42,10,69,.85);color:#ffe082;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #6d4c02}
+.insCard{background:#fff;color:#1d1430;border-radius:22px;padding:13px 15px 15px;box-shadow:0 30px 70px rgba(0,0,0,.67)}
+.insTabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.insTab{padding:9px 8px;border-radius:14px;border:2px solid #7c1ff2;background:#fff;color:#7c1ff2;font-size:16px;font-weight:800;cursor:pointer}
 .insTab.on{background:#7c1ff2;color:#fff}
-.insBody{margin-top:24px;font-size:19px;line-height:1.5;font-weight:600}
-.insBody ol{margin:16px 0 0 24px;display:grid;gap:16px}
+.insBody{margin-top:11px;font-size:14.5px;line-height:1.38;font-weight:600}
+.insBody ol{margin:8px 0 0 19px;display:grid;gap:7px}
 .insBody b{font-weight:900}
-.bigPurple{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:20px 16px;border:0;border-radius:22px;background:linear-gradient(160deg,#4a148c,#2a0a45);color:#fff;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 7px 0 #16042a,0 20px 40px rgba(0,0,0,.6)}
+.bigPurple{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 14px;border:0;border-radius:17px;background:linear-gradient(160deg,#4a148c,#2a0a45);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #16042a,0 20px 40px rgba(0,0,0,.6)}
 .bigPurple:active{transform:translateY(5px);box-shadow:0 2px 0 #16042a}
-.bigGold{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:20px 16px;border:0;border-radius:22px;background:linear-gradient(160deg,#fff3c4,#ffe082 30%,#f6c453 62%,#d99a12);color:#2a0a45;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 7px 0 #8a5f06,0 20px 40px rgba(0,0,0,.6)}
+.bigGold{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 14px;border:0;border-radius:17px;background:linear-gradient(160deg,#fff3c4,#ffe082 30%,#f6c453 62%,#d99a12);color:#2a0a45;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #8a5f06,0 20px 40px rgba(0,0,0,.6)}
 .bigGold:active{transform:translateY(5px);box-shadow:0 2px 0 #8a5f06}
 #sampleView{position:fixed;inset:0;z-index:80;background:rgba(13,2,24,.96);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
 #sampleView.open{display:flex}
@@ -124,6 +125,7 @@ h2 span{background:linear-gradient(90deg,#ffe082,#f6c453,#ff2e9a);-webkit-backgr
 .sampleTitle{font-weight:900;font-size:18px;color:#ffe082}
 .sampleImgWrap{flex:1;display:grid;place-items:center;overflow:hidden}
 .sampleImgWrap img{max-width:100%;max-height:100%;border-radius:20px;border:2px solid #f6c453;box-shadow:0 30px 70px #000;object-fit:contain;background:#000}
+@media(max-height:680px){.insBody{font-size:13px;line-height:1.32}.insTab{padding:7px 8px;font-size:15px}.bigPurple,.bigGold{padding:11px 14px;font-size:16px}.insCard{padding:11px 13px 13px}}
 </style></head><body>
 <div class="bg"><video autoplay muted loop playsinline><source src="https://uniquevisuals.github.io/uv-media/diya-magic-demo.mp4" type="video/mp4"></video></div>
 <div class="topbar">
