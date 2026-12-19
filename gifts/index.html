@@ -959,4 +959,16 @@ html.uv-light #uvOneBackTitle{color:#2a0640}
 window.uvShowNotice=function(id,inner,link){try{if(sessionStorage.getItem('uvNoticeSeen')===id)return}catch(e){}var w=document.createElement('div');w.id='uvNoticeWrap';w.innerHTML='<div id="uvNoticeBoard"><button id="uvNoticeClose" aria-label="Close">✕</button><h3>★ NOTICE ★</h3><div>'+inner+'</div></div>';document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on')});function close(){w.remove();try{sessionStorage.setItem('uvNoticeSeen',id)}catch(e){}}w.querySelector('#uvNoticeClose').onclick=function(e){e.stopPropagation();close()};w.onclick=function(e){if(e.target===w){close();return}if(link){close();location.href=link}}};
 if(/\/gifts\/(index\.html)?$/.test(location.pathname)){fetch('https://uniquevisuals.github.io/uv-media/notice.html?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/UV-NOTICE id=([A-Za-z0-9]+) type=(text|image|video)(?:\s+link="([^"]+)")?-->([\s\S]*?)<!--\/UV-NOTICE/);if(!m)return;var link=(m[3]||'').replace('gifts/#offerView','gifts/offer.html');window.uvShowNotice(m[1],m[4],link)}).catch(function(){})}
 })();
-</script></body></html>
+</script><script>/* uv topMenu auto-close v1: tap outside / swipe / scroll closes menu */
+(function(){var m=document.getElementById('topMenu');if(!m||window.__uvMenuAutoClose)return;window.__uvMenuAutoClose=1;
+function close(){m.classList.remove('on')}
+function inside(t){if(!t||!t.closest)return false;if(t.closest('#topMenu'))return true;var b=t.closest('a,button');return !!(b&&(b.getAttribute('aria-label')==='Menu'||(b.getAttribute('onclick')||'').indexOf('toggleTopMenu')>-1))}
+document.addEventListener('pointerdown',function(e){if(m.classList.contains('on')&&!inside(e.target))close()},true);
+var sx=0,sy=0,down=false,startIn=false;
+document.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(t){sx=t.clientX;sy=t.clientY;down=true;startIn=inside(e.target)}},{passive:true});
+document.addEventListener('touchmove',function(e){if(!down||startIn||!m.classList.contains('on'))return;var t=e.touches&&e.touches[0];if(t&&(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)){close();down=false}},{passive:true});
+document.addEventListener('touchend',function(){down=false},{passive:true});
+window.addEventListener('scroll',function(){if(m.classList.contains('on'))close()},{passive:true});
+window.addEventListener('wheel',function(e){if(m.classList.contains('on')&&!inside(e.target))close()},{passive:true});
+})();</script>
+</body></html>
