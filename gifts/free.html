@@ -2139,7 +2139,9 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
   var szFrame = $("szFrame"), szPosters = $("szPosters"), szGreet = $("szGreet"), szCard = $("szCard");
   if(!szMenu || !szFrame || !szPosters) return;
 
+  var currentTool = null;
   function showTool(which){
+    currentTool = which || null;
     var menuOn = !which;
     szMenu.hidden = !menuOn;
     szFrame.hidden = which !== "frame";
@@ -2157,14 +2159,41 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
     var sv = $("selfieView");
     if(sv && sv.scrollIntoView) sv.scrollIntoView({ block: "start" });
   }
+  /* Browser/phone Back must return to the Free Zone tile menu,
+     not leave the page for the Gift Store home. Opening a tool
+     adds a history entry; Back (phone/browser or the in-page
+     "\u2190 Free Zone" button) pops it and shows the menu again. */
+  function openTool(which){
+    if(!which || currentTool === which) return;
+    showTool(which);
+    try{ history.pushState({ uvFreeTool: which }, "", "#" + which); }catch(e){}
+  }
   var tiles = document.querySelectorAll("[data-sz-tool]");
   for(var i = 0; i < tiles.length; i++){
-    tiles[i].addEventListener("click", function(){ showTool(this.getAttribute("data-sz-tool")); });
+    tiles[i].addEventListener("click", function(){ openTool(this.getAttribute("data-sz-tool")); });
   }
   var backs = document.querySelectorAll("[data-sz-back]");
   for(var j = 0; j < backs.length; j++){
-    backs[j].addEventListener("click", function(){ showTool(null); });
+    backs[j].addEventListener("click", function(){
+      if(history.state && history.state.uvFreeTool){ history.back(); }
+      else { showTool(null); }
+    });
   }
+  window.addEventListener("popstate", function(e){
+    showTool(e.state && e.state.uvFreeTool ? e.state.uvFreeTool : null);
+  });
+  (function(){
+    var deep = (location.hash || "").replace("#", "");
+    if(deep === "frame" || deep === "posters" || deep === "greet" || deep === "card"){
+      try{
+        history.replaceState({ uvFreeTool: null }, "", location.pathname + location.search);
+        history.pushState({ uvFreeTool: deep }, "", "#" + deep);
+      }catch(e){}
+      showTool(deep);
+    } else {
+      try{ history.replaceState({ uvFreeTool: null }, "", location.href); }catch(e){}
+    }
+  })();
 
   /* ---------- Diya Greetings — STAND-FRAME model (locked 2026-11-29) ----------
      The customer picks the occasion (Birthday live; Anniversary and
@@ -3744,7 +3773,7 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 
 })();
 </script>
-<script>document.getElementById("selfieView").hidden=false;document.getElementById("selfieView").style.display="block";var m=document.getElementById("szMenu");if(m)m.hidden=false;</script>
+<script>document.getElementById("selfieView").hidden=false;document.getElementById("selfieView").style.display="block";var m=document.getElementById("szMenu");var toolOpen=["szFrame","szPosters","szGreet","szCard"].some(function(id){var el=document.getElementById(id);return el&&!el.hidden});if(m&&!toolOpen)m.hidden=false;</script>
 <script id="free-old-sfm-js">
 /* ============ Selfie Frame Maker (selfieView) — ported from the
    approved standalone maker; all ids/classes are sfm-prefixed so
