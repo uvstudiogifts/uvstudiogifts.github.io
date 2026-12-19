@@ -11,8 +11,8 @@ var GIFT_VIDEOS={
  '2-heart-wood':['assets/gift-videos/2-heart-wood.mp4'],
  '3-hearts':['assets/gift-videos/3-hearts-mdff036.mp4'],
  '3-in-1-diary-combo':['assets/gift-videos/3-in-1-diary-combo.mp4'],
- '3d-crystal-cube-double-head':['assets/gift-videos/3d-crystal-cube-with-base-2.mp4'],
- '3d-crystal-cube-single-head':['assets/gift-videos/3d-crystal-cube-with-base.mp4'],
+ '3d-crystal-cube-double-head':['assets/gift-videos/3d-crystal-cube-with-base.mp4'],
+ '3d-crystal-cube-single-head':['assets/gift-videos/3d-crystal-cube-with-base-2.mp4'],
  '4-pic-frame-happy-birthday':['assets/gift-videos/4-pic-frame-happy-birthday.mp4'],
  'acrylic-photo-print':['assets/gift-videos/acrylic-frame.mp4'],
  'acrylic-name-plate':['assets/gift-videos/acrylic-name-plate.mp4'],
@@ -71,7 +71,77 @@ var GIFT_VIDEOS={
 function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
 
+
+// Desktop mouse swipe: drag horizontally to scroll swipe rows (mobile touch already native).
+function uvMouseSwipe(el){
+ if(!el||el.__uvMouseSwipe)return;el.__uvMouseSwipe=true;
+ el.style.cursor='grab';
+ var down=false,startX=0,startScroll=0,moved=false;
+ el.addEventListener('pointerdown',function(e){
+   if(e.pointerType!=='mouse'||e.button!==0)return;
+   // let video controls (bottom strip) work normally
+   if(e.target.tagName==='VIDEO'){var r=e.target.getBoundingClientRect();if(e.clientY>r.bottom-52)return}
+   down=true;moved=false;startX=e.clientX;startScroll=el.scrollLeft;el.style.cursor='grabbing';
+ });
+ el.addEventListener('pointermove',function(e){
+   if(!down)return;var dx=e.clientX-startX;
+   if(Math.abs(dx)>4){moved=true;el.style.scrollSnapType='none'}
+   if(moved){el.scrollLeft=startScroll-dx;e.preventDefault()}
+ });
+ function end(e){
+   if(!down)return;down=false;el.style.cursor='grab';el.style.scrollSnapType='';
+   if(moved){
+     // snap to nearest page for full-width image/video swipe
+     if(el.classList.contains('uv-ind-swipe')){var i=Math.round(el.scrollLeft/Math.max(1,el.clientWidth));el.scrollTo({left:i*el.clientWidth,behavior:'smooth'})}
+     el.__uvDragged=true;setTimeout(function(){el.__uvDragged=false},80);
+   }
+ }
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('pointerleave',end);
+ el.addEventListener('click',function(e){if(el.__uvDragged){e.preventDefault();e.stopPropagation()}},true);
+ el.addEventListener('dragstart',function(e){e.preventDefault()});
+}
+
+
+// Same mouse-drag for every other horizontal swipe row on Gift Store pages
+// (category rows, frame size rows, sliders) — desktop only, touch untouched.
+(function(){
+ if(window.__uvMouseSwipeGlobal)return;window.__uvMouseSwipeGlobal=true;
+ var el=null,down=false,startX=0,startScroll=0,moved=false;
+ function scrollable(node){
+   while(node&&node!==document.body){
+     if(node.__uvMouseSwipe)return null; // detail rows handle themselves
+     if(node.scrollWidth>node.clientWidth+8){
+       var ox=getComputedStyle(node).overflowX;
+       if(ox==='auto'||ox==='scroll')return node;
+     }
+     node=node.parentElement;
+   }
+   return null;
+ }
+ document.addEventListener('pointerdown',function(e){
+   if(e.pointerType!=='mouse'||e.button!==0)return;
+   el=scrollable(e.target);if(!el)return;
+   down=true;moved=false;startX=e.clientX;startScroll=el.scrollLeft;
+ },{passive:true});
+ document.addEventListener('pointermove',function(e){
+   if(!down||!el)return;var dx=e.clientX-startX;
+   if(Math.abs(dx)>4){moved=true;el.style.scrollSnapType='none';el.style.cursor='grabbing'}
+   if(moved)el.scrollLeft=startScroll-dx;
+ },{passive:true});
+ function end(){
+   if(!down)return;down=false;
+   if(el){el.style.scrollSnapType='';el.style.cursor='';if(moved){el.__uvDragged=true;var t=el;setTimeout(function(){t.__uvDragged=false},80)}}
+   el=null;
+ }
+ document.addEventListener('pointerup',end,{passive:true});
+ document.addEventListener('pointercancel',end,{passive:true});
+ document.addEventListener('click',function(e){
+   var n=e.target;while(n&&n!==document.body){if(n.__uvDragged){e.preventDefault();e.stopPropagation();return}n=n.parentElement}
+ },true);
+})();
+
 function varTitle(g,v){
+ if(v.code=='MWC005')return 'MDF Heart Shape Wall Clock - 11 x 10 inches';
  var dd=String(g.dropdown||'').toLowerCase(),size=String(v.size||'').trim();
  if(dd=='size'&&size)return size;
  if(dd.indexOf('size')>=0&&dd!='model / size'&&size&&/x|inch|cm|head/i.test(size))return size;
@@ -361,6 +431,7 @@ if(page=='gift-detail.html'){
    +'<div class="uv-ind-bigprice" id="uvIndPrice"></div><p class="uv-ind-note" style="text-align:left">Courier Charges extra · Designing Charges extra</p>'
    +'<button type="button" class="uv-ind-orderbtn" id="uvIndOrder">Order</button><div class="uv-ind-btns"><button type="button" id="uvIndAdd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>Add to Cart</button><button type="button" id="uvIndWish"><span class="ic">'+HEART_SVG+'</span>Add to Wishlist</button><button type="button" id="uvIndShare"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5" r="2.5"/><circle cx="17" cy="19" r="2.5"/><path d="M8.2 10.8 14.8 6.2M8.2 13.2l6.6 4.6"/></svg></span>Share</button></div></div>';
    var selIdx=variantIndex,sw=document.getElementById('uvIndSwipe'),programmatic=false,viewIdx=0;
+   uvMouseSwipe(sw);uvMouseSwipe(document.getElementById('uvVidSwipe'));uvMouseSwipe(document.getElementById('uvVarSwipe'));
    function cur(){return gift.variants[selIdx]||gift.variants[0]}
    function swipeExtra(){
      var v=cur(),im=gift.images[viewIdx];
