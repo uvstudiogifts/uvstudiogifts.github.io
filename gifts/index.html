@@ -949,4 +949,14 @@ html.uv-light #uvOneBackTitle{color:#2a0640}
   }
 })();
 </script>
-</body></html>
+<style id="uv-notice-gift-store-v1">
+#uvNoticeWrap{position:fixed;inset:0;background:rgba(20,2,40,.72);display:none;place-items:center;z-index:9999;padding:18px}
+#uvNoticeWrap.on{display:grid}#uvNoticeBoard{background:linear-gradient(180deg,#3b0764,#1e0433);border:3px solid #f59e0b;border-radius:22px;box-shadow:0 0 34px rgba(245,158,11,.75);color:#fff;max-width:420px;width:100%;padding:22px;text-align:center;position:relative;cursor:pointer}
+#uvNoticeBoard h3{color:#fbbf24;letter-spacing:.18em;margin:0 0 12px}#uvNoticeBoard img,#uvNoticeBoard video{max-width:100%;border-radius:14px}#uvNoticeClose{position:absolute;top:-14px;right:-10px;width:38px;height:38px;border-radius:50%;border:2px solid #f59e0b;background:#1e0433;color:#fff;font-size:18px;cursor:pointer}
+</style>
+<script id="uv-notice-gift-store-v1-js">
+(function(){
+window.uvShowNotice=function(id,inner,link){try{if(sessionStorage.getItem('uvNoticeSeen')===id)return}catch(e){}var w=document.createElement('div');w.id='uvNoticeWrap';w.innerHTML='<div id="uvNoticeBoard"><button id="uvNoticeClose" aria-label="Close">✕</button><h3>★ NOTICE ★</h3><div>'+inner+'</div></div>';document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on')});function close(){w.remove();try{sessionStorage.setItem('uvNoticeSeen',id)}catch(e){}}w.querySelector('#uvNoticeClose').onclick=function(e){e.stopPropagation();close()};w.onclick=function(e){if(e.target===w){close();return}if(link){close();location.href=link}}};
+if(/\/gifts\/(index\.html)?$/.test(location.pathname)){fetch('https://uniquevisuals.github.io/uv-media/notice.html?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/UV-NOTICE id=([A-Za-z0-9]+) type=(text|image|video)(?:\s+link="([^"]+)")?-->([\s\S]*?)<!--\/UV-NOTICE/);if(!m)return;var link=(m[3]||'').replace('gifts/#offerView','gifts/offer.html');window.uvShowNotice(m[1],m[4],link)}).catch(function(){})}
+})();
+</script></body></html>
