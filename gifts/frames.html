@@ -560,7 +560,59 @@ function uvSyncThemeLabel(){var on=document.documentElement.classList.contains('
 function uvToggleTheme(e){if(e)e.preventDefault();var on=document.documentElement.classList.toggle('uv-light');try{localStorage.setItem('uvGiftTheme',on?'light':'dark')}catch(err){}uvSyncThemeLabel();return false}
 document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 </script>
-</head><body>
+<style id="frame-option-a-final-v1">
+#fzNormalWrap .pf-title{font-family:Georgia,serif;font-size:31px;margin:16px 16px 2px;color:#fff}
+#fzNormalWrap .pf-tagline{margin:0 16px 7px;color:#fbbf24;font-size:15px;font-weight:800;letter-spacing:1.4px}
+#fzNormalWrap .pf-sub{margin:0 16px 14px;color:#e9d5ff;font-size:13.5px;line-height:1.5}
+#fzNormalWrap .pf-hero{margin:0 16px 16px;height:160px;border-radius:20px;border:1.5px solid rgba(245,158,11,.65);background:radial-gradient(circle at 50% 0,rgba(124,58,237,.33),transparent 60%),linear-gradient(135deg,#3b0764,#1e0433);display:grid;place-items:center;overflow:hidden}
+#fzNormalWrap .pf-framevis{width:104px;height:126px;border:8px solid #8a5a2b;outline:2px solid #f59e0b;background:linear-gradient(160deg,#f9a8d4,#7c3aed 60%,#312e81);box-shadow:0 16px 30px rgba(0,0,0,.67);display:grid;place-items:center;transition:width .25s,height .25s,border-width .25s;box-sizing:border-box}
+#fzNormalWrap .pf-lbl{margin:0 16px 9px;font-size:12px;font-weight:900;letter-spacing:1.6px;color:#ffb066;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#fzNormalWrap .pf-swipehint{letter-spacing:.4px;text-transform:none;font-weight:700;color:#fde68a;font-size:12.5px;white-space:nowrap}
+#fzNormalWrap .pf-swipehint i{font-style:normal;display:inline-block;animation:pfNudge 1.1s ease-in-out infinite}
+@keyframes pfNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+#fzNormalWrap .pf-thickbar{position:sticky;top:64px;z-index:30;margin:0 0 16px;padding:12px 16px 13px;background:rgba(22,3,41,.97);border-top:1px solid rgba(245,158,11,.35);border-bottom:1.5px solid rgba(245,158,11,.65);box-shadow:0 10px 24px rgba(0,0,0,.53)}
+#fzNormalWrap .pf-thickbar .pf-lbl{margin:0 0 9px}
+#fzNormalWrap .pf-thick{display:flex;gap:9px}
+#fzNormalWrap .pf-tcell{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+#fzNormalWrap .pf-trec{min-height:13px;font-size:10.5px;font-weight:300;letter-spacing:.3px;color:#fbbf24}
+#fzNormalWrap .pf-thick button{width:100%;padding:13px 2px;border-radius:999px;border:1.5px solid #a855f7;background:#1e0433;color:#fde68a;font:800 15px Arial;cursor:pointer}
+#fzNormalWrap .pf-thick button:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+#fzNormalWrap .pf-tcell.pf-hide{display:none}
+#fzNormalWrap .pf-thick button.pf-sel{background:linear-gradient(180deg,#ffe082,#ffb400);color:#2a0a4a;border-color:#ffb400;box-shadow:0 6px 18px rgba(245,158,11,.33)}
+#fzNormalWrap .pf-sizerow{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:29%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#fzNormalWrap .pf-sizerow::-webkit-scrollbar{display:none}
+#fzNormalWrap .pf-scard{scroll-snap-align:start;background:linear-gradient(180deg,#fff,#f3e8ff);color:#2a0a4a;border:2px solid transparent;border-radius:16px;padding:13px 4px 11px;text-align:center;cursor:pointer;font-family:Arial}
+#fzNormalWrap .pf-scard b{display:block;font-size:18px;white-space:nowrap}
+#fzNormalWrap .pf-scard .pf-in{display:block;font-size:11px;color:#7c6aa8;margin-top:2px}
+#fzNormalWrap .pf-scard.pf-sel{border-color:#ffb400;background:linear-gradient(180deg,#fff7d6,#ffe9a8);box-shadow:0 0 0 2px rgba(255,180,0,.4),0 10px 22px rgba(0,0,0,.47)}
+#fzNormalWrap .pf-dots{display:flex;gap:6px;justify-content:center;margin:4px 0 16px}
+#fzNormalWrap .pf-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}
+#fzNormalWrap .pf-dots i.pf-on{background:#ffb400;width:20px;border-radius:99px}
+#fzNormalWrap .pf-buy{margin:0 16px 8px;background:rgba(59,7,100,.55);border:1.5px solid rgba(245,158,11,.55);border-radius:20px;padding:17px 16px}
+#fzNormalWrap .pf-selname{font-size:14px;color:#e9d5ff}
+#fzNormalWrap .pf-priceline{display:flex;align-items:center;flex-wrap:wrap;gap:8px 11px;margin:6px 0 2px}
+#fzNormalWrap .pf-pricewrap{display:inline-flex;align-items:flex-start}
+#fzNormalWrap #framePrice{font-size:33px;font-weight:900;color:#fbbf24;line-height:1.08}
+#fzNormalWrap .pf-price-star{display:none;color:#fff;font-size:22px;font-weight:900;line-height:1;margin-left:2px;transform:translateY(1px)}
+#fzNormalWrap .pf-priceline.pf-has-transport .pf-price-star{display:block}
+#fzNormalWrap .pf-priceline.pf-has-transport #frameStrikePrice{font-size:16px}
+#fzNormalWrap #frameStrikePrice{font-size:18px;color:#c4b5fd;text-decoration:line-through}
+#fzNormalWrap .pf-transport-note{display:none;max-width:118px;padding:7px 9px;border:1.5px solid #f59e0b;border-radius:12px;background:rgba(245,158,11,.16);color:#fff;font-size:12.5px;font-weight:900;line-height:1.25}
+#fzNormalWrap .pf-priceline.pf-has-transport .pf-transport-note{display:block}
+#fzNormalWrap .pf-priceline.pf-has-transport.pf-ask .pf-transport-note{flex-basis:100%;max-width:none;text-align:left}
+#fzNormalWrap .pf-note{font-size:12px;color:#d8c7ff;line-height:1.55;margin:4px 0 14px}
+#fzNormalWrap #frameOrder{width:100%;padding:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe082,#ffb400);color:#2a0a4a;font:900 17px Arial;cursor:pointer;box-shadow:0 10px 24px rgba(245,158,11,.27)}
+#fzNormalWrap .pf-addcart{width:100%;margin-top:11px;padding:15px;border-radius:999px;border:1.5px solid #f59e0b;background:#2a0640;color:#fde68a;font:800 15.5px Arial;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+#fzNormalWrap .pf-addcart svg{width:20px;height:20px;stroke:#fbbf24;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#pfToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#fff;color:#2a0a4a;font-weight:800;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;box-shadow:0 14px 34px rgba(0,0,0,.67);white-space:nowrap;z-index:9999;font-family:Arial}
+#pfToast.pf-show{opacity:1;transform:translateX(-50%)}
+html.uv-light #fzNormalWrap .pf-title{color:#2a0640}
+html.uv-light #fzNormalWrap .pf-sub,html.uv-light #fzNormalWrap .pf-selname,html.uv-light #fzNormalWrap .pf-note{color:#4c1d95}
+html.uv-light #fzNormalWrap .pf-thickbar{background:rgba(255,255,255,.97)}
+html.uv-light #fzNormalWrap .pf-buy{background:rgba(255,255,255,.85)}
+html.uv-light #fzNormalWrap .pf-transport-note{color:#2a0640}
+html.uv-light #fzNormalWrap .pf-price-star{color:#2a0640}
+</style></head><body>
 
 <div id="bgFx" aria-hidden="true"></div>
 
@@ -611,7 +663,7 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
           <img class="fzp-frame" id="fzpFrameImg" alt="">
         </div></div>
         <div class="fzp-cap" id="fzpCap"></div>
-        <div class="fld"><label for="fzpSize">Preview Size — Select</label><div class="sel-wrap"><select id="fzpSize"><option value="6x4">6x4 in</option><option value="6x8">6x8 in</option><option value="8x12">8x12 in</option><option value="10x12">10x12 in</option><option value="10x15">10x15 in</option><option value="12x15">12x15 in</option><option value="12x18" selected>12x18 in</option><option value="16x20">16x20 in</option><option value="16x24">16x24 in</option><option value="20x20">20x20 in</option><option value="20x24">20x24 in</option><option value="20x30">20x30 in</option><option value="24x36">24x36 in</option><option value="36x48">36x48 in</option><option value="40x50">40x50 in</option></select></div></div>
+        <div class="fld"><label for="fzpSize">Preview Size — Select</label><div class="sel-wrap"><select id="fzpSize"><option value="6x4">6x4 in</option><option value="6x8">6x8 in</option><option value="8x12">8x12 in</option><option value="10x12">10x12 in</option><option value="10x15">10x15 in</option><option value="12x15">12x15 in</option><option value="12x18" selected>12x18 in</option><option value="16x20">16x20 in</option><option value="16x24">16x24 in</option><option value="20x24">20x24 in</option><option value="20x30">20x30 in</option><option value="24x36">24x36 in</option><option value="36x48">36x48 in</option><option value="40x50">40x50 in</option></select></div></div>
         <div class="fld"><label for="fzpOri">Orientation</label><div class="sel-wrap"><select id="fzpOri"><option value="v" selected>Vertical</option><option value="h">Horizontal</option></select></div></div>
         <label class="fzp-up">📤 Upload Photo<input type="file" id="fzpFile" accept="image/*" style="display:none"></label>
         <div class="fld"><label>Zoom Adjust</label>
@@ -629,13 +681,31 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>
 <span class="fun-t">Normal Photo Frame</span><span class="fun-s">See sizes, prices &amp; order</span></button>
 <div id="fzNormalWrap" hidden>
-<div class="fld"><label for="frameSizeSelect">Normal Photo Frame Size — Select</label><select id="frameSizeSelect" aria-label="Frame size"></select></div>
-<div class="fld" id="frameWidthFld" hidden><label for="frameWidthSelect">Frame Width — Select</label><select id="frameWidthSelect" aria-label="Frame width"></select></div>
-<p class="fz-hint" id="frameWidthHint" hidden>Select frame width to see price</p>
-<div id="frameBuy" hidden><div class="frame-buy"><div class="frame-price"><s class="frame-strike" id="frameStrikePrice"></s><span id="framePrice"></span><small id="frameSizeLabel"></small></div><button type="button" id="frameOrder">Order</button></div>
-<p class="pp-notes">Designing Charges extra &middot; Courier Charges extra<br>Final price for your frame design is confirmed on WhatsApp</p>
-<p class="pp-notes" id="frameTransport" hidden>Transporting charges extra</p></div>
+<h2 class="pf-title">Photo Frame</h2>
+<p class="pf-tagline">Matt Lamination</p>
+<p class="pf-sub">Select the frame thickness, then tap a size card — the price will appear below.</p>
+<div class="pf-hero"><div class="pf-framevis" id="pfFrameVis"><span style="font-size:11px;font-weight:900;letter-spacing:2px;color:#fff;text-align:center;line-height:1.7">YOUR<br>PHOTO</span></div></div>
+<div class="pf-thickbar">
+<div class="pf-lbl">Frame Thickness</div>
+<div class="pf-thick" id="pfThickRow">
+<div class="pf-tcell"><button type="button" data-t="1">1 inch</button><span class="pf-trec" data-rec="1"></span></div>
+<div class="pf-tcell"><button type="button" data-t="1.5">1.5 inch</button><span class="pf-trec" data-rec="1.5"></span></div>
+<div class="pf-tcell"><button type="button" data-t="2">2 inch</button><span class="pf-trec" data-rec="2"></span></div>
+<div class="pf-tcell pf-hide"><button type="button" data-t="3">3 inch</button><span class="pf-trec" data-rec="3"></span></div>
 </div>
+</div>
+<div class="pf-lbl">Select Size <span class="pf-swipehint">Swipe to see all sizes <i>&rarr;</i></span></div>
+<div class="pf-sizerow" id="pfSizeRow"></div>
+<div class="pf-dots" id="pfDots"></div>
+<div class="pf-buy">
+<div class="pf-selname" id="frameSizeLabel"></div>
+<div class="pf-priceline" id="pfPriceLine"><span class="pf-pricewrap"><span id="framePrice"></span><span class="pf-price-star" aria-label="conditions apply">*</span></span><s id="frameStrikePrice"></s><span class="pf-transport-note">* Transportation Charges Extra</span></div>
+<p class="pf-note">Courier Charges extra &middot; Designing Charges extra</p>
+<button type="button" id="frameOrder">Order</button>
+<button type="button" class="pf-addcart" id="pfCartBtn"><svg viewBox="0 0 24 24"><path d="M4 5h2l2.4 11h9.8L20 8H7M9.5 20h.01M17 20h.01"/></svg>Add to Cart</button>
+</div>
+</div>
+<div id="pfToast"></div>
 <div class="fz-note">We can make your photo design <b>exactly the way you want</b> — just show us any reference model, and we will design it the same way for you.</div>
 <p class="fz-samples">Some samples below &#8595;</p>
 <div class="zone-grid">
@@ -739,242 +809,139 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 })();
 </script>
 <script>window.CATALOG={prods:[]};window.UV_ORDER_ALERT_URL='https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';</script>
-<script>/* ============ Photo Frame Zone — size from a dropdown; bigger sizes add a frame-width step ============ */
+<script>/* Photo Frame Option A final: thickness pinned side-by-side, size cards 2-row swipe, no price on cards */
 (function(){
-  /* Direct sizes (up to 12x15): price shows as soon as the size is picked.
-     Stepped sizes: a frame width must be chosen first — the price depends on
-     it and stays hidden until then. widths = [width label, price] pairs;
-     transport = also show the "Transporting charges extra" note. */
-  var SIZES = [
-    { size:'6x8',   price:400 },
-    { size:'8x12',  price:500 },
-    { size:'10x12', price:600 },
-    { size:'10x15', price:700 },
-    { size:'12x15', price:800 },
-    { size:'12x18', widths:[['1"',900],['1.5"',1100]] },
-    { size:'16x20', widths:[['1"',1600],['1.5"',1800]] },
-    { size:'16x24', widths:[['1"',2300],['1.5"',2600]] },
-    { size:'20x20', widths:[['1"',2600],['1.5"',2900],['2"',3400]] },
-    { size:'20x24', widths:[['1"',3000],['1.5"',3500],['2"',4000]] },
-    { size:'20x30', widths:[['1"',3800],['1.5"',4600],['2"',5200]] },
-    { size:'24x36', widths:[['1"',4800],['1.5"',5300],['2"',5800]] },
-    { size:'36x48', widths:[['1.5"',9500],['2"',10800]], transport:true },
-    { size:'40x50', widths:[['2"',12300]], transport:true }
-  ];
-  var select = document.getElementById('frameSizeSelect');
-  var widthFld = document.getElementById('frameWidthFld');
-  var widthSelect = document.getElementById('frameWidthSelect');
-  var widthHint = document.getElementById('frameWidthHint');
-  var buy = document.getElementById('frameBuy');
-  var priceEl = document.getElementById('framePrice');
-  var labelEl = document.getElementById('frameSizeLabel');
-  var transportEl = document.getElementById('frameTransport');
-  var orderEl = document.getElementById('frameOrder');
-  var frameAdvanceEl = document.getElementById('frameAdvancePay');
-  var framePaidEl = document.getElementById('framePaidAdvance');
-  /* UPI deep link with NO amount prefilled — the customer types the
-     advance amount in their own UPI app; only the note is preset. */
-  function frameUpiHref(note){
-    return 'upi://pay?pa=7010744548@okbizaxis&pn='
-      + encodeURIComponent('UV Studio and Gifts')
-      + '&cu=INR&tn=' + encodeURIComponent(String(note || 'For advance amount to Photo Frame').slice(0, 80));
-  }
-  var sel = -1;      /* selected size index — nothing selected, no price anywhere */
-  var selWidth = -1; /* selected frame-width index within the size's widths */
-  function inr(n){ return '\u20B9' + n.toLocaleString('en-IN'); }
-  /* Strike (MRP) display only: below 700 -> +200, 800 and above -> +500.
-     700 exact -> +200 (default, confirm with Karthik). Cart/order actual price only. */
-  function setFramePrice(p){
-    priceEl.textContent = inr(p);
-    var strikeEl = document.getElementById('frameStrikePrice');
-    if (strikeEl) strikeEl.textContent = inr(p + (p >= 800 ? 500 : 200));
-  }
-  function sizeText(s){ return s.replace('x', ' x ') + ' inches'; }
-  /* Size dropdown lists sizes ONLY — no prices in the options */
-  var ph = document.createElement('option');
-  ph.value = ''; ph.textContent = 'Select a frame size';
-  select.appendChild(ph);
-  SIZES.forEach(function(s, i){
-    var o = document.createElement('option');
-    o.value = String(i);
-    o.textContent = sizeText(s.size);
-    select.appendChild(o);
+var SIZES=[
+ {size:'6x8',p:{'1':400}},{size:'8x12',p:{'1':500}},{size:'10x12',p:{'1':600}},
+ {size:'10x15',p:{'1':700}},{size:'12x15',p:{'1':800}},
+ {size:'12x18',p:{'1':900,'1.5':1100}},
+ {size:'16x20',p:{'1':1600,'1.5':1800}},
+ {size:'16x24',p:{'1':2300,'1.5':2600}},
+ {size:'20x24',p:{'1':3000,'1.5':3500,'2':4000}},
+ {size:'20x30',p:{'1':3800,'1.5':4600,'2':5200}},
+ {size:'24x36',p:{'1.5':5300,'2':5800}},
+ {size:'36x48',p:{'2':10800,'3':null},transport:true},
+ {size:'40x50',p:{'2':12300,'3':null},transport:true}
+];
+function recFor(size){
+  if(size==='24x36'||size==='36x48')return '2';
+  if(['16x20','16x24','20x24','20x30'].indexOf(size)>-1)return '1.5';
+  return null;
+}
+var thick='1', selSize='12x18';
+var row=document.getElementById('pfSizeRow'),dots=document.getElementById('pfDots');
+if(!row)return;
+function inr(n){return '\u20B9'+n.toLocaleString('en-IN')}
+function curSize(){return SIZES.filter(function(s){return s.size===selSize})[0]||SIZES[0]}
+function bigSize(){return ['24x36','36x48','40x50'].indexOf(selSize)>-1}
+function ensureThick(){
+  var s=curSize(); if(Object.prototype.hasOwnProperty.call(s.p,thick))return;
+  var opts=Object.keys(s.p).map(Number), want=parseFloat(thick);
+  opts.sort(function(a,b){return Math.abs(a-want)-Math.abs(b-want)});
+  thick=String(opts[0]);
+}
+var toastTimer;
+function toast(msg){
+  var t=document.getElementById('pfToast');if(!t)return;t.textContent=msg;t.classList.add('pf-show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('pf-show')},2200);
+}
+function updateDots(){
+  var cards=row.children;if(!cards.length)return;
+  var colW=cards[0].offsetWidth+10;
+  var best=Math.min(dots.children.length-1,Math.max(0,Math.round(row.scrollLeft/colW)));
+  dots.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('pf-on',i===best)});
+}
+function render(){
+  ensureThick();
+  var cs=curSize();
+  document.querySelectorAll('#pfThickRow button').forEach(function(b){
+    b.classList.toggle('pf-sel',b.dataset.t===thick);
+    b.disabled=!Object.prototype.hasOwnProperty.call(cs.p,b.dataset.t);
+    var largest=(selSize==='36x48'||selSize==='40x50');
+    b.parentNode.classList.toggle('pf-hide', largest ? !(b.dataset.t==='2'||b.dataset.t==='3') : b.dataset.t==='3' || (bigSize()&&b.dataset.t==='1'));
   });
-  /* Rebuild the frame-width dropdown for the selected size;
-     Recommended tag is size-specific: 1.5" for 16x20/16x24 and
-     20x20/20x24/20x30, 2" for 24x36 and 36x48, no tag for 12x18/40x50 */
-  function buildWidths(s){
-    widthSelect.innerHTML = '';
-    var p = document.createElement('option');
-    p.value = ''; p.textContent = 'Select frame width';
-    widthSelect.appendChild(p);
-    var rec = null;
-    if (s.size === '24x36' || s.size === '36x48') rec = '2"';
-    else if (s.size === '16x20' || s.size === '16x24' || s.size === '20x20' || s.size === '20x24' || s.size === '20x30') rec = '1.5"';
-    s.widths.forEach(function(w, i){
-      var o = document.createElement('option');
-      o.value = String(i);
-      o.textContent = w[0] + (rec && w[0] === rec ? ' \u2014 Recommended' : '');
-      widthSelect.appendChild(o);
-    });
-  }
-  function orderHref(lines){
-    return 'https://wa.me/917010744548?text=' + encodeURIComponent(lines.join('\n'));
-  }
-  function render(){
-    var fNote = document.getElementById('frameDesktopNote');
-    if (fNote) fNote.hidden = true;
-    var fBox = document.getElementById('frameAdvBox');
-    if (fBox) fBox.classList.remove('qr-highlight');
-    if (sel < 0) { widthFld.hidden = true; widthHint.hidden = true; buy.hidden = true; return; }
-    var s = SIZES[sel];
-    if (!s.widths) {
-      /* Direct size — price shows straight away, no frame-width step */
-      widthFld.hidden = true; widthHint.hidden = true;
-      buy.hidden = false;
-      setFramePrice(s.price);
-      labelEl.textContent = sizeText(s.size) + ' frame';
-      transportEl.hidden = true;
-      var directLines = [
-        'From Gift Order : Hi UV Studio! I want to order a Photo Frame.',
-        'Size: ' + s.size + ' inches',
-        'Price: ' + inr(s.price),
-        'I will send my photo here on WhatsApp.',
-        '(Designing & Courier charges extra)'
-      ];
-      orderEl.href = orderHref(directLines);
-      if (framePaidEl) framePaidEl.href = orderHref(directLines.concat('Advance paid via GPay. Please confirm my booking.'));
-      var directHref = frameUpiHref('For advance amount to Photo Frame ' + s.size);
-      if (frameAdvanceEl) frameAdvanceEl.href = directHref;
-      return;
-    }
-    /* Stepped size — frame width first; price only after a width is chosen */
-    widthFld.hidden = false;
-    if (selWidth < 0) { widthHint.hidden = false; buy.hidden = true; return; }
-    widthHint.hidden = true;
-    buy.hidden = false;
-    var w = s.widths[selWidth];
-    setFramePrice(w[1]);
-    labelEl.textContent = sizeText(s.size) + ' frame \u00B7 ' + w[0] + ' frame width';
-    transportEl.hidden = !s.transport;
-    var steppedLines = [
-      'From Gift Order : Hi UV Studio! I want to order a Photo Frame.',
-      'Size: ' + s.size + ' inches',
-      'Frame Width: ' + w[0],
-      'Price: ' + inr(w[1]),
-      'I will send my photo here on WhatsApp.',
-      '(Designing & Courier charges extra)'
-    ];
-    orderEl.href = orderHref(steppedLines);
-    if (framePaidEl) framePaidEl.href = orderHref(steppedLines.concat('Advance paid via GPay. Please confirm my booking.'));
-    var steppedHref = frameUpiHref('For advance amount to Photo Frame ' + s.size + ' ' + String(w[0]).replace(/"/g, '') + ' inch');
-    if (frameAdvanceEl) frameAdvanceEl.href = steppedHref;
-  }
-  select.addEventListener('change', function(){
-    sel = select.value === '' ? -1 : parseInt(select.value, 10);
-    selWidth = -1; /* changing the size resets the frame-width choice */
-    if (sel >= 0 && SIZES[sel].widths) buildWidths(SIZES[sel]);
-    render();
+  var keepScroll=row.scrollLeft;
+  row.innerHTML=SIZES.map(function(s){
+    return '<button type="button" class="pf-scard'+(s.size===selSize?' pf-sel':'')+'" data-size="'+s.size+'">'
+      +'<b>'+s.size.replace('x',' x ')+'</b><span class="pf-in">inches</span></button>';
+  }).join('');
+  var recT=recFor(selSize);
+  document.querySelectorAll('#fzNormalWrap .pf-trec').forEach(function(el){
+    el.textContent=(el.dataset.rec===recT?'Recommended':'')});
+  var cols=Math.ceil(SIZES.length/2);
+  dots.innerHTML=Array.from({length:cols},function(){return '<i></i>'}).join('');
+  row.querySelectorAll('.pf-scard').forEach(function(c){
+    c.onclick=function(){selSize=c.dataset.size;render();toast(selSize.replace('x',' x ')+' inches selected')};
   });
-  widthSelect.addEventListener('change', function(){
-    selWidth = widthSelect.value === '' ? -1 : parseInt(widthSelect.value, 10);
-    render();
-  });
-  /* Pay Advance tap: on a phone the upi:// href opens the UPI app
-     as-is. On a desktop browser it cannot, so highlight this
-     block's QR fallback and show the "scan the QR" note instead
-     (same behaviour as the product popup's Pay Advance). */
-  var frameAdvTimer = null;
-  if (frameAdvanceEl) {
-    frameAdvanceEl.addEventListener('click', function(e){
-      var ua = navigator.userAgent || '';
-      var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-      if (isMobile) return;
-      e.preventDefault();
-      var note = document.getElementById('frameDesktopNote');
-      if (note) note.hidden = false;
-      var box = document.getElementById('frameAdvBox');
-      if (box) {
-        box.classList.remove('qr-highlight');
-        void box.offsetWidth;
-        box.classList.add('qr-highlight');
-        if (frameAdvTimer) clearTimeout(frameAdvTimer);
-        frameAdvTimer = setTimeout(function(){ box.classList.remove('qr-highlight'); }, 3200);
-      }
-      var qr = document.getElementById('frameQrImg');
-      if (qr && qr.scrollIntoView) qr.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  }
-})();
-
-/* ============ Frame Zone design galleries (designs & codes from the gifts blog) ============ */
-(function(){
-  var GALS = [
-    { grid:'collageGrid', dir:'collage', file:'collage', code:'C-S', n:44, label:'Collage design sample' },
-    { grid:'singleGrid',  dir:'single',  file:'single',  code:'S-S', n:17, label:'Single photo design sample' },
-    { grid:'babiesGrid',  dir:'babies',  file:'babies',  code:'B-S', n:8,  label:'Baby design sample' }
-  ];
-  var modal = document.getElementById('galModal');
-  var gImg = document.getElementById('galImg');
-  var gCode = document.getElementById('galCode');
-  var gOrder = document.getElementById('galOrder');
-  function pad(n){ return (n < 10 ? '0' : '') + n; }
-  function openGalDirect(src, code){
-    gImg.src = src;
-    gCode.textContent = code;
-    gOrder.href = 'https://wa.me/917010744548?text=' + encodeURIComponent('From Gift Order : Hi UV Studio! I want this photo design: ' + code);
-    modal.classList.add('open');
-    document.body.classList.add('no-scroll');
-  }
-  function closeGalDirect(){
-    modal.classList.remove('open');
-    document.body.classList.remove('no-scroll');
-    gImg.removeAttribute('src');
-  }
-  function openGal(src, code){
-    openGalDirect(src, code);
-    if (window.UVNav) UVNav.modalOpened('galModal', { src: src, code: code });
-  }
-  function closeGal(){
-    if (window.UVNav && UVNav.requestModalClose('galModal')) return;
-    closeGalDirect();
-  }
-  if (window.UVNav) UVNav.registerModal('galModal', function(extra){
-    if (extra && extra.src) openGalDirect(extra.src, extra.code);
-  }, closeGalDirect);
-  GALS.forEach(function(g){
-    var grid = document.getElementById(g.grid);
-    if (!grid) return;
-    for (var i = 1; i <= g.n; i++) {
-      (function(i){
-        var code = g.code + i;
-        var src = 'https://uniquevisuals.github.io/uv-media/designs/' + g.dir + '/' + g.file + '-' + pad(i) + '.jpg';
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'gal-item';
-        b.setAttribute('aria-label', g.label + ' ' + code + ' — view and order');
-        var im = document.createElement('img');
-        im.src = src;
-        im.alt = g.label + ' ' + code;
-        im.loading = 'lazy';
-        var c = document.createElement('span');
-        c.className = 'gal-code';
-        c.textContent = code;
-        b.appendChild(im); b.appendChild(c);
-        b.addEventListener('click', function(){ openGal(src, code); });
-        grid.appendChild(b);
-      })(i);
-    }
-  });
-  Array.prototype.forEach.call(modal.querySelectorAll('[data-close-gal]'), function(el){
-    el.addEventListener('click', closeGal);
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeGal();
-  });
-})();
-
-</script>
+  row.scrollLeft=keepScroll;
+  var s=curSize(), p=s.p[thick];
+  document.getElementById('frameSizeLabel').textContent=
+    selSize.replace('x',' x ')+' inches \u00B7 '+thick+' inch frame';
+  var askPrice=(p==null);
+  var priceLine=document.getElementById('pfPriceLine');
+  priceLine.classList.toggle('pf-has-transport',!!s.transport);
+  priceLine.classList.toggle('pf-ask',askPrice);
+  var priceEl=document.getElementById('framePrice');
+  priceEl.textContent=askPrice?'Ask Price on WhatsApp':inr(p);
+  priceEl.style.fontSize=askPrice?'24px':(s.transport?'29px':'33px');
+  document.getElementById('frameStrikePrice').textContent=askPrice?'':inr(p+(p>=800?500:200));
+  var ob=document.getElementById('frameOrder'), cb=document.getElementById('pfCartBtn');
+  ob.textContent=askPrice?'Ask Price on WhatsApp':'Order';
+  ob.style.background=askPrice?'linear-gradient(180deg,#25d366,#128c7e)':'';
+  ob.style.color=askPrice?'#fff':'';
+  cb.style.display=askPrice?'none':'flex';
+  var fv=document.getElementById('pfFrameVis');
+  var bw=(thick==='1'?8:thick==='1.5'?12:thick==='2'?16:20);
+  fv.style.borderWidth=bw+'px';
+  fv.style.width=(96+bw)+'px';
+  fv.style.height=(118+bw)+'px';
+  updateDots();
+}
+row.addEventListener('scroll',updateDots,{passive:true});
+document.querySelectorAll('#pfThickRow button').forEach(function(b){
+  b.onclick=function(){thick=b.dataset.t;render()};
+});
+/* 3 inch: Ask Price on WhatsApp (existing frameOrder handler only carts when a price is shown) */
+document.getElementById('frameOrder').addEventListener('click',function(){
+  if(thick!=='3')return;
+  var msg='Hi UV Studio, I would like to know the price of a '+selSize.replace('x',' x ')+' inches photo frame with 3 inch frame thickness.';
+  window.open('https://wa.me/917010744548?text='+encodeURIComponent(msg),'_blank');
+});
+/* Add to Cart: same custom-cart storage/schema as Order (uvGiftCustomV1), stay on page with Added popup */
+document.getElementById('pfCartBtn').onclick=function(){
+  var s=curSize(), p=s.p[thick]; if(p==null)return;
+  var label=selSize.replace('x',' x ')+' inches \u00B7 '+thick+' inch frame';
+  var name='Normal Photo Frame \u2014 '+label;
+  var code='FRAME-'+selSize;
+  var custom=[]; try{custom=JSON.parse(localStorage.getItem('uvGiftCustomV1')||'[]');if(!Array.isArray(custom))custom=[]}catch(e){}
+  var ex=custom.filter(function(x){return x.code==code&&x.name==name})[0];
+  if(ex)ex.qty=(ex.qty||1)+1;
+  else custom.push({category:'Photo Frame',code:code,name:name,model:'',size:selSize.replace('x',' x ')+' inches',price:p,qty:1,img:''});
+  try{localStorage.setItem('uvGiftCustomV1',JSON.stringify(custom))}catch(e){}
+  var badge=document.getElementById('uvCartBadge');
+  if(badge){var cart=[];try{cart=JSON.parse(localStorage.getItem('uvGiftCartV1')||'[]')}catch(e){}
+    var c=(Array.isArray(cart)?cart:[]).reduce(function(a,x){return a+(x.qty||1)},0)+custom.reduce(function(a,x){return a+(x.qty||1)},0);
+    badge.textContent=c;badge.hidden=(c===0);}
+  var old=document.getElementById('uvAddedPop');if(old)old.remove();
+  var wrap=document.createElement('div');wrap.id='uvAddedPop';
+  wrap.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(10,2,20,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif';
+  wrap.innerHTML='<div style="width:min(390px,100%);background:linear-gradient(160deg,#3b0764,#1e0533);border:1.5px solid #f59e0b;border-radius:24px;padding:26px 22px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6)">'
+   +'<div style="width:72px;height:72px;margin:0 auto 14px;border-radius:50%;border:2px solid #fbbf24;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fbbf24">\u2713</div>'
+   +'<div style="font-family:Georgia,serif;font-size:26px;font-weight:800">Added to <span style="color:#fbbf24;font-style:italic">Cart!</span></div>'
+   +'<div style="color:#e9d5ff;margin:12px 0 4px;font-size:16px;font-weight:700">Photo Frame</div>'
+   +'<div style="color:#d8b4fe;font-size:14px">'+label+'</div>'
+   +'<div style="color:#fbbf24;font-size:22px;font-weight:800;margin:12px 0 20px">'+inr(p)+'</div>'
+   +'<a href="cart.html" style="display:block;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#2a0640;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:15px;margin-bottom:12px">View Cart</a>'
+   +'<button type="button" id="uvAddedContinue" style="width:100%;background:transparent;color:#fff;border:1.5px solid #a855f7;font-weight:700;font-size:16px;border-radius:999px;padding:14px;cursor:pointer">Continue Shopping</button></div>';
+  document.body.appendChild(wrap);
+  document.getElementById('uvAddedContinue').onclick=function(){wrap.remove()};
+  wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.remove()});
+};
+render();
+var selEl=row.querySelector('.pf-scard.pf-sel');
+if(selEl)row.scrollLeft=Math.max(0,selEl.offsetLeft-72);
+updateDots();
+})();</script>
 <script>
 (function(){
   var pop=document.getElementById('fzChartPop'), openB=document.getElementById('fzChartBtn'), closeB=document.getElementById('fzChartClose');
