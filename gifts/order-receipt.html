@@ -388,8 +388,9 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 #receiptCard.uvrc:before,#receiptCard.uvrc:after{content:none!important}
 .uvrc *{box-sizing:border-box}
 .uvrc-swoosh{position:absolute;top:0;right:0;width:140px;height:38px;pointer-events:none}
-.uvrc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
-.uvrc-logo{width:270px;max-width:58%;height:auto;display:block}
+.uvrc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;position:relative}
+.uvrc-ribbonimg{width:46%;max-width:230px;height:auto;display:block;flex:none;margin:-12px -14px 0 0}
+.uvrc-logo{width:270px;max-width:54%;height:auto;display:block;margin-top:2px}
 .uvrc-ribbon{background:linear-gradient(90deg,#4c1d95,#6d28d9);color:#fff;font-weight:900;font-size:17px;letter-spacing:1px;padding:8px 12px 8px 24px;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .uvrc-ribbon svg{width:17px;height:17px;flex:none}
 .uvrc-addr{margin-top:3px;max-width:72%;text-align:left;font-size:9px;line-height:1.35;color:#444}
@@ -429,7 +430,8 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 .uvrc-wave{display:block;width:calc(100% + 28px);margin:5px -14px 0;height:32px}
 @media(max-width:480px){
 #receiptCard.uvrc{padding:10px 11px 0}
-.uvrc-logo{width:54%}
+.uvrc-logo{width:52%}
+.uvrc-ribbonimg{width:48%;margin:-10px -11px 0 0}
 .uvrc-ribbon{font-size:13px;padding:7px 8px 7px 18px}
 .uvrc-ribbon svg{width:14px;height:14px}
 .uvrc-addr{font-size:8.5px;max-width:74%}
