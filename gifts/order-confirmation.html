@@ -673,4 +673,103 @@ if(/cart\.html/.test(location.pathname))renderList('uvGiftCartV1');
 if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
 })();
 </script>
-<script src="individual-data.js"></script><script src="individual.js"></script></body></html>
+<script src="individual-data.js"></script><script src="individual.js"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
+     back control per page/view, sticky under the header. All older back
+     buttons (page backbar, Free Zone tool "← Free Zone", Magic/Offer inner
+     back, category/detail back, occasion back, cart Close) are hidden and
+     this one button takes over their job contextually. -->
+<style id="uvOneBackCss">
+html,body{overflow-x:clip!important}
+#uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);z-index:55;display:flex;align-items:center;gap:12px;padding:9px 16px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box;background:linear-gradient(180deg,rgba(23,3,43,.97),rgba(23,3,43,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(245,158,11,.35)}
+#uvOneBack{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:30px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none}
+#uvOneBack:active{transform:scale(.95)}
+#uvOneBackTitle{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.uv-light #uvOneBackBar{background:linear-gradient(180deg,rgba(250,245,255,.97),rgba(250,245,255,.92))}
+html.uv-light #uvOneBackTitle{color:#2a0640}
+/* older duplicate backs: hidden, the sticky one above replaces them */
+.v17backbar,.uv-backbar,.detailbar,.sz-back,.back-btn,.uv-ind-back,.v17close{display:none!important}
+.uv-ind-bar{margin-top:10px!important}
+.view-topbar{margin-top:10px!important}
+#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 76px)}
+</style>
+<script id="uvOneBackJs">
+(function(){
+  var page=(location.pathname.split('/').pop()||'index.html');
+  var header=document.querySelector('header');
+  function setHdr(){if(header)document.documentElement.style.setProperty('--uvHdrH',header.offsetHeight+'px');}
+  setHdr();window.addEventListener('resize',setHdr);window.addEventListener('load',setHdr);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setHdr);
+
+  var bar=document.createElement('div');bar.id='uvOneBackBar';
+  bar.innerHTML='<a id="uvOneBack" href="index.html" aria-label="Back">‹</a><span id="uvOneBackTitle"></span>';
+  if(header&&header.parentNode)header.parentNode.insertBefore(bar,header.nextSibling);
+  else document.body.insertBefore(bar,document.body.firstChild);
+  var btn=bar.querySelector('#uvOneBack'),title=bar.querySelector('#uvOneBackTitle');
+
+  /* default destination/title from the page's own (now hidden) backbar */
+  var defHref='index.html',defTitle='';
+  var oldBar=document.querySelector('.v17backbar');
+  if(oldBar){var oa=oldBar.querySelector('a[href]');if(oa)defHref=oa.getAttribute('href');
+    var ob=oldBar.querySelector('b');if(ob)defTitle=ob.textContent.trim();}
+  var titles={'gifts.html':'Photo Gifts','gift-detail.html':'Gift Detail','index.html':'Gift Store'};
+  if(!defTitle)defTitle=titles[page]||'Gift Store';
+  if(page==='gifts.html')defHref='index.html';
+
+  function visible(el){return !!el&&!el.hidden&&el.offsetParent!==null;}
+  function toolOpen(){
+    var ids=['szPosters','szGreet','szFrame','szCard'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+      if(el&&!el.hidden)return el.querySelector('[data-sz-back]')||document.querySelector('[data-sz-back][data-tool="'+ids[i]+'"]');}
+    return null;
+  }
+  function innerOpen(){
+    var views=[['magicFrameView','Magic Frame'],['giveawayView','Giveaway']];
+    for(var i=0;i<views.length;i++){var el=document.getElementById(views[i][0]);
+      if(el&&!el.hidden&&el.offsetParent!==null)
+        return {back:el.querySelector('.back-btn'),title:views[i][1]};}
+    return null;
+  }
+  function update(){
+    setHdr();
+    var href=defHref,text=defTitle,show=true,ctx=null;
+    if(page==='index.html'){
+      var occ=new URLSearchParams(location.search).get('occ');
+      var dv=document.getElementById('detailView');
+      if(occ){href='index.html';text='Gift Store';}
+      else if(dv&&(dv.classList.contains('on')||visible(dv))&&dv.querySelector('.backbtn')){
+        ctx=dv.querySelector('.backbtn');text='Gift Detail';}
+      else show=false; /* home itself: no back, as before */
+    }
+    var tool=toolOpen();
+    if(tool){ctx=tool;text='Free Zone';}
+    var inner=innerOpen();
+    if(inner&&inner.back){ctx=inner.back;text=inner.title;}
+    if(page==='gift-detail.html'){
+      var ind=document.querySelector('.uv-ind-back');
+      if(ind)href=ind.getAttribute('href')||href;
+      var h2=document.querySelector('.uv-ind-bar h2');
+      if(h2&&h2.textContent.trim())text=h2.textContent.trim();
+    }
+    var disp=show?'flex':'none';
+    if(bar.style.display!==disp)bar.style.display=disp;
+    var finalHref=ctx?'#':href; /* '#' so the tap-sound link-delay does not navigate home when this back has a context job */
+    if(btn.getAttribute('href')!==finalHref)btn.setAttribute('href',finalHref);
+    btn._uvCtx=ctx;
+    if(title.textContent!==text)title.textContent=text;
+  }
+  btn.addEventListener('click',function(e){
+    if(btn._uvCtx){e.preventDefault();btn._uvCtx.click();}
+  });
+  update();
+  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(!bar.contains(ms[i].target)){update();return;}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});
+  window.addEventListener('popstate',function(){setTimeout(update,0);});
+  window.addEventListener('hashchange',function(){setTimeout(update,0);});
+  /* Order Summary had a second "Back to Cart" under the form: the sticky
+     back already goes to the cart, so hide the duplicate. */
+  if(page==='order-confirmation.html'){
+    Array.prototype.forEach.call(document.querySelectorAll('a.ghost'),function(a){
+      if(a.textContent.trim()==='Back to Cart')a.style.display='none';});
+  }
+})();
+</script>
+</body></html>
