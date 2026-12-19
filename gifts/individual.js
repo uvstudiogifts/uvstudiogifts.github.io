@@ -40,8 +40,9 @@ var css=document.createElement('style');css.textContent=
 '.uv-ind-box h3{font-family:Georgia,serif;font-size:clamp(24px,5vw,36px);margin:8px 0}.uv-ind-box label{display:block;font-size:12px;letter-spacing:.12em;color:#fde68a;font-weight:800;margin:14px 0 7px}'+
 '.uv-ind-box select{width:100%;box-sizing:border-box;background:#1e0433;color:#fff;border:1.5px solid rgba(245,158,11,.75);border-radius:14px;padding:14px;font-size:16px;font-family:Arial}'+
 '.uv-ind-bigprice{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}.uv-ind-bigprice b{font-size:34px;color:#fbbf24}.uv-ind-bigprice s{color:#c4b5fd;font-size:19px}.uv-ind-bigprice span{color:#e9d5ff}'+
-'.uv-ind-btns{display:grid;grid-template-columns:1fr;gap:11px;margin-top:18px}@media(min-width:640px){.uv-ind-btns{grid-template-columns:1fr 1fr 1fr}}'+
-'.uv-ind-btns button{border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;border-radius:999px;padding:15px 12px;font:800 16px Arial;cursor:pointer}.uv-ind-btns button.order{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border:0}.uv-ind-btns button:active{transform:scale(.98)}'+
+'.uv-ind-card{position:relative}.uv-ind-cardlink{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}.uv-ind-imgwrap{position:relative}.uv-ind-save{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;box-shadow:none}.uv-ind-save svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.55))}.uv-ind-save.saved svg{fill:#ef4444;stroke:#ef4444}.uv-ind-save:active{transform:scale(.92)}'+
+'.uv-ind-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px}.uv-ind-orderbtn{width:100%;margin-top:18px;border:0;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border-radius:999px;padding:16px 12px;font:800 17px Arial;cursor:pointer}.uv-ind-orderbtn:active{transform:scale(.98)}'+
+'.uv-ind-btns button{border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;border-radius:999px;padding:11px 4px;font:800 13px/1.25 Arial;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px}.uv-ind-btns button .ic{display:flex;line-height:1}.uv-ind-btns button .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.uv-ind-btns button.saved .ic{color:#ef4444}.uv-ind-btns button.saved .ic svg{fill:#ef4444;stroke:#ef4444}.uv-ind-btns button:active{transform:scale(.98)}'+
 '.uv-wish-row{display:flex;gap:12px;align-items:center;border:1.5px solid rgba(245,158,11,.6);border-radius:18px;padding:10px;margin:12px 0;background:#1e0433}.uv-wish-row img{width:72px;height:90px;object-fit:cover;border-radius:12px}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-row button{border:1.5px solid #f59e0b;background:#2a0640;color:#fde68a;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}.uv-wish-row button.rm{border-color:#fb7185;color:#fda4af}';
 document.head.appendChild(css);
 // Tap sound EVERY tap (link/image/View Details/background enga tap pannalum);
@@ -217,6 +218,20 @@ function storeItem(key,c,g,v,extra){
  else a.push({category:c.name,catSlug:c.slug,giftId:g.id,code:v.code,name:name,model:model,size:v.size||'',price:v.price,strike:v.strike,courier:v.courier,qty:1,img:img});
  localStorage.setItem(key,JSON.stringify(a));return a;
 }
+
+var HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>';
+function isGiftSaved(c,g){return loadArr('uvGiftFavV1').some(function(x){return x.giftId==g.id&&(x.catSlug==c.slug||x.category==c.name)})}
+function toggleGiftSaved(c,g,v){
+ if(isGiftSaved(c,g)){var a=loadArr('uvGiftFavV1').filter(function(x){return !(x.giftId==g.id&&(x.catSlug==c.slug||x.category==c.name))});localStorage.setItem('uvGiftFavV1',JSON.stringify(a));return false}
+ storeItem('uvGiftFavV1',c,g,v);return true;
+}
+function shareGift(c,g,v){
+ var url='https://uvstudiogifts.github.io/gifts/share/'+encodeURIComponent(v.code)+'.html';
+ var text=g.name+' ('+v.code+') - '+inr(v.price)+' | UV Studio & Gifts';
+ if(navigator.share){navigator.share({title:g.name+' | UV Studio & Gifts',text:text,url:url}).catch(function(){});return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+'\n'+url).then(function(){toast2('Gift link copied')},function(){toast2(url)})}
+ else toast2(url);
+}
 var page=location.pathname.split('/').pop();
 if(page=='gift-detail.html'){
  var q=new URLSearchParams(location.search),cat=bySlug[q.get('cat')];
@@ -235,7 +250,8 @@ if(page=='gift-detail.html'){
    +'<div class="uv-ind-grid">'+cat.gifts.map(function(g){
      var prices=g.variants.map(function(v){return v.price}),min=Math.min.apply(null,prices),v0=g.variants[prices.indexOf(min)];
      var codes=g.variants.map(function(v){return v.code}).filter(function(x,i,a){return a.indexOf(x)==i});
-     return '<a class="uv-ind-card" href="'+detailHref(cat,g)+'"><img loading="lazy" src="'+esc(g.images[0])+'" alt="'+esc(g.name)+'"><div class="bd"><span class="uv-ind-code">'+esc(codes.length>1?codes[0]+' – '+codes[codes.length-1]:codes[0])+'</span><h3>'+esc(g.name)+'</h3><div class="meta">'+(g.variants.length>1?g.variants.length+' '+(g.dropdown||'options').toLowerCase()+' options':'')+(v0.size?'<br>'+esc(v0.size):'')+'</div><div class="uv-ind-price">'+(prices.length>1&&Math.max.apply(null,prices)!=min?'From ':'')+inr(min)+'<s>'+inr(v0.strike)+'</s></div><span class="uv-ind-view">View Details</span></div></a>'}).join('')+'</div>';
+     var saved=isGiftSaved(cat,g);return '<div class="uv-ind-card"><a class="uv-ind-cardlink" href="'+detailHref(cat,g)+'"><span class="uv-ind-imgwrap"><img loading="lazy" src="'+esc(g.images[0])+'" alt="'+esc(g.name)+'"></span><div class="bd"><span class="uv-ind-code">'+esc(codes.length>1?codes[0]+' – '+codes[codes.length-1]:codes[0])+'</span><h3>'+esc(g.name)+'</h3><div class="meta">'+(g.variants.length>1?g.variants.length+' '+(g.dropdown||'options').toLowerCase()+' options':'')+(v0.size?'<br>'+esc(v0.size):'')+'</div><div class="uv-ind-price">'+(prices.length>1&&Math.max.apply(null,prices)!=min?'From ':'')+inr(min)+'<s>'+inr(v0.strike)+'</s></div><span class="uv-ind-view">View Details</span></div></a><button type="button" class="uv-ind-save'+(saved?' saved':'')+'" data-save-gift="'+esc(g.id)+'" aria-label="'+(saved?'Remove from Wishlist':'Save to Wishlist')+'" title="'+(saved?'Saved':'Save')+'">'+HEART_SVG+'</button></div>'}).join('')+'</div>';
+   host.querySelectorAll('[data-save-gift]').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var g=cat.gifts.filter(function(x){return x.id==btn.getAttribute('data-save-gift')})[0];if(!g)return;var pr=g.variants.map(function(v){return v.price});var v0=g.variants[pr.indexOf(Math.min.apply(null,pr))];var nowSaved=toggleGiftSaved(cat,g,v0);btn.classList.toggle('saved',nowSaved);btn.setAttribute('aria-label',nowSaved?'Remove from Wishlist':'Save to Wishlist');toast2(nowSaved?'Saved to Wishlist':'Removed from Wishlist')})});
   }else{
    document.title=gift.name+' | '+cat.name+' | UV Studio & Gifts';
    host.classList.add('uv-ind-detail');
@@ -246,7 +262,7 @@ if(page=='gift-detail.html'){
    +'<div class="uv-ind-box"><span class="uv-ind-code" id="uvIndCode"></span><h3>'+esc(gift.name)+'</h3>'
    +(gift.variants.length>1?'<label>SELECT '+(gift.dropdown||'MODEL').toUpperCase()+'</label><select id="uvIndSel">'+gift.variants.map(function(v,i){return '<option value="'+i+'">'+esc(v.code)+' — '+esc(v.label)+(v.size?' ('+esc(v.size)+')':'')+'</option>'}).join('')+'</select>':'')
    +'<div class="uv-ind-bigprice" id="uvIndPrice"></div><p class="uv-ind-note" style="text-align:left">Courier Charges extra · Designing Charges extra</p>'
-   +'<div class="uv-ind-btns"><button type="button" id="uvIndAdd">Add to Cart</button><button type="button" class="order" id="uvIndOrder">Order</button><button type="button" id="uvIndWish">♡ Add to Wishlist</button></div></div>';
+   +'<button type="button" class="uv-ind-orderbtn" id="uvIndOrder">Order</button><div class="uv-ind-btns"><button type="button" id="uvIndAdd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>Add to Cart</button><button type="button" id="uvIndWish"><span class="ic">'+HEART_SVG+'</span>Add to Wishlist</button><button type="button" id="uvIndShare"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5" r="2.5"/><circle cx="17" cy="19" r="2.5"/><path d="M8.2 10.8 14.8 6.2M8.2 13.2l6.6 4.6"/></svg></span>Share</button></div></div>';
    var sel=document.getElementById('uvIndSel'),sw=document.getElementById('uvIndSwipe'),programmatic=false,viewIdx=0;
    function cur(){return gift.variants[sel?+sel.value:0]}
    function swipeExtra(){
@@ -313,7 +329,10 @@ if(page=='gift-detail.html'){
      var note=host.querySelector('.uv-ind-note');if(note)note.textContent='Tap photo to zoom · Note: Product images may vary slightly due to photography lighting.';
    })();
    document.getElementById('uvIndAdd').onclick=function(){var v=cur();storeItem('uvGiftCartV1',cat,gift,v,swipeExtra());showAddedPopup(cat,gift,v)};
-   document.getElementById('uvIndWish').onclick=function(){storeItem('uvGiftFavV1',cat,gift,cur(),swipeExtra());toast2('Added to Wishlist')};
+   function syncWishBtn(){var b=document.getElementById('uvIndWish');var s=isGiftSaved(cat,gift);b.classList.toggle('saved',s);b.innerHTML='<span class="ic">'+HEART_SVG+'</span>Add to Wishlist'}
+   syncWishBtn();
+   document.getElementById('uvIndWish').onclick=function(){var nowSaved;if(isGiftSaved(cat,gift)){nowSaved=toggleGiftSaved(cat,gift,cur())}else{storeItem('uvGiftFavV1',cat,gift,cur(),swipeExtra());nowSaved=true}syncWishBtn();toast2(nowSaved?'Saved to Wishlist':'Removed from Wishlist')};
+   document.getElementById('uvIndShare').onclick=function(){shareGift(cat,gift,cur())};
    document.getElementById('uvIndOrder').onclick=function(){storeItem('uvGiftCartV1',cat,gift,cur(),swipeExtra());location.href='cart.html'};
   }
  }
