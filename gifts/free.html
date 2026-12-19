@@ -2180,7 +2180,32 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
     });
   }
   window.addEventListener("popstate", function(e){
-    showTool(e.state && e.state.uvFreeTool ? e.state.uvFreeTool : null);
+    var tool = e.state && e.state.uvFreeTool ? e.state.uvFreeTool : null;
+    if(!tool){
+      var h = (location.hash || "").replace("#", "");
+      if(h === "frame" || h === "posters" || h === "greet" || h === "card") tool = h;
+    }
+    showTool(tool);
+  });
+  /* Fallback: some phone browsers fire hashchange without a usable
+     popstate state. Back from a tool clears the hash -> show the
+     Free Zone tile menu, never leave for the home page. */
+  window.addEventListener("hashchange", function(){
+    var h = (location.hash || "").replace("#", "");
+    if(h === "frame" || h === "posters" || h === "greet" || h === "card"){
+      if(currentTool !== h) showTool(h);
+    } else if(currentTool){
+      showTool(null);
+    }
+  });
+  /* BFCache restore (phone Back/Forward) can revive the page with a
+     stale tool visible; re-sync from the hash so Back lands on the
+     Free Zone menu. */
+  window.addEventListener("pageshow", function(ev){
+    if(!ev.persisted) return;
+    var h = (location.hash || "").replace("#", "");
+    if(h === "frame" || h === "posters" || h === "greet" || h === "card") showTool(h);
+    else showTool(null);
   });
   (function(){
     var deep = (location.hash || "").replace("#", "");
