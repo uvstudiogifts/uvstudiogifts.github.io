@@ -383,7 +383,23 @@ function uvSyncThemeLabel(){var on=document.documentElement.classList.contains('
 function uvToggleTheme(e){if(e)e.preventDefault();var on=document.documentElement.classList.toggle('uv-light');try{localStorage.setItem('uvGiftTheme',on?'light':'dark')}catch(err){}uvSyncThemeLabel();return false}
 document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 </script>
-</head><body>
+
+<style id="uv-light-fix-v2">
+/* Light theme fix v2: white/pale text on light background -> deep purple; dark cards/buttons keep white */
+html.uv-light .sec-title,html.uv-light .page-title,html.uv-light main>h1,html.uv-light main>h2,html.uv-light .wrap>h1,html.uv-light .wrap>h2{color:#2a0640!important}
+html.uv-light .sec-sub,html.uv-light .page-sub,html.uv-light .sub,html.uv-light .subtitle,html.uv-light .lead{color:#5b21b6!important}
+html.uv-light footer,html.uv-light footer *,html.uv-light .foot,html.uv-light .foot *,html.uv-light .footer,html.uv-light .footer *{color:#5b21b6!important} html.uv-light footer a,html.uv-light .foot a,html.uv-light .footer a{color:#b45309!important}
+html.uv-light .card,html.uv-light .rows,html.uv-light .panel,html.uv-light .box-card{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important;box-shadow:0 12px 28px rgba(88,28,135,.16)!important}
+html.uv-light .card h1,html.uv-light .card h2,html.uv-light .card h3,html.uv-light .card p,html.uv-light .card span,html.uv-light .card b,html.uv-light .card small,html.uv-light .rows span,html.uv-light .rows b,html.uv-light .rows small{color:#2a0640!important}
+html.uv-light .card .total span,html.uv-light .rows .total span{color:#7e22ce!important}
+html.uv-light input::placeholder,html.uv-light textarea::placeholder{color:#8b5cf6!important;opacity:1}
+html.uv-light .muted,html.uv-light .note,html.uv-light .hint,html.uv-light .small,html.uv-light small{color:#6d28d9!important}
+html.uv-light .fun-tile,html.uv-light .fun-tile .fun-t,html.uv-light .fun-tile .fun-s,html.uv-light .offer-card,html.uv-light .offer-card h3,html.uv-light .offer-card p,html.uv-light .txt h2,html.uv-light .txt p,html.uv-light .hero .txt h2,html.uv-light .hero .txt p{color:#fff!important}
+html.uv-light .txt em,html.uv-light .sec-title .o,html.uv-light .page-title em{color:#d97706!important}
+html.uv-light .btn,html.uv-light button.btn,html.uv-light a.btn{color:#fff!important}
+html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!important}
+</style>
+<script>try{if(localStorage.getItem('uvGiftTheme')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script></head><body>
 
 <div id="bgFx" aria-hidden="true"></div>
 
