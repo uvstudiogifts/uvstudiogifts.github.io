@@ -144,7 +144,7 @@ function fmtDT(ts){if(!ts)return '—';var d=new Date(ts);return d.toLocaleDateS
 function payStatusText(snap){if(!snap)return 'PAYMENT PENDING';if(snap.paymentStatus=='full')return 'FULLY PAID '+inr(snap.total);if(snap.paymentStatus=='advance')return 'ADVANCE RECEIVED '+inr(snap.paidAmount||0);return 'PAYMENT PENDING'}
 window.UV_FORMAT_ORDER_ID=fmtOrderId;
 var UV_STATUS_URL=window.UV_ORDER_STATUS_URL||window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
-function uvJsonp(params,timeoutMs){return new Promise(function(resolve){var cb='uvCb'+Date.now()+Math.floor(Math.random()*1e6);var done=false;var sc=document.createElement('script');function fin(v){if(done)return;done=true;try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);resolve(v)}window[cb]=function(v){fin(v)};sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},timeoutMs||8000);var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');sc.src=UV_STATUS_URL+(UV_STATUS_URL.indexOf('?')>=0?'&':'?')+q+'&callback='+cb;document.head.appendChild(sc)})}
+function uvJsonp(params,timeoutMs){var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');var url=UV_STATUS_URL+(UV_STATUS_URL.indexOf('?')>=0?'&':'?')+q;function viaScript(){return new Promise(function(resolve){var cb='uvCb'+Date.now()+Math.floor(Math.random()*1e6);var done=false;var sc=document.createElement('script');function fin(v){if(done)return;done=true;try{delete window[cb]}catch(e){window[cb]=undefined}if(sc.parentNode)sc.parentNode.removeChild(sc);resolve(v)}window[cb]=function(v){fin(v)};sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},timeoutMs||15000);sc.src=url+'&callback='+cb;document.head.appendChild(sc)})}if(!window.fetch)return viaScript();var ctrl=(window.AbortController?new AbortController():null);var timer=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},timeoutMs||15000):null;return fetch(url,{method:'GET',credentials:'omit',cache:'no-store',signal:ctrl?ctrl.signal:undefined}).then(function(r){if(timer)clearTimeout(timer);return r.text()}).then(function(t){try{return JSON.parse(t)}catch(e){return viaScript()}}).catch(function(){if(timer)clearTimeout(timer);return viaScript()})}/* Desktop fix: fetch with credentials:'omit' so a signed-in Google account in desktop Chrome cannot divert the Apps Script reply to a login page (JSONP script-tag sent cookies and timed out). JSONP kept as fallback. */
 function uvFetchStatus(snap,apply){if(!snap||!snap.orderId)return;uvJsonp({action:'status',orderId:snap.orderId}).then(function(st){if(st&&st.ok&&st.paymentStatus){snap.paymentStatus=st.paymentStatus;snap.paidAmount=st.paidAmount||0;snap.balance=(st.balance!=null?st.balance:snap.total-snap.paidAmount);snap.paymentDateTime=st.paymentDateTime||snap.paymentDateTime;if(st.total)snap.total=st.total;if(st.orderDateTime)snap.orderDateTime=st.orderDateTime;if(st.details){try{var _d=typeof st.details=='string'?JSON.parse(st.details):st.details;if(_d){if(_d.code)snap.code=_d.code;if(_d.items&&_d.items.length)snap.items=_d.items;if(_d.lines)snap.lines=_d.lines;if(_d.itemName)snap.itemName=_d.itemName;if(_d.orderDateTime)snap.orderDateTime=_d.orderDateTime}}catch(e){}}if((!snap.items||!snap.items.length)&&st.items&&st.items.length){snap.lines=st.items;snap.itemName=st.items.join('; ');if(!snap.code||snap.code=='—')snap.code='—'}try{localStorage.setItem('uvReceiptV1',JSON.stringify(snap));if(localStorage.getItem('uvThanksV1'))localStorage.setItem('uvThanksV1',JSON.stringify(snap))}catch(e){}if(apply)apply(st)}})}
 function uvReceiptLink(snap,absolute){
   var base=(absolute?'https://uvstudiogifts.github.io/gifts/':'')+'order-receipt.html';
@@ -809,12 +809,23 @@ if(page=='order-receipt.html'){
    box.parentNode.insertBefore(line,box.nextSibling);
   }
  }
- uvJsonp({action:'reviews',codes:codes.join(',')},15000).then(function(res){
-  if(res&&res.ok)render(res.reviews||[]);
-  else{
+ var revLoaded=false,revCount=0,revLastTry=0;
+ function loadReviews(attempt){
+  revLastTry=Date.now();
+  uvJsonp({action:'reviews',codes:codes.join(',')},15000).then(function(res){
+   if(res&&res.ok){revLoaded=true;revCount=(res.reviews||[]).length;render(res.reviews||[]);return}
+   if(attempt<3){setTimeout(function(){loadReviews(attempt+1)},1500*attempt);return}
    sec.innerHTML='<h3>Customer Reviews</h3><p class="sub">Reviews for this gift only — '+esc(gift.name)+'.</p>'
     +'<p class="uv-rev-empty">Reviews could not be loaded right now. Please refresh the page to try again.</p>';
-  }
+  });
+ }
+ loadReviews(1);
+ // Review submit pannitu indha page-ku thirumba vandha (tab switch / back) auto refresh:
+ document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState=='visible'&&(!revLoaded||revCount===0)&&Date.now()-revLastTry>8000)loadReviews(1);
+ });
+ window.addEventListener('pageshow',function(e){
+  if(e.persisted&&(!revLoaded||revCount===0))loadReviews(1);
  });
 })();
 window.UV_INDIVIDUAL_READY=true;
