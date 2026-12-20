@@ -1153,10 +1153,17 @@ window.UV_INDIVIDUAL_READY=true;
   window.scrollTo(0,target);
  }
  if('scrollRestoration' in history)history.scrollRestoration='manual';
+ // Flick fix (2026-12-20): restore once; user scroll panna start pannita
+ // pending timers cancel — illana timers thirumba adhe gift-ku izhukum.
+ var cancelled=false,timers=[];
+ function cancelRestore(){cancelled=true;timers.forEach(clearTimeout);timers=[]}
+ ['touchstart','wheel','pointerdown','keydown'].forEach(function(ev){
+  window.addEventListener(ev,cancelRestore,{passive:true,once:true});
+ });
  restore();
- requestAnimationFrame(restore);
- setTimeout(restore,120);
- setTimeout(restore,450);
+ requestAnimationFrame(function(){if(!cancelled)restore()});
+ timers.push(setTimeout(function(){if(!cancelled)restore()},120));
+ timers.push(setTimeout(function(){cancelRestore()},600));
  if(card){
   card.style.transition='box-shadow .3s ease, outline-color .3s ease';
   card.style.outline='3px solid #fbbf24';card.style.outlineOffset='2px';
@@ -1216,12 +1223,18 @@ window.UV_INDIVIDUAL_READY=true;
    }
   }
   if('scrollRestoration' in history)history.scrollRestoration='manual';
+  // Flick fix (2026-12-20): restore once; user scroll panna start pannita
+  // pending timers cancel — illana timers thirumba adhe category-ku izhukum.
+  var cancelled=false,timers=[];
+  function cancelRestore(){cancelled=true;timers.forEach(clearTimeout);timers=[]}
+  ['touchstart','wheel','pointerdown','keydown'].forEach(function(ev){
+   window.addEventListener(ev,cancelRestore,{passive:true,once:true});
+  });
   restore();
-  requestAnimationFrame(restore);
-  setTimeout(restore,120);
-  setTimeout(restore,450);
-  setTimeout(restore,900);
-  setTimeout(restore,1600);
+  requestAnimationFrame(function(){if(!cancelled)restore()});
+  timers.push(setTimeout(function(){if(!cancelled)restore()},120));
+  timers.push(setTimeout(function(){if(!cancelled)restore()},350));
+  timers.push(setTimeout(function(){cancelRestore()},700));
   if(tile){
    tile.style.transition='box-shadow .3s ease, outline-color .3s ease';
    tile.style.outline='3px solid #fbbf24';tile.style.outlineOffset='2px';
