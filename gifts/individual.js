@@ -1164,3 +1164,54 @@ window.UV_INDIVIDUAL_READY=true;
   setTimeout(function(){card.style.outline='';card.style.outlineOffset='';card.style.boxShadow=''},2600);
  }
 })();
+
+// Category scroll restore (2026-12-20, Karthik correction): home category
+// row swipe panni last category open pannitu back vandha, page top-ku pogama
+// andha category position-ke thirumba poganum.
+(function(){
+ var KEY='uvCatScrollV1';
+ function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}}
+ function save(v){try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+ function clear(){try{sessionStorage.removeItem(KEY)}catch(e){}}
+ var page=location.pathname.split('/').pop();
+ var isHome=(page===''||page==='index.html')&&!new URLSearchParams(location.search).get('occ');
+ if(!isHome)return; // category/detail page: pending apdiye irukatum
+ var row=document.getElementById('catRow');
+ if(!row)return;
+ function tileCat(a){
+  var href=a.getAttribute('href')||'';
+  try{var u=new URL(href,location.href);return u.searchParams.get('cat')||u.pathname.split('/').pop()||href}catch(e){return href}
+ }
+ // Category tile click-la home position save
+ row.querySelectorAll('a.cat').forEach(function(a){
+  a.addEventListener('click',function(){
+   save({cat:tileCat(a),y:Math.round(window.scrollY||window.pageYOffset||0),x:Math.round(row.scrollLeft||0),ts:Date.now(),pending:true});
+  },true);
+ });
+ // Back vandha restore (site back + browser/phone back)
+ function tryRestore(){
+  var st=load();
+  if(!st||!st.pending||Date.now()-(st.ts||0)>30*60*1000){if(st)clear();return}
+  clear(); // one-time restore; fresh home open top-la dhaan start aaganum
+  var tile=null;
+  row.querySelectorAll('a.cat').forEach(function(a){if(tileCat(a)===st.cat)tile=a});
+  function restore(){
+   row.scrollLeft=st.x||0;
+   window.scrollTo(0,st.y||0);
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  restore();
+  requestAnimationFrame(restore);
+  setTimeout(restore,120);
+  setTimeout(restore,450);
+  setTimeout(restore,900);
+  if(tile){
+   tile.style.transition='box-shadow .3s ease, outline-color .3s ease';
+   tile.style.outline='3px solid #fbbf24';tile.style.outlineOffset='2px';
+   tile.style.boxShadow='0 0 0 3px rgba(251,191,36,.55),0 12px 28px rgba(0,0,0,.35)';
+   setTimeout(function(){tile.style.outline='';tile.style.outlineOffset='';tile.style.boxShadow=''},2600);
+  }
+ }
+ tryRestore();
+ window.addEventListener('pageshow',function(e){if(e.persisted)tryRestore()});
+})();
