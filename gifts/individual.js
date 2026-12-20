@@ -1119,3 +1119,48 @@ if(page=='order-receipt.html'){
 })();
 window.UV_INDIVIDUAL_READY=true;
 })();
+
+// Scroll restore (2026-12-20, Karthik correction): category list-la keezha
+// scroll panni oru gift open pannitu back vandha, list top-ku pogama
+// click panna gift position-ke thirumba poganum.
+(function(){
+ var KEY='uvListScrollV1';
+ function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}}
+ function save(v){try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+ function clear(){try{sessionStorage.removeItem(KEY)}catch(e){}}
+ var page=location.pathname.split('/').pop();
+ if(page!='gift-detail.html'){clear();return}
+ var q=new URLSearchParams(location.search),cat=q.get('cat'),gift=q.get('gift');
+ if(!cat||gift)return; // detail page: pending apdiye irukatum
+ // List page: card click-la position save
+ document.querySelectorAll('.uv-ind-cardlink').forEach(function(a){
+  a.addEventListener('click',function(){
+   var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){return}
+   save({cat:cat,gift:u.searchParams.get('gift')||'',code:u.searchParams.get('code')||'',y:Math.round(window.scrollY||window.pageYOffset||0),ts:Date.now(),pending:true});
+  },true);
+ });
+ // Back vandha restore (site back + browser/phone back rendu-me list reload dhaan)
+ var st=load();
+ if(!st||!st.pending||st.cat!==cat||Date.now()-(st.ts||0)>30*60*1000){if(st&&!st.pending)clear();return}
+ clear(); // one-time restore; fresh category open top-la dhaan start aaganum
+ var card=null;
+ document.querySelectorAll('.uv-ind-cardlink').forEach(function(a){
+  try{var u=new URL(a.getAttribute('href'),location.href);if(u.searchParams.get('gift')===st.gift)card=a.closest('.uv-ind-card')||a}catch(e){}
+ });
+ function restore(){
+  var target=(typeof st.y=='number')?st.y:0;
+  if(card){var top=card.getBoundingClientRect().top+(window.scrollY||0);target=Math.max(0,Math.min(target,top-70));if(Math.abs(target-(top-70))>window.innerHeight)target=Math.max(0,top-70)}
+  window.scrollTo(0,target);
+ }
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+ restore();
+ requestAnimationFrame(restore);
+ setTimeout(restore,120);
+ setTimeout(restore,450);
+ if(card){
+  card.style.transition='box-shadow .3s ease, outline-color .3s ease';
+  card.style.outline='3px solid #fbbf24';card.style.outlineOffset='2px';
+  card.style.boxShadow='0 0 0 3px rgba(251,191,36,.55),0 12px 28px rgba(0,0,0,.35)';
+  setTimeout(function(){card.style.outline='';card.style.outlineOffset='';card.style.boxShadow=''},2600);
+ }
+})();
