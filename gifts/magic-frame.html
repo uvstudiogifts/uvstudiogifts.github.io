@@ -245,6 +245,8 @@ location.href='magic.html?magic=demo';
 addEventListener('keydown',function(e){if(e.key==='Escape'){panel.classList.remove('open');sampleView.classList.remove('open')}});
 </script><!-- UV one sticky back (2026-12-19): the single Magic Frame back stays fixed at the top. -->
 <style id="uvOneBackCss">
-.topbar{position:fixed}
+.topbar{position:fixed;justify-content:flex-end}
+.topbar .back{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:64}
+body:has(#demoPanel.open) .topbar .back,body:has(#sampleView.open) .topbar .back{display:none}
 </style>
 </body></html>

@@ -780,24 +780,22 @@ if(gIn){
 })();
 </script>
 
-<script src="individual-data.js"></script><script src="individual.js?v=popupclose1"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
+<script src="individual-data.js"></script><script src="individual.js?v=floatback1"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
      back control per page/view, sticky under the header. All older back
      buttons (page backbar, Free Zone tool "← Free Zone", Magic/Offer inner
      back, category/detail back, occasion back, cart Close) are hidden and
      this one button takes over their job contextually. -->
 <style id="uvOneBackCss">
 html,body{overflow-x:clip!important}
-#uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);z-index:55;display:flex;align-items:center;gap:12px;padding:9px 16px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box;background:linear-gradient(180deg,rgba(23,3,43,.97),rgba(23,3,43,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(245,158,11,.35)}
+#uvOneBackBar{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + var(--uvNavH,72px) + 14px);z-index:64;display:flex}
 #uvOneBack{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:30px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none}
 #uvOneBack:active{transform:scale(.95)}
-#uvOneBackTitle{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.uv-light #uvOneBackBar{background:linear-gradient(180deg,rgba(250,245,255,.97),rgba(250,245,255,.92))}
-html.uv-light #uvOneBackTitle{color:#2a0640}
+#uvOneBackTitle{display:none}
 /* older duplicate backs: hidden, the sticky one above replaces them */
 .v17backbar,.uv-backbar,.detailbar,.sz-back,.back-btn,.uv-ind-back,.v17close{display:none!important}
 .uv-ind-bar{margin-top:10px!important}
 .view-topbar{margin-top:10px!important}
-#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 84px)}
+#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 12px)}
 /* popup close fix 2026-12-20: main z-index:1 created a stacking context trapping
    fixed popups (z90) under header/sticky back bar, hiding their close buttons */
 main,#detailView,footer{z-index:auto!important}
@@ -808,13 +806,13 @@ main,#detailView,footer{z-index:auto!important}
   var page=(location.pathname.split('/').pop()||'index.html');
   var header=document.querySelector('header');
   function setHdr(){if(header)document.documentElement.style.setProperty('--uvHdrH',header.offsetHeight+'px');}
-  setHdr();window.addEventListener('resize',setHdr);window.addEventListener('load',setHdr);
+  function setNav(){var nav=document.querySelector('nav');if(nav)document.documentElement.style.setProperty('--uvNavH',nav.offsetHeight+'px');}
+  setHdr();setNav();window.addEventListener('resize',function(){setHdr();setNav();});window.addEventListener('load',function(){setHdr();setNav();});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setHdr);
 
   var bar=document.createElement('div');bar.id='uvOneBackBar';
   bar.innerHTML='<a id="uvOneBack" href="index.html" aria-label="Back">‹</a><span id="uvOneBackTitle"></span>';
-  if(header&&header.parentNode)header.parentNode.insertBefore(bar,header.nextSibling);
-  else document.body.insertBefore(bar,document.body.firstChild);
+  document.body.appendChild(bar);
   var btn=bar.querySelector('#uvOneBack'),title=bar.querySelector('#uvOneBackTitle');
 
   /* default destination/title from the page's own (now hidden) backbar */
@@ -840,8 +838,10 @@ main,#detailView,footer{z-index:auto!important}
         return {back:el.querySelector('.back-btn'),title:views[i][1]};}
     return null;
   }
+  var POP='#uvAddedPop,#uvThanksPop,#thanksPop,#helpSheet,#contactSheet,#uvDrawer,#galModal,#fzChartPop,#mfPop,#offerModal,#giveawayModal,#uvPassModal,#arOverlay,.modal,.mf-pop-overlay,.fz-modal,.sheet,.uv-zoom-mask,.thanksmask';
+  function popupOpen(){var els=document.querySelectorAll(POP);for(var i=0;i<els.length;i++){var el=els[i];if(el.hidden)continue;var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')continue;var r=el.getBoundingClientRect();if(r.width>40&&r.height>40)return true;}return false;}
   function update(){
-    setHdr();
+    setHdr();setNav();
     var href=defHref,text=defTitle,show=true,ctx=null;
     if(page==='index.html'){
       var occ=new URLSearchParams(location.search).get('occ');
@@ -861,6 +861,7 @@ main,#detailView,footer{z-index:auto!important}
       var h2=document.querySelector('.uv-ind-bar h2');
       if(h2&&h2.textContent.trim())text=h2.textContent.trim();
     }
+    if(show&&popupOpen())show=false; /* popup open: float back hides, close stays clear */
     var disp=show?'flex':'none';
     if(bar.style.display!==disp)bar.style.display=disp;
     var finalHref=ctx?'#':href; /* '#' so the tap-sound link-delay does not navigate home when this back has a context job */
