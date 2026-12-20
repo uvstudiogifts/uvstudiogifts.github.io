@@ -246,7 +246,8 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){panel.classList.remo
 </script><!-- UV one sticky back (2026-12-19): the single Magic Frame back stays fixed at the top. -->
 <style id="uvOneBackCss">
 .topbar{position:fixed;justify-content:flex-end}
-.topbar .back{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:64}
+.topbar .back{position:fixed;left:50%;transform:translateX(-50%);width:42px;height:42px;font-size:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:64}
+.topbar .back:active{transform:translateX(-50%) translateY(5px)}
 body:has(#demoPanel.open) .topbar .back,body:has(#sampleView.open) .topbar .back{display:none}
 </style>
 </body></html>
