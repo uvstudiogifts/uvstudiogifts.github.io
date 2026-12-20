@@ -1165,39 +1165,55 @@ window.UV_INDIVIDUAL_READY=true;
  }
 })();
 
-// Category scroll restore (2026-12-20, Karthik correction): home category
-// row swipe panni last category open pannitu back vandha, page top-ku pogama
-// andha category position-ke thirumba poganum.
+// Category scroll restore v2 (2026-12-20, Karthik correction): category
+// open pannitu back vandha (site back button aanalum, phone/browser back
+// aanalum) page top-ku pogama andha category position-ke thirumba poganum.
+// Home category row, home occasion grid, gifts.html category grid — moonum cover.
+// Site back list-la irundhu gifts.html-ku pogum, so angayum tile position restore.
 (function(){
- var KEY='uvCatScrollV1';
+ var KEY='uvCatScrollV2';
  function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}}
  function save(v){try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
  function clear(){try{sessionStorage.removeItem(KEY)}catch(e){}}
  var page=location.pathname.split('/').pop();
- var isHome=(page===''||page==='index.html')&&!new URLSearchParams(location.search).get('occ');
- if(!isHome)return; // category/detail page: pending apdiye irukatum
- var row=document.getElementById('catRow');
- if(!row)return;
+ var isHome=(page===''||page==='index.html');
+ var isGifts=(page==='gifts.html');
+ if(!isHome&&!isGifts)return; // category/detail page: pending apdiye irukatum
  function tileCat(a){
-  var href=a.getAttribute('href')||'';
-  try{var u=new URL(href,location.href);return u.searchParams.get('cat')||u.pathname.split('/').pop()||href}catch(e){return href}
+  try{var u=new URL(a.getAttribute('href')||'',location.href);return u.searchParams.get('cat')||''}catch(e){return ''}
  }
- // Category tile click-la home position save
- row.querySelectorAll('a.cat').forEach(function(a){
-  a.addEventListener('click',function(){
-   save({cat:tileCat(a),y:Math.round(window.scrollY||window.pageYOffset||0),x:Math.round(row.scrollLeft||0),ts:Date.now(),pending:true});
-  },true);
- });
- // Back vandha restore (site back + browser/phone back)
+ // Category tile tap: position save (delegation — dynamic tiles-um cover, touch click-um varum)
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a.cat'):null;
+  if(!a)return;
+  var cat=tileCat(a);if(!cat)return;
+  var row=document.getElementById('catRow');
+  save({src:isHome?'home':'gifts',cat:cat,y:Math.round(window.scrollY||window.pageYOffset||0),
+        x:(row&&a.closest('#catRow'))?Math.round(row.scrollLeft||0):null,
+        ts:Date.now(),pending:true});
+ },true);
+ function findTile(cat){
+  var found=null;
+  document.querySelectorAll('#catRow a.cat,#catGrid a.cat').forEach(function(a){if(!found&&tileCat(a)===cat)found=a});
+  return found;
+ }
  function tryRestore(){
   var st=load();
   if(!st||!st.pending||Date.now()-(st.ts||0)>30*60*1000){if(st)clear();return}
-  clear(); // one-time restore; fresh home open top-la dhaan start aaganum
-  var tile=null;
-  row.querySelectorAll('a.cat').forEach(function(a){if(tileCat(a)===st.cat)tile=a});
+  clear(); // one-time restore; fresh open top-la dhaan start aaganum
+  var tile=findTile(st.cat);
+  var row=document.getElementById('catRow');
   function restore(){
-   row.scrollLeft=st.x||0;
-   window.scrollTo(0,st.y||0);
+   if(isHome&&st.src==='home'){
+    if(row&&st.x!=null)row.scrollLeft=st.x;
+    window.scrollTo(0,st.y||0);
+   }else if(isGifts&&st.src==='gifts'){
+    window.scrollTo(0,st.y||0);
+   }else if(tile){
+    // vera page-la irundhu vandha (home->list->site back->gifts): tile position-ke po
+    var top=tile.getBoundingClientRect().top+(window.scrollY||0);
+    window.scrollTo(0,Math.max(0,top-140));
+   }
   }
   if('scrollRestoration' in history)history.scrollRestoration='manual';
   restore();
@@ -1205,6 +1221,7 @@ window.UV_INDIVIDUAL_READY=true;
   setTimeout(restore,120);
   setTimeout(restore,450);
   setTimeout(restore,900);
+  setTimeout(restore,1600);
   if(tile){
    tile.style.transition='box-shadow .3s ease, outline-color .3s ease';
    tile.style.outline='3px solid #fbbf24';tile.style.outlineOffset='2px';
