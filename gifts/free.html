@@ -4260,7 +4260,7 @@ if(/cart\.html/.test(location.pathname))renderList('uvGiftCartV1');
 if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
 })();
 </script>
-<script src="individual-data.js"></script><script src="individual.js?v=floatback2"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
+<script src="individual-data.js"></script><script src="individual.js?v=desksticky1"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
      back control per page/view, sticky under the header. All older back
      buttons (page backbar, Free Zone tool "← Free Zone", Magic/Offer inner
      back, category/detail back, occasion back, cart Close) are hidden and
@@ -4280,6 +4280,14 @@ html,body{overflow-x:clip!important}
    fixed popups (z90) under header/sticky back bar, hiding their close buttons */
 main,#detailView,footer{z-index:auto!important}
 
+
+/* Karthik 2026-12-20: desktop top sticky back, mobile bottom-center float apdiye */
+@media(min-width:1024px){
+#uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);left:auto;right:auto;bottom:auto;transform:none;align-items:center;gap:12px;padding:10px 48px;background:linear-gradient(180deg,#2a0640,#17032b);border-bottom:1px solid rgba(245,158,11,.35);z-index:55}
+#uvOneBackTitle{display:block;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff}
+html.uv-light #uvOneBackBar{background:linear-gradient(180deg,#ffffff,#f3e8ff)}
+html.uv-light #uvOneBackTitle{color:#2a0640}
+}
 </style>
 <script id="uvOneBackJs">
 (function(){
@@ -4292,7 +4300,7 @@ main,#detailView,footer{z-index:auto!important}
 
   var bar=document.createElement('div');bar.id='uvOneBackBar';
   bar.innerHTML='<a id="uvOneBack" href="index.html" aria-label="Back">‹</a><span id="uvOneBackTitle"></span>';
-  document.body.appendChild(bar);
+  if(header&&header.parentNode)header.parentNode.insertBefore(bar,header.nextSibling);else document.body.appendChild(bar);
   var btn=bar.querySelector('#uvOneBack'),title=bar.querySelector('#uvOneBackTitle');
 
   /* default destination/title from the page's own (now hidden) backbar */
@@ -4341,7 +4349,7 @@ main,#detailView,footer{z-index:auto!important}
       var h2=document.querySelector('.uv-ind-bar h2');
       if(h2&&h2.textContent.trim())text=h2.textContent.trim();
     }
-    if(show&&popupOpen())show=false; /* popup open: float back hides, close stays clear */
+    if(show&&window.innerWidth<1024&&popupOpen())show=false; /* popup open: float back hides, close stays clear */
     var disp=show?'flex':'none';
     if(bar.style.display!==disp)bar.style.display=disp;
     var finalHref=ctx?'#':href; /* '#' so the tap-sound link-delay does not navigate home when this back has a context job */
