@@ -689,7 +689,7 @@ if(/cart\.html/.test(location.pathname))renderList('uvGiftCartV1');
 if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
 })();
 </script>
-<script src="individual-data.js"></script><script src="individual.js"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
+<script src="individual-data.js"></script><script src="individual.js?v=popupclose1"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
      back control per page/view, sticky under the header. All older back
      buttons (page backbar, Free Zone tool "← Free Zone", Magic/Offer inner
      back, category/detail back, occasion back, cart Close) are hidden and
@@ -706,7 +706,11 @@ html.uv-light #uvOneBackTitle{color:#2a0640}
 .v17backbar,.uv-backbar,.detailbar,.sz-back,.back-btn,.uv-ind-back,.v17close{display:none!important}
 .uv-ind-bar{margin-top:10px!important}
 .view-topbar{margin-top:10px!important}
-#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 76px)}
+#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 84px)}
+/* popup close fix 2026-12-20: main z-index:1 created a stacking context trapping
+   fixed popups (z90) under header/sticky back bar, hiding their close buttons */
+main,#detailView,footer{z-index:auto!important}
+
 </style>
 <script id="uvOneBackJs">
 (function(){
