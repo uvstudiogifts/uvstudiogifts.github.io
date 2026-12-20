@@ -673,7 +673,7 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 <button type="button" class="fz-tab" id="fzChartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Frame Size Comparison Chart</button>
 <button type="button" class="fz-tab" id="fzPreviewBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>Photo Preview in Frame</button>
 </div>
-<div id="fzPreviewWrap" hidden>
+<div class="fz-modal" id="fzPreviewPop" hidden><div class="fz-modal-card"><button type="button" class="fz-modal-x" id="fzPreviewClose" aria-label="Close photo preview">✕</button><div class="kick">Your photo, in the frame</div><h2 class="sec-title">Photo Preview <span class="o">in Frame</span></h2><div id="fzPreviewWrap">
         <div class="fzp-stage" id="fzpStage"><div class="fzp-box" id="fzpBox">
           <div class="fzp-win" id="fzpWin"><span class="fzp-hint" id="fzpHint">Upload your photo<br>to see it here</span><img id="fzpPhoto" alt=""></div>
           <img class="fzp-frame" id="fzpFrameImg" alt="">
@@ -686,7 +686,7 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
           <div class="fzp-zoomrow"><input type="range" id="fzpZoom" min="1" max="3" step="0.01" value="1"><span id="fzpZoomVal">100%</span><button type="button" id="fzpReset">↺ Reset</button></div>
         </div>
         <p class="fzp-note">The frame is shown at its true relative size on the wall. Drag the photo to adjust, pinch or use the slider to zoom. The photo is never stretched.</p>
-      </div>
+      </div></div></div>
       
       <h2 class="sec-title">Select Your <span class="o">Frame Type</span></h2>
 <p class="sec-sub">Select your frame size — price &amp; ordering are right here. After ordering, send your photo on WhatsApp — we will design and frame it for you.</p>
@@ -1022,9 +1022,13 @@ updateDots();
     zoomEl.value=Z; zoomVal.textContent=Math.round(Z*100)+'%'; }
   function setZoom(z){ Z=Math.max(1,Math.min(3,z)); if(Z===1){TX=0;TY=0;} applyZoom(); }
   function fullRender(){ render(); applyZoom(); }
-  if(pBtn&&pWrap){ pBtn.addEventListener('click',function(){ var show=pWrap.hidden; pWrap.hidden=!show;
-    pBtn.setAttribute('aria-expanded',show?'true':'false'); pBtn.classList.toggle('on',show);
-    if(show) setTimeout(fullRender,30); }); }
+  var pPop=document.getElementById('fzPreviewPop'), pClose=document.getElementById('fzPreviewClose');
+  function closePreview(){ if(pPop)pPop.hidden=true; pBtn.setAttribute('aria-expanded','false'); pBtn.classList.remove('on'); }
+  if(pBtn&&pPop){ pBtn.addEventListener('click',function(){ pPop.hidden=false;
+    pBtn.setAttribute('aria-expanded','true'); pBtn.classList.add('on');
+    setTimeout(fullRender,30); });
+    if(pClose)pClose.addEventListener('click',closePreview);
+    pPop.addEventListener('click',function(e){ if(e.target===pPop) closePreview(); }); }
   sizeSel.onchange=fullRender; oriSel.onchange=fullRender;
   document.getElementById('fzpFile').onchange=function(e){ var f=e.target.files[0]; if(!f) return;
     var r=new FileReader(); r.onload=function(){ photo.src=r.result; photo.style.display='block'; hint.style.display='none'; setZoom(1); }; r.readAsDataURL(f); };
@@ -1430,7 +1434,7 @@ if(/cart\.html/.test(location.pathname))renderList('uvGiftCartV1');
 if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
 })();
 </script>
-<script src="individual-data.js"></script><script src="individual.js?v=floatback2"></script><script id="frame-samples-gallery-restore-v1">
+<script src="individual-data.js"></script><script src="individual.js?v=previewpop1"></script><script id="frame-samples-gallery-restore-v1">
 /* ============ Frame Zone design galleries (designs & codes from the gifts blog) ============ */
 (function(){
   var GALS = [
@@ -1630,4 +1634,4 @@ document.addEventListener('touchend',function(){down=false},{passive:true});
 window.addEventListener('scroll',function(){if(m.classList.contains('on'))close()},{passive:true});
 window.addEventListener('wheel',function(e){if(m.classList.contains('on')&&!inside(e.target))close()},{passive:true});
 })();</script>
-</body></html>
+<style id="fzPreviewPopCss">#fzPreviewPop{z-index:120}#fzPreviewPop .fz-modal-x{z-index:5}#fzPreviewPop .fzp-stage{height:min(50dvh,400px)}</style></body></html>
