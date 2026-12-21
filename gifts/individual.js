@@ -24,6 +24,7 @@ var GIFT_VIDEOS={
  'chocolate-gift-box':['assets/gift-videos/chocolate-gift-box.mp4'],
  '4-frames-collage':['assets/gift-videos/collage-frame.mp4'],
  'teddy-bear':['assets/gift-videos/couple-teddy-bear.mp4'],
+ 'table-top-calendar':['assets/gift-videos/table-top-calendar.mp4'],
  'cute-fur-heart-pillow':['assets/gift-videos/cute-fur-heart-pillow.mp4'],
  'cube-clock':['assets/gift-videos/digital-clock-cube.mp4'],
  'digital-clock-pen-stand':['assets/gift-videos/digital-clock-pen-stand.mp4'],
