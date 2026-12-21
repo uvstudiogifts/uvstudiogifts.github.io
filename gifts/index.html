@@ -478,12 +478,20 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 #flipbook .uvb-pg,#flipbook .uvb-cover,#flipbook .uvb-index{opacity:1}
 .uvb-pg{container-type:inline-size}
 .uvb-wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-24deg);pointer-events:none;user-select:none;-webkit-user-select:none;text-align:center;line-height:1.05;z-index:2}
-.uvb-wm b{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:13.5cqw;letter-spacing:.01em;color:rgba(90,20,140,.27);-webkit-text-stroke:1px rgba(255,255,255,.20);text-shadow:0 1px 2px rgba(255,255,255,.25);white-space:nowrap}
-.uvb-wm span{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:5cqw;letter-spacing:.42em;margin-left:.42em;color:rgba(90,20,140,.27);-webkit-text-stroke:.7px rgba(255,255,255,.20);text-shadow:0 1px 2px rgba(255,255,255,.25);white-space:nowrap}
+.uvb-wm b{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:13.5cqw;letter-spacing:.01em;color:rgba(90,20,140,.18);-webkit-text-stroke:1px rgba(255,255,255,.12);text-shadow:0 1px 2px rgba(255,255,255,.25);white-space:nowrap}
+.uvb-wm span{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:5cqw;letter-spacing:.42em;margin-left:.42em;color:rgba(90,20,140,.18);-webkit-text-stroke:.7px rgba(255,255,255,.12);text-shadow:0 1px 2px rgba(255,255,255,.25);white-space:nowrap}
 
 
 .uvb-section{margin:6px 14px 18px}#uvCatBookSection .pillwrap{padding:20px 0 4px}.uvb-section .uvb-sec-sub{color:#cdbcf5;font-size:13px;margin-bottom:12px}
 #bookView{z-index:9990}#uvBookToast{z-index:9995}
+
+/* ===== v8: catalogue page zoom ===== */
+#uvbZoom{position:fixed;inset:0;z-index:10020;background:rgba(8,2,20,.96);display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#uvbZoom.uvb-zoom-open{display:flex}
+.uvb-zoom-page{position:relative;background-color:#fff;background-size:cover;background-position:center;container-type:inline-size;box-shadow:0 30px 80px rgba(0,0,0,.8);will-change:transform;cursor:grab}
+.uvb-zoom-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(251,191,36,.85);background:rgba(59,7,100,.92);color:#fbbf24;font-size:19px;font-weight:800;display:grid;place-items:center;cursor:pointer;z-index:3}
+.uvb-zoom-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#e9d5ff;background:rgba(30,4,51,.78);border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:6px 14px;font:600 12.5px Arial,sans-serif;white-space:nowrap;pointer-events:none;z-index:3}
+.uvb-zoom-btn{display:none;place-items:center;color:#fbbf24;margin-right:8px}
 </style>
 <div class="uvb-section" id="uvCatBookSection">
 <div class="pillwrap"><div class="pill"><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Shop by Catalogue Book</div></div><div class="uvb-sec-sub">Flip our catalogue book, tap a page to shop that category</div>
@@ -506,7 +514,7 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 <script>
 (function(){var loaded=false,loading=false;
 function loadBook(cb){if(loaded){cb&&cb();return}if(loading)return;loading=true;
- var s=document.createElement('script');s.src='catalogue-book.js?v=catwm1';
+ var s=document.createElement('script');s.src='catalogue-book.js?v=catzoom1';
  s.onload=function(){loaded=true;loading=false;cb&&cb()};
  s.onerror=function(){loading=false};document.body.appendChild(s);}
 var card=document.getElementById('bookCard');
