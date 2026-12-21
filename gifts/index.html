@@ -412,6 +412,114 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 <a href="#" onclick="return toast('Birthday Gift')">Birthday<em>special gifts</em></a></div>
 
 
+
+<!-- Shop by Catalogue Book (2026-12-21): cover -> index -> pages, premium flip -->
+<style id="uvCatBookCss">.uvb-book-card{position:relative;display:flex;gap:16px;align-items:center;background:linear-gradient(145deg,#3b1470,#1d0b42);border:1.5px solid #d4a017;border-radius:20px;padding:16px;cursor:pointer}
+.uvb-mini-cover{width:92px;aspect-ratio:1000/1415;border-radius:3px 10px 10px 3px;overflow:hidden;flex:0 0 auto;background:#2a0f57;box-shadow:-7px 0 0 #4b1a8f,-9px 0 0 #d4a017,0 12px 26px rgba(0,0,0,.55)}
+.uvb-mini-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.uvb-book-card h3{font-size:19px;margin-bottom:6px}.uvb-book-card p{color:#e6dcff;font-size:13px;line-height:1.5}
+.uvb-pill{display:inline-block;margin-top:10px;background:#d4a017;color:#24104d;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px}
+#contBadge{display:none;margin-top:8px;color:#ffd75e;font-size:12px;font-weight:700}
+.note{color:#a98fd8;font-size:12px;margin-top:14px;line-height:1.6}
+/* ===== BOOK VIEW — Premium E-Album shell ===== */
+#bookView{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:fixed;inset:0;z-index:50;display:none;flex-direction:column;touch-action:none;background:radial-gradient(1100px 640px at 50% 42%,rgba(110,74,28,.40) 0%,rgba(20,10,4,0) 62%),radial-gradient(700px 200px at 50% 88%,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 70%),#160a2e}
+#bookView.uvb-open{display:flex}
+.uvb-topbar{display:flex;align-items:center;gap:10px;padding:14px 16px;position:relative;z-index:20}
+.uvb-topbar .uvb-cat{flex:1;min-width:0}.uvb-topbar .uvb-cat b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uvb-topbar .uvb-cat span{color:#cdbcf5;font-size:12px}
+.uvb-xbtn{width:42px;height:42px;flex:0 0 auto;border-radius:50%;border:1.5px solid #d4a017;background:#2a0f57;color:#ffd75e;font-size:18px;cursor:pointer}
+.uvb-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 18px 8px;min-height:0;position:relative;z-index:2;overflow:hidden}
+/* premium bookShell: 3D tilt, leather pad, page-edge stacks */
+#bookShell{position:relative;transform:perspective(1300px) rotateX(4deg) rotateY(-6deg) rotateZ(-0.3deg);transform-origin:center 58%;background:linear-gradient(150deg,#2a2016 0%,#17110b 55%,#20180f 100%);border-radius:5px;box-shadow:0 60px 110px rgba(0,0,0,.88),0 26px 44px rgba(0,0,0,.72),0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,235,200,.14),inset 0 0 0 1px rgba(0,0,0,.55)}
+#bookShell::before{content:'';position:absolute;right:-10px;top:4px;bottom:3px;width:10px;background:repeating-linear-gradient(180deg,#3a2f22 0 2px,#211910 2px 4px);border-radius:0 3px 3px 0;z-index:-1;box-shadow:3px 6px 14px rgba(0,0,0,.5)}
+#bookShell::after{content:'';position:absolute;left:4px;right:3px;bottom:-10px;height:10px;background:repeating-linear-gradient(90deg,#3a2f22 0 2px,#211910 2px 4px);border-radius:0 0 3px 3px;z-index:-1;box-shadow:6px 4px 14px rgba(0,0,0,.5)}
+#flipbook{position:absolute;left:0;top:0}
+#flipbook .turn-page{background:#fff}
+#pageFx{position:absolute;pointer-events:none;z-index:5}
+#pageVignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(10,4,0,.35),inset 0 0 18px rgba(10,4,0,.22);background:linear-gradient(180deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 88%,rgba(0,0,0,.22) 100%),linear-gradient(90deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.06) 6%,rgba(255,255,255,.08) 10%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 92%,rgba(0,0,0,.12) 100%)}
+.uvb-pg{position:absolute;inset:0;background-color:#fff;background-size:cover;background-position:center;overflow:hidden}
+.uvb-pg>img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.uvb-cover{position:absolute;inset:0;background-color:#3b0764;background-size:cover;background-position:center;overflow:hidden}
+.uvb-cover img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.uvb-cover::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px rgba(212,160,23,.85),inset 14px 0 22px rgba(0,0,0,.45);pointer-events:none}
+.uvb-index{position:absolute;inset:0;background:linear-gradient(105deg,#f6efdd,#fffaf0 30%,#fdf6e3);color:#2a0f57;padding:5% 5.5% 4%;display:flex;flex-direction:column;overflow:hidden}
+.uvb-index .uvb-ih{text-align:center;margin-bottom:2.5%}
+.uvb-index .uvb-ih small{letter-spacing:5px;font-size:clamp(8px,2.2vw,11px);color:#9a6a00;font-weight:800}
+.uvb-index .uvb-ih h1{font-family:Georgia,serif;font-size:clamp(24px,7vw,38px);color:#3b1470;line-height:1}
+.uvb-index .uvb-ih .uvb-rule{height:3px;width:56%;margin:8px auto 0;background:linear-gradient(90deg,transparent,#d4a017,transparent);border-radius:99px}
+.uvb-index .uvb-cols{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:space-between;min-height:0}
+.uvb-idx{display:flex;align-items:center;gap:5px;padding:1.35% 2px;border-bottom:1px dotted #cbb8e8;cursor:pointer;font-size:clamp(9px,2.55vw,12.5px);font-weight:650;color:#341264;line-height:1.15}
+.uvb-idx:active{background:#f3e5ff}
+.uvb-idx .uvb-no{flex:0 0 auto;min-width:1.55em;text-align:center;background:#3b1470;color:#ffd75e;border-radius:99px;font-size:.78em;font-weight:800;padding:2px 4px}
+.uvb-idx .uvb-nm{flex:1;min-width:0}
+.uvb-idx .uvb-pno{flex:0 0 auto;color:#9a6a00;font-weight:800;font-size:.92em}
+.uvb-index .uvb-ifoot{text-align:center;color:#8a76b8;font-size:clamp(8px,2.2vw,11px);margin-top:2%;letter-spacing:1px}
+.uvb-controls{padding:8px 16px calc(14px + env(safe-area-inset-bottom));position:relative;z-index:20}
+.uvb-hint{text-align:center;color:#cdbcf5;font-size:12px;margin-bottom:9px}
+.uvb-row{display:flex;gap:10px;align-items:center;max-width:520px;margin:0 auto}
+.uvb-nav{width:50px;height:50px;flex:0 0 auto;border-radius:50%;border:1.5px solid #7b3fd4;background:#2a0f57;color:#fff;font-size:22px;cursor:pointer}
+.uvb-shop{flex:1;height:50px;border:none;border-radius:999px;background:linear-gradient(90deg,#d4a017,#ffb52e);color:#24104d;font-weight:800;font-size:15px;cursor:pointer;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uvb-bar{height:5px;background:#3b1470;border-radius:99px;margin:11px auto 0;overflow:hidden;max-width:520px}
+.uvb-bar i{display:block;height:100%;background:#d4a017;border-radius:99px;transition:width .3s}
+#bookView.uvb-shield #bookShell{filter:blur(22px) brightness(.6)}
+.uvb-sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.uvb-sec-head h2{margin-bottom:4px}
+.uvb-share-btn{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1.5px solid #d4a017;background:#2a0f57;color:#ffd75e;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3}
+.uvb-share-btn svg{width:16px;height:16px}
+#uvBookToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#2a0f57;border:1.5px solid #d4a017;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
+#uvBookToast.uvb-show{opacity:1;transform:translateX(-50%)}
+.uvb-edge-guard{position:absolute;top:0;bottom:0;width:26px;z-index:15;touch-action:none}
+.uvb-edge-guard.l{left:0}.uvb-edge-guard.r{right:0}
+@media print{#bookView{display:none!important}}
+
+/* ===== v7: solid opaque paper back (turn.js single-mode p-temporal was transparent) ===== */
+#flipbook .page{background-color:#fffdf6}
+#flipbook .p-temporal{background-color:#fdf8ec;background-image:linear-gradient(100deg,#f3ead6 0%,#fdf8ec 22%,#fffdf6 55%,#f7efdb 100%);opacity:1}
+#flipbook .uvb-pg,#flipbook .uvb-cover,#flipbook .uvb-index{opacity:1}
+
+.uvb-section{margin:6px 14px 18px}.uvb-section .uvb-sec-title{font-size:22px;margin:14px 0 4px;color:#fff}.uvb-section .uvb-sec-sub{color:#cdbcf5;font-size:13px;margin-bottom:12px}
+#bookView{z-index:9990}#uvBookToast{z-index:9995}
+</style>
+<div class="uvb-section" id="uvCatBookSection">
+<div class="uvb-sec-title">Shop by Catalogue Book</div><div class="uvb-sec-sub">Flip our catalogue book, tap a page to shop that category</div>
+<div class="uvb-book-card" id="bookCard">
+<button class="uvb-share-btn" id="shareBtn" aria-label="Share catalogue book" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+<div class="uvb-mini-cover" id="miniCover"><img src="assets/catalogue-cover.webp" alt="Catalogue cover" loading="lazy"></div>
+<div><h3>UV Gifts Catalogue Book</h3><p>UV Gifts Catalogue Book</p>
+<span class="uvb-pill">📖 Open Catalogue Book</span><div id="contBadge"></div></div></div>
+</div>
+<div id="bookView"><div class="uvb-edge-guard l"></div><div class="uvb-edge-guard r"></div>
+<div class="uvb-topbar"><div class="uvb-cat"><b id="catName">Catalogue Book</b><span id="pageNo">Cover</span></div>
+<button class="uvb-xbtn" id="closeBtn" aria-label="Close">✕</button></div>
+<div class="uvb-stage" id="uvBookStage"><div id="bookShell"><div id="flipbook"></div><div id="pageFx"><div id="pageVignette"></div></div></div></div>
+<div class="uvb-controls">
+<div class="uvb-row"><button class="uvb-nav" id="prevBtn">‹</button>
+<button class="uvb-shop" id="shopBtn">Open Book →</button>
+<button class="uvb-nav" id="nextBtn">›</button></div>
+<div class="uvb-bar"><i id="barFill"></i></div></div>
+</div><div id="uvBookToast"></div>
+<script>
+(function(){var loaded=false,loading=false;
+function loadBook(cb){if(loaded){cb&&cb();return}if(loading)return;loading=true;
+ var s=document.createElement('script');s.src='catalogue-book.js?v=catbook1';
+ s.onload=function(){loaded=true;loading=false;cb&&cb()};
+ s.onerror=function(){loading=false};document.body.appendChild(s);}
+var card=document.getElementById('bookCard');
+if(card)card.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#shareBtn'))return;if(!loaded)loadBook(function(){if(window.openBook)openBook();});});
+var sh=document.getElementById('shareBtn');
+if(sh)sh.addEventListener('click',function(e){e.stopPropagation();
+ var url='https://uvstudiogifts.github.io/gifts/share/catalogue-book.html';
+ var data={title:'UV Gifts Catalogue Book',text:'UV Studio & Gifts — Personalized Gift Catalogue Book',url:url};
+ if(navigator.share){navigator.share(data).catch(function(){});}
+ else{window.open('https://wa.me/?text='+encodeURIComponent(data.text+' '+url),'_blank');}});
+if(/[?&]book=1/.test(location.search))loadBook();
+/* continue badge without loading book */
+try{var cur=parseInt(sessionStorage.getItem('uvCatBookPageV5')||'0',10);
+ if(cur>0){var cb=document.getElementById('contBadge');cb.style.display='block';
+ cb.textContent='▶ Continue from '+(cur===1?'Index':'Page '+(cur-1));}}catch(e){}
+})();
+</script>
+
 <!-- v17b: static benefits above Trusted & Loved, single-line gold icons, compact reviews -->
 <style>.uv-line-ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.pill{display:inline-flex;align-items:center;gap:8px}.pill .uv-line-ic{width:19px;height:19px}.iconbtn .uv-line-ic{width:21px;height:21px}#topMenu a b{display:grid;place-items:center}#topMenu .uv-line-ic{width:23px;height:23px}.gwrite .uv-line-ic{width:16px;height:16px;stroke:#3b1d02}.uv-benefits{animation:none!important;margin:4px 14px 2px}.uv-benefits .pillwrap{padding:14px 0 4px}.uv-ben-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;animation:none!important;transform:none!important}.uv-ben{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px 7px;border-radius:16px;background:linear-gradient(180deg,rgba(59,7,100,.95),rgba(30,4,51,.97));border:1.5px solid rgba(245,158,11,.5);animation:none!important}.uv-ben:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}.uv-ben-ic{width:23px;height:23px}.uv-ben b{color:#fff;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.2}.uv-ben span{color:#c4b5fd;font-family:Arial,sans-serif;font-size:11px;line-height:1.25}.uv-trusted-wrap{padding-top:12px}@media(min-width:1024px){.uv-benefits{max-width:1080px;margin:6px auto 2px}.uv-ben-grid{grid-template-columns:repeat(7,1fr);gap:12px}.uv-ben:last-child{grid-column:auto;width:auto}.uv-ben{padding:14px 8px 12px}.uv-ben-ic{width:27px;height:27px}.uv-ben b{font-size:14.5px}.uv-trusted-wrap{padding-top:20px}}</style>
 <style>
