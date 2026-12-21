@@ -1,7 +1,15 @@
+# OpenAI ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI AI Model Training
+User-agent: GPTBot
+Allow: /
+
+# Existing general rules
 User-agent: *
 Allow: /
 
-# Private / customer-only pages - no need in Google search
 Disallow: /gifts/cart.html
 Disallow: /gifts/saved.html
 Disallow: /gifts/order-receipt.html
