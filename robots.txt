@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# Private / customer-only pages - no need in Google search
+Disallow: /gifts/cart.html
+Disallow: /gifts/saved.html
+Disallow: /gifts/order-receipt.html
+Disallow: /gifts/order-confirmation.html
+Disallow: /gifts/review.html
+Disallow: /selection.html
+
 Sitemap: https://uvstudiogifts.github.io/sitemap.xml
