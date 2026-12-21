@@ -1303,12 +1303,30 @@ window.uvFileUploadUI=function(box,getCreds){
   +'<div class="uvUpList" style="text-align:left;margin:10px 0"></div>'
   +'<div class="uvUpBarWrap" hidden style="height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:10px 0"><i class="uvUpBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:width .25s"></i></div>'
   +'<div class="uvUpStatus" style="font-size:13px;color:#d8b4fe;line-height:1.6">Photo: JPG / PNG / WebP (original quality) · Video: MP4 / MOV / WebM, up to 25 MB · PDF: up to 20 MB · Maximum 10 files at a time</div>'
+  +'<textarea class="uvUpDesc" rows="4" maxlength="5000" placeholder="Description — name, date, text to print, design details..." style="display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px;border-radius:14px;border:1px solid rgba(168,85,247,.6);background:rgba(0,0,0,.25);color:#fff;font-size:15px;font-family:inherit;resize:vertical"></textarea>'
+  +'<button type="button" class="uvUpDescSave" style="display:block;width:100%;border:0;cursor:pointer;font-weight:800;padding:12px;border-radius:999px;font-size:15px;margin-top:8px;background:rgba(168,85,247,.25);color:#e9d5ff;border:1px solid #a855f7">📝 Save Description</button>'
   +'<button type="button" class="uvUpSend" hidden style="display:block;width:100%;border:0;cursor:pointer;font-weight:800;padding:14px;border-radius:999px;font-size:16px;margin-top:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff">⬆ Upload Files</button>'
   +'</div>';
   var input=box.querySelector('.uvUpFile'),pick=box.querySelector('.uvUpPick'),send=box.querySelector('.uvUpSend'),
       list=box.querySelector('.uvUpList'),status=box.querySelector('.uvUpStatus'),
       barWrap=box.querySelector('.uvUpBarWrap'),bar=box.querySelector('.uvUpBar');
   var items=[]; // {file,kind,row,stateEl}
+  var descEl=box.querySelector('.uvUpDesc'),descSave=box.querySelector('.uvUpDescSave');
+  function saveDescription(creds){
+    var text=(descEl&&descEl.value||'').trim();if(!text)return Promise.resolve(false);
+    return postFile({type:'description',orderId:creds.orderId,whatsapp:creds.whatsapp,description:text},function(){})
+      .then(function(){if(descSave)descSave.textContent='✓ Description Saved';return true});
+  }
+  if(descSave)descSave.onclick=function(){
+    var creds=getCreds&&getCreds();
+    if(!creds||!creds.orderId||!creds.whatsapp){status.innerHTML='<span style="color:#fca5a5;font-weight:800">Please wait for your Order ID, then try again.</span>';return}
+    if(!(descEl.value||'').trim()){status.textContent='Please enter a description first.';return}
+    descSave.disabled=true;descSave.textContent='Saving…';
+    saveDescription(creds).then(function(){descSave.disabled=false;
+      status.innerHTML='<span style="color:#86efac;font-weight:800">✓ Description saved!</span>'})
+    .catch(function(e){descSave.disabled=false;descSave.textContent='📝 Save Description';
+      status.innerHTML='<span style="color:#fca5a5;font-weight:800">'+esc(e.message||'Save failed. Please try again.')+'</span>'});
+  };
   pick.onclick=function(){input.click()};
   input.onchange=function(){
     var files=[].slice.call(input.files||[]).slice(0,10);input.value='';
@@ -1340,7 +1358,7 @@ window.uvFileUploadUI=function(box,getCreds){
         bar.style.width='100%';
         status.innerHTML='<span style="color:#86efac;font-weight:800;font-size:16px">✓ Files received!</span><br>Your file(s) have reached UV Studio. We will start designing your gift.';
         items=[];send.hidden=false;send.disabled=false;pick.disabled=false;send.textContent='⬆ Upload More Files';
-        if(box.__uvOnDone)box.__uvOnDone(done);
+        saveDescription(creds).catch(function(){});if(box.__uvOnDone)box.__uvOnDone(done);
         return;
       }
       var it=items[i];it.state.textContent='Uploading…';it.state.style.color='#fde68a';
