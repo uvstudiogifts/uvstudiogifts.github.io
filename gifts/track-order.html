@@ -269,16 +269,24 @@ function compressImage(f){return new Promise(function(res){
   img.src=url;
 })}
 function postFile(payload,onProg){return new Promise(function(res,rej){
-  var x=new XMLHttpRequest();x.open('POST',UV_UPLOAD_URL,true);
-  x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
-  x.timeout=180000;
-  if(x.upload)x.upload.onprogress=function(e){if(e.lengthComputable)onProg(Math.round(e.loaded/e.total*100))};
-  x.onload=function(){try{var j=JSON.parse(x.responseText);if(j&&j.ok)res(j);else rej(new Error((j&&j.error)||'Upload failed. Please try again.'))}catch(e){rej(new Error('Upload failed. Please check your internet and try again.'))}};
-  x.onerror=function(){rej(new Error('Upload failed. Please check your internet and try again.'))};
-  x.ontimeout=function(){rej(new Error('Upload timed out. Please try again on a faster connection.'))};
-  x.send(JSON.stringify(payload));
+  var body=JSON.stringify(payload);
+  function attempt(n){
+    fetch(UV_UPLOAD_URL,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      var j=null;try{j=JSON.parse(t)}catch(e){}
+      if(j&&j.ok){onProg(100);res(j)}
+      else if(j&&j.error){rej(new Error(j.error))}
+      else if(n<2){setTimeout(function(){attempt(n+1)},1500)}
+      else rej(new Error('Upload failed. Please check your internet and try again.'));
+    })
+    .catch(function(){
+      if(n<2){setTimeout(function(){attempt(n+1)},1500)}
+      else rej(new Error('Upload failed. Please check your internet and try again.'));
+    });
+  }
+  onProg(30);attempt(0);
 })}
-
 /* Build upload UI inside container. getCreds() -> {orderId, whatsapp} or null. */
 window.uvFileUploadUI=function(box,getCreds){
   if(!box||box.__uvUp)return;box.__uvUp=true;
@@ -380,15 +388,10 @@ window.uvFileUploadUI=function(box,getCreds){
   var m=document.getElementById('thanksMask'); if(!m) return;
   if(m.querySelector('.uvUpHost')) return;
   var pay=m.querySelector('#payAdvance'); if(!pay) return;
-  var host=document.createElement('div'); host.className='uvUpHost';
+  var host=document.createElement('a'); host.className='uvUpHost'; host.href='upload.html';
+  host.textContent='📤 Upload Files & Description';
+  host.style.cssText='display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:800;padding:15px 18px;border-radius:999px;margin:12px 0 0;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#3b1d00;font-size:16px';
   var grid=pay.closest('div'); grid.parentNode.insertBefore(host,grid);
-  uvFileUploadUI(host,function(){
-    var snap=null;try{snap=JSON.parse(localStorage.getItem('uvThanksV1')||localStorage.getItem('uvReceiptV1')||'null')}catch(e){}
-    if(!snap||!snap.orderId) return null;
-    var wa=snap.customer&&snap.customer.whatsapp;
-    if(!wa){try{wa=(JSON.parse(localStorage.getItem('uvCustomerV1')||'{}')).whatsapp}catch(e){}}
-    return wa?{orderId:snap.orderId,whatsapp:String(wa)}:null;
-  });
  }
  new MutationObserver(tryInsert).observe(document.body,{childList:true,subtree:true});
  tryInsert();
