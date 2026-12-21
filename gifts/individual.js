@@ -1252,7 +1252,7 @@ window.UV_INDIVIDUAL_READY=true;
    One file per request (Apps Script POST body limit ~50 MB, base64 adds ~33%). */
 (function(){
 var UV_UPLOAD_URL=(typeof UV_STATUS_URL!=='undefined'&&UV_STATUS_URL)||window.UV_ORDER_STATUS_URL||window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
-var LIM={image:30*1024*1024,video:25*1024*1024,pdf:20*1024*1024};
+var LIM={image:25*1024*1024,video:25*1024*1024,pdf:20*1024*1024};
 function kindOf(f){
   var t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase();
   if(['image/jpeg','image/png','image/webp'].indexOf(t)>=0||/\.(jpe?g|png|webp)$/.test(n))return'image';
@@ -1302,7 +1302,7 @@ window.uvFileUploadUI=function(box,getCreds){
   +'<button type="button" class="uvUpPick" style="display:block;width:100%;border:0;cursor:pointer;font-weight:800;padding:14px;border-radius:999px;font-size:16px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#3b1d00">📁 Choose Files</button>'
   +'<div class="uvUpList" style="text-align:left;margin:10px 0"></div>'
   +'<div class="uvUpBarWrap" hidden style="height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:10px 0"><i class="uvUpBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:width .25s"></i></div>'
-  +'<div class="uvUpStatus" style="font-size:13px;color:#d8b4fe;line-height:1.6">Photo: JPG / PNG / WebP (compressed automatically) · Video: MP4 / MOV / WebM, up to 25 MB · PDF: up to 20 MB · Maximum 10 files at a time</div>'
+  +'<div class="uvUpStatus" style="font-size:13px;color:#d8b4fe;line-height:1.6">Photo: JPG / PNG / WebP (original quality) · Video: MP4 / MOV / WebM, up to 25 MB · PDF: up to 20 MB · Maximum 10 files at a time</div>'
   +'<button type="button" class="uvUpSend" hidden style="display:block;width:100%;border:0;cursor:pointer;font-weight:800;padding:14px;border-radius:999px;font-size:16px;margin-top:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff">⬆ Upload Files</button>'
   +'</div>';
   var input=box.querySelector('.uvUpFile'),pick=box.querySelector('.uvUpPick'),send=box.querySelector('.uvUpSend'),
@@ -1344,7 +1344,7 @@ window.uvFileUploadUI=function(box,getCreds){
         return;
       }
       var it=items[i];it.state.textContent='Uploading…';it.state.style.color='#fde68a';
-      var prep=it.kind==='image'?compressImage(it.file):Promise.resolve(it.file);
+      var prep=Promise.resolve(it.file);
       prep.then(function(blob){
         var mime=it.kind==='image'&&blob.type==='image/jpeg'?'image/jpeg':mimeOf(it.file,it.kind);
         return readB64(blob).then(function(b64){
