@@ -54,7 +54,7 @@ var GIFT_VIDEOS={
  'magic-mug':['assets/gift-videos/normal-handle-magic-mug.mp4'],
  'ball-point-pen':['assets/gift-videos/pens.mp4'],
  'photo-album-pillow':['assets/gift-videos/photo-album-pillow.mp4'],
- 'mdf-customized-cutouts-6x8-inches':['assets/gift-videos/photo-cutout.mp4'],
+ 'mdf-customized-cutouts-6x8-inches':['assets/gift-videos/photo-cutout-6x8.mp4'],
  'mdf-customized-cutouts-12x8-inches':['assets/gift-videos/photo-cutout.mp4'],
  'mdf-customized-cutouts-12x18-inches':['assets/gift-videos/photo-cutout.mp4'],
  'premium-diary-pen-set':['assets/gift-videos/premium-diary-pen-set.mp4'],
