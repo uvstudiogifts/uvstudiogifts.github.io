@@ -1377,7 +1377,7 @@ window.uvFileUploadUI=function(box,getCreds){
   var host=document.createElement('div'); host.className='uvUpHost';
   var grid=pay.closest('div'); grid.parentNode.insertBefore(host,grid);
   uvFileUploadUI(host,function(){
-    var snap=(typeof uvThanksSnap==='function')?uvThanksSnap():null;
+    var snap=null;try{snap=JSON.parse(localStorage.getItem('uvThanksV1')||localStorage.getItem('uvReceiptV1')||'null')}catch(e){}
     if(!snap||!snap.orderId) return null;
     var wa=snap.customer&&snap.customer.whatsapp;
     if(!wa){try{wa=(JSON.parse(localStorage.getItem('uvCustomerV1')||'{}')).whatsapp}catch(e){}}
