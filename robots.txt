@@ -8,5 +8,6 @@ Disallow: /gifts/order-receipt.html
 Disallow: /gifts/order-confirmation.html
 Disallow: /gifts/review.html
 Disallow: /selection.html
+Disallow: /gifts/track-order.html
 
 Sitemap: https://uvstudiogifts.github.io/sitemap.xml
