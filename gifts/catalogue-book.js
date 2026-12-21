@@ -134,7 +134,7 @@ function buildBook(){
  addPage('<div class="uvb-cover" style="background-image:url('+COVER_IMG+')"></div>');
  addPage(indexHTML());
  PAGES.forEach(function(p,i){
-  addPage('<div class="uvb-pg" data-p="'+(i+2)+'" data-src="'+BASE+p.f+'"></div>');
+  addPage('<div class="uvb-pg" data-p="'+(i+2)+'" data-src="'+BASE+p.f+'"><div class="uvb-wm" aria-hidden="true"><b>UV STUDIO</b><span>AND GIFTS</span></div></div>');
  });
  fb=window.jQuery(el);
  /* Premium E-Album turn.js config: gradients, elevation 60, duration 900 */

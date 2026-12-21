@@ -476,6 +476,11 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 #flipbook .page{background-color:#fffdf6}
 #flipbook .p-temporal{background-color:#fdf8ec;background-image:linear-gradient(100deg,#f3ead6 0%,#fdf8ec 22%,#fffdf6 55%,#f7efdb 100%);opacity:1}
 #flipbook .uvb-pg,#flipbook .uvb-cover,#flipbook .uvb-index{opacity:1}
+.uvb-pg{container-type:inline-size}
+.uvb-wm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-24deg);pointer-events:none;user-select:none;-webkit-user-select:none;text-align:center;line-height:1.05;z-index:2}
+.uvb-wm b{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:13.5cqw;letter-spacing:.01em;color:rgba(90,20,140,.27);-webkit-text-stroke:1px rgba(255,255,255,.20);text-shadow:0 1px 2px rgba(255,255,255,.25);white-space:nowrap}
+.uvb-wm span{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:5cqw;letter-spacing:.42em;margin-left:.42em;color:rgba(90,20,140,.27);-webkit-text-stroke:.7px rgba(255,255,255,.20);text-shadow:0 1px 2px rgba(255,255,255,.25);white-space:nowrap}
+
 
 .uvb-section{margin:6px 14px 18px}#uvCatBookSection .pillwrap{padding:20px 0 4px}.uvb-section .uvb-sec-sub{color:#cdbcf5;font-size:13px;margin-bottom:12px}
 #bookView{z-index:9990}#uvBookToast{z-index:9995}
@@ -501,7 +506,7 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 <script>
 (function(){var loaded=false,loading=false;
 function loadBook(cb){if(loaded){cb&&cb();return}if(loading)return;loading=true;
- var s=document.createElement('script');s.src='catalogue-book.js?v=catbook1';
+ var s=document.createElement('script');s.src='catalogue-book.js?v=catwm1';
  s.onload=function(){loaded=true;loading=false;cb&&cb()};
  s.onerror=function(){loading=false};document.body.appendChild(s);}
 var card=document.getElementById('bookCard');
