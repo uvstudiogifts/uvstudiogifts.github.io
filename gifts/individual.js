@@ -802,7 +802,7 @@ function armThanksGuard(){
   if(snap.clientId&&!snap.serverConfirmed){var _rr=uvReserveLoad();
    if(_rr&&_rr.clientId===snap.clientId&&_rr.orderId)uvAdoptOrderId(snap,_rr.orderId);
    else uvSyncOrderId(snap)}
-  if(page=='order-receipt.html')return false; // receipt page-la download panna vidanum; Back vandha popup page
+  if(page=='order-receipt.html'||page=='upload.html')return false; // receipt page-la download panna vidanum; Back vandha popup page
   uvClearCartAfterOrder(); // order place aanadhum cart clear — reopen-layum clear dhaan
   var m=uvBuildThanksMask(snap);uvFillThanks(snap);
   m.classList.add('on');m.style.display='flex';document.body.style.overflow='hidden';
@@ -1392,15 +1392,10 @@ window.uvFileUploadUI=function(box,getCreds){
   var m=document.getElementById('thanksMask'); if(!m) return;
   if(m.querySelector('.uvUpHost')) return;
   var pay=m.querySelector('#payAdvance'); if(!pay) return;
-  var host=document.createElement('div'); host.className='uvUpHost';
+  var host=document.createElement('a'); host.className='uvUpHost'; host.href='upload.html';
+  host.textContent='📤 Upload Files & Description';
+  host.style.cssText='display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:800;padding:15px 18px;border-radius:999px;margin:12px 0 0;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#3b1d00;font-size:16px';
   var grid=pay.closest('div'); grid.parentNode.insertBefore(host,grid);
-  uvFileUploadUI(host,function(){
-    var snap=null;try{snap=JSON.parse(localStorage.getItem('uvThanksV1')||localStorage.getItem('uvReceiptV1')||'null')}catch(e){}
-    if(!snap||!snap.orderId) return null;
-    var wa=snap.customer&&snap.customer.whatsapp;
-    if(!wa){try{wa=(JSON.parse(localStorage.getItem('uvCustomerV1')||'{}')).whatsapp}catch(e){}}
-    return wa?{orderId:snap.orderId,whatsapp:String(wa)}:null;
-  });
  }
  new MutationObserver(tryInsert).observe(document.body,{childList:true,subtree:true});
  tryInsert();

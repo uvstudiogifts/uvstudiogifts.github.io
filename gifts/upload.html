@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload Files & Description | UV Studio & Gifts</title><meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;font-family:system-ui,Arial;background:linear-gradient(180deg,#2a0640,#170a30);color:#fff;min-height:100dvh}.wrap{max-width:560px;margin:auto;padding:18px 16px 40px}h1{font-size:26px;margin:10px 0 4px}.sub{color:#d8b4fe;line-height:1.6}.back{display:inline-block;color:#fde68a;text-decoration:none;font-weight:800;border:1px solid #f59e0b;border-radius:999px;padding:9px 16px}.oid{display:inline-block;margin:10px 0;padding:7px 14px;border:1px solid #f59e0b;border-radius:999px;color:#fde68a;font-weight:800}.btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;font-weight:800;padding:14px;border-radius:999px;margin:12px 0;background:rgba(168,85,247,.22);color:#e9d5ff;border:1px solid #a855f7}</style></head>
+<body><div class="wrap"><a class="back" href="index.html">← Back</a>
+<h1>📤 Upload Files & Description</h1><p class="sub">Upload your photo, video or PDF and add the description for your gift.</p>
+<div class="oid" id="oidBox">Order ID loading…</div>
+<div id="upHost"></div>
+<a class="btn" href="track-order.html">Track My Order</a>
+<a class="btn" href="https://wa.me/917010744548">💬 WhatsApp UV Studio</a>
+</div>
+<script src="individual.js?v=fileup5"></script>
+<script>
+(function(){
+ var snap=null;try{snap=JSON.parse(localStorage.getItem('uvThanksV1')||localStorage.getItem('uvReceiptV1')||'null')}catch(e){}
+ var q=new URLSearchParams(location.search);
+ var oid=q.get('oid')||(snap&&snap.orderId)||'';
+ var wa=q.get('wa')||(snap&&snap.customer&&snap.customer.whatsapp)||'';
+ if(!wa){try{wa=(JSON.parse(localStorage.getItem('uvCustomerV1')||'{}')).whatsapp||''}catch(e){}}
+ document.getElementById('oidBox').textContent=oid?('Order ID '+oid):'Order ID not found — please open from your order popup';
+ if(window.uvFileUploadUI)uvFileUploadUI(document.getElementById('upHost'),function(){
+   return (oid&&wa)?{orderId:oid,whatsapp:String(wa)}:null;
+ });
+})();
+</script></body></html>
