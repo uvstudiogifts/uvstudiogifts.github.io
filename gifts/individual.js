@@ -1246,3 +1246,145 @@ window.UV_INDIVIDUAL_READY=true;
  tryRestore();
  window.addEventListener('pageshow',function(e){if(e.persisted)tryRestore()});
 })();
+
+/* UV Studio customer file upload — Photo / Video / PDF (v15 client)
+   Limits: image auto-compressed to max 2400px JPEG; video max 25 MB; PDF max 20 MB.
+   One file per request (Apps Script POST body limit ~50 MB, base64 adds ~33%). */
+(function(){
+var UV_UPLOAD_URL=(typeof UV_STATUS_URL!=='undefined'&&UV_STATUS_URL)||window.UV_ORDER_STATUS_URL||window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
+var LIM={image:30*1024*1024,video:25*1024*1024,pdf:20*1024*1024};
+function kindOf(f){
+  var t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase();
+  if(['image/jpeg','image/png','image/webp'].indexOf(t)>=0||/\.(jpe?g|png|webp)$/.test(n))return'image';
+  if(['video/mp4','video/quicktime','video/webm'].indexOf(t)>=0||/\.(mp4|mov|webm)$/.test(n))return'video';
+  if(t==='application/pdf'||/\.pdf$/.test(n))return'pdf';
+  return'';
+}
+function mimeOf(f,k){
+  var t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase();
+  if(k==='pdf')return'application/pdf';
+  if(k==='video')return /\.mov$/.test(n)?'video/quicktime':(/\.webm$/.test(n)?'video/webm':'video/mp4');
+  return /\.png$/.test(n)?'image/png':(/\.webp$/.test(n)?'image/webp':'image/jpeg');
+}
+function fmtMB(b){return (b/1048576).toFixed(b>=10485760?0:1)+' MB'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function readB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=rej;r.readAsDataURL(blob)})}
+function compressImage(f){return new Promise(function(res){
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){try{
+    var scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));
+    var c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(b){URL.revokeObjectURL(url);res(b&&b.size<f.size?b:f)},'image/jpeg',0.88);
+  }catch(e){URL.revokeObjectURL(url);res(f)}};
+  img.onerror=function(){URL.revokeObjectURL(url);res(f)};
+  img.src=url;
+})}
+function postFile(payload,onProg){return new Promise(function(res,rej){
+  var x=new XMLHttpRequest();x.open('POST',UV_UPLOAD_URL,true);
+  x.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+  x.timeout=180000;
+  if(x.upload)x.upload.onprogress=function(e){if(e.lengthComputable)onProg(Math.round(e.loaded/e.total*100))};
+  x.onload=function(){try{var j=JSON.parse(x.responseText);if(j&&j.ok)res(j);else rej(new Error((j&&j.error)||'Upload failed. Please try again.'))}catch(e){rej(new Error('Upload failed. Please check your internet and try again.'))}};
+  x.onerror=function(){rej(new Error('Upload failed. Please check your internet and try again.'))};
+  x.ontimeout=function(){rej(new Error('Upload timed out. Please try again on a faster connection.'))};
+  x.send(JSON.stringify(payload));
+})}
+
+/* Build upload UI inside container. getCreds() -> {orderId, whatsapp} or null. */
+window.uvFileUploadUI=function(box,getCreds){
+  if(!box||box.__uvUp)return;box.__uvUp=true;
+  box.innerHTML=
+   '<div style="border:2px dashed #a855f7;border-radius:20px;padding:18px 14px;margin:14px 0;background:rgba(124,58,237,.10);text-align:center">'
+  +'<b style="font-size:18px">📤 Upload Your Photo / Video / PDF</b>'
+  +'<p style="color:#e9d5ff;line-height:1.55;margin:8px 0 12px;font-size:14px">Upload the photo, video or PDF file for your gift here.<br>You can select multiple files.</p>'
+  +'<input type="file" class="uvUpFile" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,application/pdf,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.pdf" multiple hidden>'
+  +'<button type="button" class="uvUpPick" style="display:block;width:100%;border:0;cursor:pointer;font-weight:800;padding:14px;border-radius:999px;font-size:16px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#3b1d00">📁 Choose Files</button>'
+  +'<div class="uvUpList" style="text-align:left;margin:10px 0"></div>'
+  +'<div class="uvUpBarWrap" hidden style="height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:10px 0"><i class="uvUpBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:width .25s"></i></div>'
+  +'<div class="uvUpStatus" style="font-size:13px;color:#d8b4fe;line-height:1.6">Photo: JPG / PNG / WebP (compressed automatically) · Video: MP4 / MOV / WebM, up to 25 MB · PDF: up to 20 MB · Maximum 10 files at a time</div>'
+  +'<button type="button" class="uvUpSend" hidden style="display:block;width:100%;border:0;cursor:pointer;font-weight:800;padding:14px;border-radius:999px;font-size:16px;margin-top:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff">⬆ Upload Files</button>'
+  +'</div>';
+  var input=box.querySelector('.uvUpFile'),pick=box.querySelector('.uvUpPick'),send=box.querySelector('.uvUpSend'),
+      list=box.querySelector('.uvUpList'),status=box.querySelector('.uvUpStatus'),
+      barWrap=box.querySelector('.uvUpBarWrap'),bar=box.querySelector('.uvUpBar');
+  var items=[]; // {file,kind,row,stateEl}
+  pick.onclick=function(){input.click()};
+  input.onchange=function(){
+    var files=[].slice.call(input.files||[]).slice(0,10);input.value='';
+    files.forEach(function(f){
+      var k=kindOf(f);
+      var row=document.createElement('div');
+      row.style.cssText='display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(168,85,247,.45);border-radius:14px;padding:8px 10px;margin:8px 0';
+      var thumb;
+      if(k==='image'){thumb='<img src="'+URL.createObjectURL(f)+'" style="width:46px;height:46px;object-fit:cover;border-radius:10px;border:2px solid #fbbf24;flex:none">'}
+      else{thumb='<span style="width:46px;height:46px;border-radius:10px;background:#3b0764;display:grid;place-items:center;font-size:24px;flex:none">'+(k==='video'?'🎬':(k==='pdf'?'📄':'⚠️'))+'</span>'}
+      var err=!k?'Only photo, video or PDF files are allowed.':(f.size>LIM[k]?(k==='video'?'Video is larger than 25 MB. Please choose a smaller video, or send it on WhatsApp.':'PDF is larger than 20 MB. Please choose a smaller PDF, or send it on WhatsApp.'):'');
+      row.innerHTML=thumb+'<span style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px">'+esc(f.name)+'</b>'
+        +'<small style="color:#d8b4fe">'+(k?k.toUpperCase():'Unsupported')+' · '+fmtMB(f.size)+'</small>'
+        +(err?'<small style="display:block;color:#fca5a5">'+err+'</small>':'')
+        +'</span><span class="uvUpState" style="font-size:12px;font-weight:800;color:'+(err?'#fca5a5':'#a7f3d0')+'">'+(err?'✕':'Ready')+'</span>';
+      list.appendChild(row);
+      if(!err)items.push({file:f,kind:k,row:row,state:row.querySelector('.uvUpState')});
+    });
+    if(items.length){send.hidden=false;pick.textContent='📁 Add More Files';
+      status.textContent=items.length+' file(s) ready — tap Upload Files.'}
+  };
+  send.onclick=function(){
+    var creds=getCreds&&getCreds();
+    if(!creds||!creds.orderId||!creds.whatsapp){status.innerHTML='<span style="color:#fca5a5;font-weight:800">Please wait for your Order ID, then try again.</span>';return}
+    send.disabled=true;pick.disabled=true;barWrap.hidden=false;
+    var total=items.length,done=0;
+    function next(i){
+      if(i>=items.length){
+        bar.style.width='100%';
+        status.innerHTML='<span style="color:#86efac;font-weight:800;font-size:16px">✓ Files received!</span><br>Your file(s) have reached UV Studio. We will start designing your gift.';
+        items=[];send.hidden=false;send.disabled=false;pick.disabled=false;send.textContent='⬆ Upload More Files';
+        if(box.__uvOnDone)box.__uvOnDone(done);
+        return;
+      }
+      var it=items[i];it.state.textContent='Uploading…';it.state.style.color='#fde68a';
+      var prep=it.kind==='image'?compressImage(it.file):Promise.resolve(it.file);
+      prep.then(function(blob){
+        var mime=it.kind==='image'&&blob.type==='image/jpeg'?'image/jpeg':mimeOf(it.file,it.kind);
+        return readB64(blob).then(function(b64){
+          return postFile({type:'file-upload',orderId:creds.orderId,whatsapp:creds.whatsapp,
+            fileName:it.file.name,mime:mime,data:b64},function(p){
+            bar.style.width=Math.round(((i+p/100)/total)*100)+'%';
+            status.textContent='Uploading file '+(i+1)+' of '+total+'… '+p+'%';
+          });
+        });
+      }).then(function(){
+        done++;it.state.textContent='✓ Uploaded';it.state.style.color='#86efac';next(i+1);
+      }).catch(function(e){
+        it.state.textContent='✕ Failed';it.state.style.color='#fca5a5';
+        status.innerHTML='<span style="color:#fca5a5;font-weight:800">'+esc(e.message||'Upload failed.')+'</span><br>Tap Upload Files to try the remaining file(s) again.';
+        items=items.slice(i);send.disabled=false;pick.disabled=false;barWrap.hidden=true;
+      });
+    }
+    next(0);
+  };
+};
+})();
+
+
+/* v15 customer file upload (Photo/Video/PDF) — Thank-You popup */
+(function(){
+ function tryInsert(){
+  var m=document.getElementById('thanksMask'); if(!m) return;
+  if(m.querySelector('.uvUpHost')) return;
+  var pay=m.querySelector('#payAdvance'); if(!pay) return;
+  var host=document.createElement('div'); host.className='uvUpHost';
+  var grid=pay.closest('div'); grid.parentNode.insertBefore(host,grid);
+  uvFileUploadUI(host,function(){
+    var snap=(typeof uvThanksSnap==='function')?uvThanksSnap():null;
+    if(!snap||!snap.orderId) return null;
+    var wa=snap.customer&&snap.customer.whatsapp;
+    if(!wa){try{wa=(JSON.parse(localStorage.getItem('uvCustomerV1')||'{}')).whatsapp}catch(e){}}
+    return wa?{orderId:snap.orderId,whatsapp:String(wa)}:null;
+  });
+ }
+ new MutationObserver(tryInsert).observe(document.body,{childList:true,subtree:true});
+ tryInsert();
+})();
+
