@@ -1567,32 +1567,6 @@ if(grid){var list=occ&&D.occasions[occ]?D.occasions[occ].map(function(s){return 
 document.querySelectorAll('.occ a').forEach(function(a){var t=a.textContent.toLowerCase();var k=t.includes('her')?'her':t.includes('him')?'him':t.includes('anniversary')?'anniversary':t.includes('birthday')?'birthday':null;
  if(k){a.href='gifts.html?occ='+k;a.removeAttribute('onclick');}});
 var more=document.querySelector('a.more'); if(more){more.href='gifts.html';more.removeAttribute('onclick');more.textContent='All 36 Categories ›';}
-/* generic detail */
-var slug=new URLSearchParams(location.search).get('cat');
-if(slug&&bySlug[slug]){var c=bySlug[slug];document.title=c.name+' — Gift Catalogue | UV Studio & Gifts';
- var main=document.querySelector('main'); if(main)main.style.display='none';
- var dv=document.getElementById('detailView'); if(!dv){dv=document.createElement('div');dv.id='detailView';var ft=document.querySelector('footer');if(ft)ft.parentNode.insertBefore(dv,ft);else document.body.appendChild(dv)}
- dv.className='on';dv.style.display='block';
- dv.innerHTML='<div class="detailbar"><a class="backbtn" style="width:56px;height:56px;flex-basis:56px;border-radius:50%;border-color:#f59e0b;color:#fbbf24" href="gifts.html">‹</a><div><h2>'+c.name+'</h2><p>Select a code to see the price</p></div></div>'
- +'<div class="code"><div id="catSwipe" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none">'
- +c.pages.map(function(p){return '<img class="page" loading="lazy" src="'+p+'" alt="'+c.name+' catalogue page" style="flex:0 0 100%;scroll-snap-align:start">'}).join('')+'</div>'
- +'<div class="catdots" id="catDots">'+c.pages.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>'}).join('')+'</div>'
- +'<p class="note" style="text-align:center;font-weight:300">Note: Product images may vary slightly due to photography lighting.</p>'
- +'<div class="codebox"><label>SELECT CODE</label><select id="codeSel">'+c.items.map(function(it,i){return '<option value="'+i+'">'+it.code+' — '+it.name+(it.size?' ('+it.size+')':'')+'</option>'}).join('')+'</select>'
- +'<div class="price" id="priceBox"></div><p class="note">Courier Charges extra · Designing Charges extra</p>'
- +'<div class="btns"><button id="addBtn">Add to Cart</button><button class="order" id="orderBtn">Order</button><button id="saveBtn">Save</button></div></div></div>';
- var sel=document.getElementById('codeSel'),pb=document.getElementById('priceBox'),sw=document.getElementById('catSwipe');
- function cur(){return c.items[+sel.value]}
- function show(){var it=cur();pb.innerHTML=it.price?'<b>'+inr(it.price)+'</b><s>'+inr(strike(it.price))+'</s><span>'+it.code+(it.size?' · '+it.size:'')+'</span>':'<b>Price on request</b><span>'+it.code+'</span>';
-  var idx=c.pages.indexOf(it.img); if(idx>=0)sw.scrollTo({left:idx*sw.clientWidth,behavior:'smooth'});}
- sel.addEventListener('change',show);show();
- sw.addEventListener('scroll',function(){var i=Math.round(sw.scrollLeft/sw.clientWidth);document.querySelectorAll('#catDots i').forEach(function(d,j){d.className=j==i?'on':''})});
- function store(key){var it=cur();var a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-  if(!a.some(function(x){return x.code==it.code&&x.category==c.name}))a.push({category:c.name,code:it.code,name:it.name,size:it.size,price:it.price,qty:1,img:c.tile});
-  localStorage.setItem(key,JSON.stringify(a));}
- document.getElementById('addBtn').onclick=function(){store('uvGiftCartV1');if(window.toast)toast('Added to cart');else alert('Added to cart')};
- document.getElementById('saveBtn').onclick=function(){store('uvGiftFavV1');if(window.toast)toast('Saved');else alert('Saved')};
- document.getElementById('orderBtn').onclick=function(){store('uvGiftCartV1');location.href='order-confirmation.html?cat='+c.slug+'&code='+encodeURIComponent(cur().code)};}
 /* cart / saved render */
 function renderList(key){var a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){} if(!a.length)return;
  var host=document.querySelector('main')||document.body;var box=document.createElement('div');
