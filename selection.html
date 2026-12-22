@@ -97,7 +97,7 @@ footer a{color:#f5b942;text-decoration:none;font-weight:700}
   <div class="card" id="passCard">
     <h2 id="passTitle">🔒 Folder</h2>
     <p>Enter your password to view the photos.</p>
-    <input type="password" id="passInput" placeholder="Password">
+    <input type="password" id="passInput" placeholder="Password"><button type="button" id="eyeBtn" aria-label="Show password" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer">👁️</button>
     <div class="err" id="passErr"></div>
     <button class="btn btn-gold" id="btnUnlock" style="width:100%">Open Folder</button>
     <button class="btn btn-ghost" id="btnPassCancel" style="width:100%;margin-top:9px">Cancel</button>
@@ -365,4 +365,4 @@ $("btnClosedOk").onclick = function(){ $("closedModal").classList.add("hidden");
 
 loadCustomers();
 </script>
-</body></html>
+<script>document.addEventListener('click',function(e){if(e.target.id==='eyeBtn'){var i=document.getElementById('passInput');i.type=i.type==='password'?'text':'password';e.target.textContent=i.type==='password'?'👁️':'🙈';}});</script></body></html>
