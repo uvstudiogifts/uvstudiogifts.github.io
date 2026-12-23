@@ -1154,19 +1154,19 @@ window.__gal={open:function(i){openGal(SHOOTS[i])},go:go,close:closeGal,
 
 
 <!-- Chinnu occasion theme v2: logo + background effect only, no banner -->
-<style>#festBar{display:none!important}.uv-theme-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.uv-theme-fx .p{position:absolute;top:-40px;animation:uvThemeFall linear infinite}.uv-theme-fx .star{position:absolute;animation:uvThemeBlink 1.6s ease-in-out infinite}@keyframes uvThemeFall{to{transform:translateY(115vh) rotate(360deg)}}@keyframes uvThemeBlink{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}</style>
+<style>#festBar{display:none!important}.uv-theme-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.uv-theme-fx .p{position:absolute;top:-40px;animation:uvThemeFall linear infinite}.uv-theme-fx .star{position:absolute;animation:uvThemeBlink 1.6s ease-in-out infinite}@keyframes uvThemeFall{to{transform:translateY(115vh) rotate(360deg)}}@keyframes uvThemeBlink{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}</style>
 <script>
 (function(){try{fetch("https://uniquevisuals.github.io/uv-media/theme.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r&&r.ok?r.json():null}).then(function(d){
 var skin=d&&d.skin;var logos={christmas:1,newyear:1,valentines:1,deepavali:1,independence:1,pongal:1};if(!logos[skin])return;
 var base="https://uvstudiogifts.github.io/assets/theme/";
 document.querySelectorAll("#logoBtn img,.brandlogo img").forEach(function(img){img.src=base+"logo-"+skin+".webp"});
-document.documentElement.style.background=getComputedStyle(document.body).background;document.body.style.background="transparent";var fx=document.createElement("div");fx.className="uv-theme-fx";document.body.insertBefore(fx,document.body.firstChild);
+document.documentElement.style.background=getComputedStyle(document.body).background;document.body.style.background="transparent";var fx=document.createElement("div");fx.className="uv-theme-fx";document.body.insertBefore(fx,document.body.firstChild);Array.prototype.forEach.call(document.body.children,function(el){if(el!==fx&&el.tagName!=="SCRIPT"&&el.tagName!=="STYLE"){var p=getComputedStyle(el).position;if(p==="static"){el.style.position="relative";el.style.zIndex="1"}}});
 var cols=["#ff4757","#ffa502","#2ed573","#1e90ff","#eccc68","#ff6b81","#7bed9f"],h="";
 if(skin==="christmas"||skin==="newyear"){for(var i=0;i<28;i++)h+="<span class=star style='left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;color:"+cols[i%7]+";font-size:"+(8+Math.random()*8)+"px;animation-delay:"+(-Math.random()*2)+"s;text-shadow:0 0 10px currentColor'>★</span>"}
 else if(skin==="valentines"){for(var i=0;i<18;i++)h+="<span class=p style='left:"+(Math.random()*100)+"%;color:#e11d48;font-size:"+(10+Math.random()*10)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>♥</span>"}
 else if(skin==="independence"||skin==="pongal"){var src=base+(skin==="pongal"?"nel.webp":"rose-petal.webp"),w=skin==="pongal"?22:18;for(var i=0;i<16;i++)h+="<img class=p src='"+src+"' style='left:"+(Math.random()*100)+"%;width:"+(w+Math.random()*w)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>"}
 fx.innerHTML=h;
-if(skin==="deepavali"){var cv=document.createElement("canvas");cv.style.cssText="position:fixed;inset:0;z-index:-1;pointer-events:none";document.body.appendChild(cv);var x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;var ps=[];
+if(skin==="deepavali"){var cv=document.createElement("canvas");cv.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none";document.body.appendChild(cv);var x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;var ps=[];
 addEventListener("pointerdown",function(e){var col="hsl("+(Math.random()*360)+",100%,65%)";for(var i=0;i<180;i++){var a=Math.random()*6.28,v=1+Math.random()*5.5;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:95,col:col})}});
 (function loop(){x.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(q){return q.l>0});ps.forEach(function(q){var px=q.x,py=q.y;q.x+=q.vx;q.y+=q.vy;q.vy+=.04;q.l--;x.strokeStyle=q.col;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(q.x,q.y);x.stroke()});requestAnimationFrame(loop)})();}
 }).catch(function(){})}catch(e){}})();
