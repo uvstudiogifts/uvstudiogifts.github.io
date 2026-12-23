@@ -1135,11 +1135,11 @@ window.addEventListener('wheel',function(e){if(m.classList.contains('on')&&!insi
 var skin=d&&d.skin;var logos={christmas:1,newyear:1,valentines:1,deepavali:1,independence:1,pongal:1};if(!logos[skin])return;
 var base="https://uvstudiogifts.github.io/assets/theme/";
 document.querySelectorAll("#logoBtn img,.brandlogo img").forEach(function(img){img.src=base+"logo-"+skin+".webp"});
-var fx=document.createElement("div");fx.className="uv-theme-fx";document.body.appendChild(fx);
+var fx=document.getElementById("bgFx")||document.getElementById("festFx");if(!fx){fx=document.createElement("div");fx.className="uv-theme-fx";document.body.insertBefore(fx,document.body.firstChild)}fx.style.overflow="hidden";
 var cols=["#ff4757","#ffa502","#2ed573","#1e90ff","#eccc68","#ff6b81","#7bed9f"],h="";
-if(skin==="christmas"||skin==="newyear"){for(var i=0;i<70;i++)h+="<span class=star style='left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;color:"+cols[i%7]+";font-size:"+(14+Math.random()*18)+"px;animation-delay:"+(-Math.random()*2)+"s;text-shadow:0 0 10px currentColor'>★</span>"}
-else if(skin==="valentines"){for(var i=0;i<35;i++)h+="<span class=p style='left:"+(Math.random()*100)+"%;color:#e11d48;font-size:"+(18+Math.random()*20)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>♥</span>"}
-else if(skin==="independence"||skin==="pongal"){var src=base+(skin==="pongal"?"nel.webp":"rose-petal.webp"),w=skin==="pongal"?22:18;for(var i=0;i<28;i++)h+="<img class=p src='"+src+"' style='left:"+(Math.random()*100)+"%;width:"+(w+Math.random()*w)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>"}
+if(skin==="christmas"||skin==="newyear"){for(var i=0;i<28;i++)h+="<span class=star style='left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;color:"+cols[i%7]+";font-size:"+(8+Math.random()*8)+"px;animation-delay:"+(-Math.random()*2)+"s;text-shadow:0 0 10px currentColor'>★</span>"}
+else if(skin==="valentines"){for(var i=0;i<18;i++)h+="<span class=p style='left:"+(Math.random()*100)+"%;color:#e11d48;font-size:"+(10+Math.random()*10)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>♥</span>"}
+else if(skin==="independence"||skin==="pongal"){var src=base+(skin==="pongal"?"nel.webp":"rose-petal.webp"),w=skin==="pongal"?22:18;for(var i=0;i<16;i++)h+="<img class=p src='"+src+"' style='left:"+(Math.random()*100)+"%;width:"+(w+Math.random()*w)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>"}
 fx.innerHTML=h;
 if(skin==="deepavali"){var cv=document.createElement("canvas");cv.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none";document.body.appendChild(cv);var x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;var ps=[];
 addEventListener("pointerdown",function(e){var col="hsl("+(Math.random()*360)+",100%,65%)";for(var i=0;i<180;i++){var a=Math.random()*6.28,v=1+Math.random()*5.5;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:95,col:col})}});
