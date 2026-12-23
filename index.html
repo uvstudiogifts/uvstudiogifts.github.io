@@ -1446,7 +1446,7 @@ window.__gal={open:function(i){openGal(SHOOTS[i])},go:go,close:closeGal,
 (function(){try{fetch("https://uniquevisuals.github.io/uv-media/theme.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r&&r.ok?r.json():null}).then(function(d){
 var skin=d&&d.skin;var logos={christmas:1,newyear:1,valentines:1,deepavali:1,independence:1,pongal:1};if(!logos[skin])return;
 var base="https://uvstudiogifts.github.io/assets/theme/";
-var fav=document.querySelector("link[rel=icon]");if(fav)fav.href=base+"logo-"+skin+".webp";document.querySelectorAll("#logoBtn img,.brandlogo img").forEach(function(img){img.src=base+"logo-"+skin+".webp"});
+document.querySelectorAll("#logoBtn img,.brandlogo img").forEach(function(img){img.src=base+"logo-"+skin+".webp"});
 document.documentElement.style.background=getComputedStyle(document.body).background;document.body.style.background="transparent";var fx=document.createElement("div");fx.className="uv-theme-fx";document.body.insertBefore(fx,document.body.firstChild);Array.prototype.forEach.call(document.body.children,function(el){if(el!==fx&&el.tagName!=="SCRIPT"&&el.tagName!=="STYLE"){var p=getComputedStyle(el).position;if(p==="static"){el.style.position="relative";el.style.zIndex="1"}}});
 var cols=["#ff4757","#ffa502","#2ed573","#1e90ff","#eccc68","#ff6b81","#7bed9f"],h="";
 if(skin==="christmas"||skin==="newyear"){for(var i=0;i<36;i++)h+="<span class=star style='left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;color:"+cols[i%7]+";font-size:"+(10+Math.random()*10)+"px;animation-delay:"+(-Math.random()*2)+"s;text-shadow:0 0 10px currentColor'>★</span>"}
