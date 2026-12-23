@@ -1146,4 +1146,53 @@ if(skin==="deepavali"){var cv=document.createElement("canvas");cv.style.cssText=
 addEventListener("pointerdown",function(e){var col="hsl("+(Math.random()*360)+",100%,65%)";for(var i=0;i<180;i++){var a=Math.random()*6.28,v=1+Math.random()*5.5;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:95,col:col})}});
 (function loop(){x.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(q){return q.l>0});ps.forEach(function(q){var px=q.x,py=q.y;q.x+=q.vx;q.y+=q.vy;q.vy+=.04;q.l--;x.strokeStyle=q.col;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(q.x,q.y);x.stroke()});requestAnimationFrame(loop)})();}
 }).catch(function(){})}catch(e){}})();
-</script></body></html>
+</script>
+<!-- Gift Finder popup v1 -->
+<style>
+#gfPop{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;overflow:auto;display:none;font-family:Georgia,serif}
+#gfPop .box{max-width:760px;margin:18px auto;background:radial-gradient(ellipse at 50% -10%,#3b0764,#0d0218 60%);border:1.5px solid #f59e0b;border-radius:22px;overflow:hidden;color:#fff}
+#gfPop header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1.5px solid rgba(245,158,11,.55)}
+#gfPop h2{margin:0;color:#fbbf24}#gfPop .x{color:#fbbf24;font-size:22px;background:none;border:0}
+#gfPop .sub{padding:14px 18px 0;color:#e9d5ff;font-family:Arial}
+#gfPop .q{margin:18px;background:rgba(88,28,135,.35);border:1.5px solid #a855f7;border-radius:18px;padding:16px}
+#gfPop .opts{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+#gfPop button{padding:11px 16px;border-radius:999px;border:1.5px solid #f59e0b;background:#2a0640;color:#fff;font-family:Arial}
+#gfPop button.sel{background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#17032b;font-weight:800}
+#gfPop .show{display:block;margin:6px auto 20px;padding:15px 34px;font-size:18px;background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#17032b;font-weight:800;border:0}
+#gfPop .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px 30px}
+#gfPop .card{background:linear-gradient(160deg,#3b0764,#1e0533);border:1.5px solid rgba(245,158,11,.7);border-radius:18px;padding:10px}
+#gfPop .card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#gfPop .price{color:#fbbf24;font-weight:800;font-size:19px;margin:7px 0}#gfPop .strike{color:#a78bfa;text-decoration:line-through;font-size:14px}
+#gfPop .order{display:block;text-align:center;background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#17032b;font-weight:800;text-decoration:none;padding:11px;border-radius:12px;font-family:Arial}
+</style>
+<div id="gfPop"><div class="box"><header><button class="x" onclick="document.getElementById('gfPop').style.display='none'">✕</button><h2>🎁 Gift Finder</h2></header>
+<p class="sub">Answer 3 questions and see the best gifts for your budget.</p>
+<div class="q"><b>Who is it for?</b><div class="opts" id="gfWho"></div></div>
+<div class="q"><b>What is the occasion?</b><div class="opts" id="gfOcc"></div></div>
+<div class="q"><b>What is your budget?</b><div class="opts" id="gfBud"></div></div>
+<button class="show" onclick="gfShow()">Show Gifts ✨</button><div class="grid" id="gfOut"></div></div></div>
+<script>
+(function(){
+var state={who:'wife',occ:'birthday',bud:1000};
+function opts(id,list,key){list.forEach(function(v,i){var b=document.createElement('button');b.textContent=v[0];if(i==0)b.className='sel';b.onclick=function(){state[key]=v[1];Array.prototype.forEach.call(b.parentNode.children,function(x){x.classList.remove('sel')});b.classList.add('sel')};document.getElementById(id).appendChild(b)})}
+opts('gfWho',[['Wife / Girlfriend','wife'],['Husband / Boyfriend','husband'],['Parents','parents'],['Kids','kids'],['Friend','friend']],'who');
+opts('gfOcc',[['Birthday','birthday'],['Anniversary','anniversary'],['Wedding','wedding'],['Just Because','love']],'occ');
+opts('gfBud',[['Under ₹500',500],['₹500 – ₹1,000',1000],['₹1,000 – ₹2,000',2000],['Above ₹2,000',99999]],'bud');
+var boost={wife:['teddy','pillow','magic mirror','resin','crystal'],husband:['wallet','mug','keychain','car','bottle'],parents:['frame','calendar','clock','collage'],kids:['teddy','badge','pillow','miniature'],friend:['mug','keychain','frame','bottle'],birthday:['teddy','pillow','magic','resin'],anniversary:['frame','crystal','collage','magic mirror'],wedding:['frame','collage','crystal','hand casting'],love:['teddy','pillow','resin','magic']};
+window.gfShow=function(){
+ var gifts=[];
+ ((window.UV_INDIVIDUAL||{}).categories||[]).forEach(function(c){c.gifts.forEach(function(g){
+  var vs=(g.variants||[]).filter(function(x){return x.price<=state.bud}).sort(function(a,b){return a.price-b.price});
+  if(!vs.length)return;var v=vs[0],text=(c.name+' '+g.name).toLowerCase(),score=0;
+  (boost[state.who]||[]).concat(boost[state.occ]||[]).forEach(function(k){if(text.indexOf(k)>-1)score+=2});
+  gifts.push({name:g.name,price:v.price,strike:v.strike,code:v.code,img:v.image||g.images[0],cat:c.name,slug:c.slug,score:score});
+ })});
+ gifts.sort(function(a,b){return b.score-a.score||a.price-b.price});gifts=gifts.slice(0,12);
+ document.getElementById('gfOut').innerHTML=gifts.length?gifts.map(function(g){
+  return '<div class="card"><img loading="lazy" src="'+g.img+'"><div>'+g.name+'</div><div style="color:#c4b5fd;font-family:Arial;font-size:12px">'+g.cat+' · '+g.code+'</div><div class="price">₹'+g.price+(g.strike?' <span class="strike">₹'+g.strike+'</span>':'')+'</div><a class="order" href="gift-detail.html?cat='+g.slug+'&code='+encodeURIComponent(g.code)+'">View Details</a></div>';
+ }).join(''):'<p>No gifts in this budget. Try a higher budget.</p>';
+};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="gift-finder.html"]');if(a){e.preventDefault();document.getElementById('gfPop').style.display='block';}});
+})();
+</script>
+</body></html>
