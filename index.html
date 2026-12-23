@@ -786,7 +786,7 @@ document.querySelectorAll('.tilt').forEach(c=>{
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));updateReviewAuto()}
 function openSheet(a){closeSheets();document.getElementById('sheet-'+a).classList.add('open');updateReviewAuto();if(a==='help'&&window.__greetHelp)window.__greetHelp()}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheets()}));
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button[data-act]').forEach(b=>b.onclick=()=>{
  const a=b.dataset.act;
  if(a==='home')goStage(0);else if(a==='services')goStage(3);else openSheet(a);
 });
