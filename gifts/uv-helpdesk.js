@@ -36,7 +36,7 @@ function showTyping(){
 }
 function actsHtml(row){
  const href=WA_BASE+encodeURIComponent('Hi UV Studio! Diya Help Desk la irundhu varen. En kelvi: '+row.question);
- return "<div class='acts'><a class='w' target='_blank' rel='noopener' href='"+href+"'>WhatsApp la continue pannunga</a><a class='c' href='tel:+917010744548'>Call pannunga</a></div>";
+ return "<div class='acts'><a class='w' target='_blank' rel='noopener' href='"+href+"'>Continue on WhatsApp</a><a class='c' href='tel:+917010744548'>Call Us</a></div>";
 }
 function showAnswer(row){
  addMsg('<h4>'+escHtml(row.question)+'</h4><div class="cat-line">'+escHtml(row.category)+' · '+escHtml(row.service)+'</div><div>'+linkify(escHtml(row.answer))+'</div>'+actsHtml(row),'diya');
@@ -114,4 +114,52 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
  }
  var b=document.getElementById('openLiveChat');if(b)b.addEventListener('click',openLiveChat);
  window.UVopenLiveChat=openLiveChat;
+})();
+
+/* ===== Help Desk submenu v2: Live Chat | Quick Answers (leaf tiles, full English buttons, Q&A unchanged) ===== */
+(function(){
+ var sheet=document.getElementById('helpSheet'); if(!sheet||sheet.querySelector('.uv-help-submenu'))return;
+ var body=sheet.querySelector('.help-body'); if(!body)return;
+ var liveBtn=document.getElementById('openLiveChat');
+ var chatHead=body.querySelector('.chat-head'), browse=document.getElementById('browsePanel'),
+     log=document.getElementById('chatLog'), chips=document.getElementById('chipRow'),
+     waFoot=body.querySelector('.chat-wa-footer');
+ if(!liveBtn||!chatHead||!log)return;
+ /* full-English button / helper text (Q&A content apdiye) */
+ var lt=liveBtn.querySelector('.live-entry-t'), ls=liveBtn.querySelector('.live-entry-s');
+ if(lt)lt.innerHTML='<span class="live-dot" aria-hidden="true"></span> Start Live Chat';
+ if(ls)ls.textContent='Chat with our Studio Team';
+ var hp=chatHead.querySelector('.chat-head-t p');
+ if(hp)hp.textContent='Tap a question chip, or select from Browse Topics — Diya will answer.';
+ var on=chatHead.querySelector('.online');
+ if(on)on.innerHTML='<i></i>Online · Replies instantly';
+ if(waFoot){var svg=waFoot.querySelector('svg');waFoot.textContent='Ask on WhatsApp';if(svg)waFoot.insertBefore(svg,waFoot.firstChild);}
+ var labels=body.querySelectorAll('#browsePanel .fld label');
+ var labelText=['Service Category — Please Select','Service — Please Select','Question — Please Select'];
+ labels.forEach(function(l,i){if(labelText[i])l.textContent=labelText[i];});
+ var icons={
+  live:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z'/><path d='M8 11h8M8 15h5'/></svg>",
+  quick:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7'/><circle cx='12' cy='17' r='.5'/></svg>"};
+ var menu=document.createElement('div');menu.className='uv-help-submenu';menu.setAttribute('role','tablist');menu.setAttribute('aria-label','Help Desk options');
+ menu.innerHTML="<button type='button' class='uv-help-tile' data-sec='live' role='tab' aria-selected='false'>"+icons.live+"<b><span class='uv-help-dot' aria-hidden='true'>●</span> Live Chat</b><small>Chat with our Studio Team</small></button>"
+  +"<button type='button' class='uv-help-tile active' data-sec='quick' role='tab' aria-selected='true'>"+icons.quick+"<b>Quick Answers</b><small>Tap a question to see the answer</small></button>";
+ var liveSec=document.createElement('section');liveSec.className='uv-help-sec';liveSec.id='uvHelpLiveSec';liveSec.hidden=true;
+ liveSec.innerHTML="<h2><span class='uv-help-dot' aria-hidden='true'>●</span> Live Chat</h2><p>Chat with a real person — our Studio Team will reply to you.</p>";
+ var quickSec=document.createElement('section');quickSec.className='uv-help-sec show';quickSec.id='uvHelpQuickSec';
+ quickSec.innerHTML="<h2>Quick Answers</h2>";
+ body.insertBefore(menu,body.firstChild);
+ body.insertBefore(liveSec,menu.nextSibling);
+ body.insertBefore(quickSec,liveSec.nextSibling);
+ liveSec.appendChild(liveBtn);
+ [chatHead,browse,log,chips,waFoot].forEach(function(el){if(el)quickSec.appendChild(el);});
+ function show(name){
+  menu.querySelectorAll('.uv-help-tile').forEach(function(t){
+   var on=t.getAttribute('data-sec')===name;
+   t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
+  liveSec.hidden=name!=='live';liveSec.classList.toggle('show',name==='live');
+  quickSec.hidden=name!=='quick';quickSec.classList.toggle('show',name==='quick');
+ }
+ menu.querySelectorAll('.uv-help-tile').forEach(function(t){
+  t.addEventListener('click',function(){show(t.getAttribute('data-sec'));});});
+ show('quick');
 })();
