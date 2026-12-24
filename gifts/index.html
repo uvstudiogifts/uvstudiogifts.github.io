@@ -1173,21 +1173,21 @@ addEventListener("pointerdown",function(e){var col="hsl("+(Math.random()*360)+",
 <button class="show" onclick="gfShow()">Show Gifts ✨</button><div class="grid" id="gfOut"></div></div></div>
 <script>
 (function(){
-var state={who:'wife',occ:'birthday',bud:1000};
+var state={who:'wife',occ:'birthday',bud:[500,1000]};
 function opts(id,list,key){list.forEach(function(v,i){var b=document.createElement('button');b.textContent=v[0];if(i==0)b.className='sel';b.onclick=function(){state[key]=v[1];Array.prototype.forEach.call(b.parentNode.children,function(x){x.classList.remove('sel')});b.classList.add('sel')};document.getElementById(id).appendChild(b)})}
 opts('gfWho',[['Wife / Girlfriend','wife'],['Husband / Boyfriend','husband'],['Parents','parents'],['Kids','kids'],['Friend','friend']],'who');
 opts('gfOcc',[['Birthday','birthday'],['Anniversary','anniversary'],['Wedding','wedding'],['Just Because','love']],'occ');
-opts('gfBud',[['Under ₹500',500],['₹500 – ₹1,000',1000],['₹1,000 – ₹2,000',2000],['Above ₹2,000',99999]],'bud');
+opts('gfBud',[['Under ₹500',[0,500]],['₹500 – ₹1,000',[500,1000]],['₹1,000 – ₹2,000',[1000,2000]],['Above ₹2,000',[2000,99999]]],'bud');
 var boost={wife:['teddy','pillow','magic mirror','resin','crystal'],husband:['wallet','mug','keychain','car','bottle'],parents:['frame','calendar','clock','collage'],kids:['teddy','badge','pillow','miniature'],friend:['mug','keychain','frame','bottle'],birthday:['teddy','pillow','magic','resin'],anniversary:['frame','crystal','collage','magic mirror'],wedding:['frame','collage','crystal','hand casting'],love:['teddy','pillow','resin','magic']};
 window.gfShow=function(){
  var gifts=[];
  ((window.UV_INDIVIDUAL||{}).categories||[]).forEach(function(c){c.gifts.forEach(function(g){
-  var vs=(g.variants||[]).filter(function(x){return x.price<=state.bud}).sort(function(a,b){return a.price-b.price});
+  var vs=(g.variants||[]).filter(function(x){return x.price>=state.bud[0]&&x.price<=state.bud[1]}).sort(function(a,b){return a.price-b.price});
   if(!vs.length)return;var v=vs[0],text=(c.name+' '+g.name).toLowerCase(),score=0;
   (boost[state.who]||[]).concat(boost[state.occ]||[]).forEach(function(k){if(text.indexOf(k)>-1)score+=2});
   gifts.push({name:g.name,price:v.price,strike:v.strike,code:v.code,img:v.image||g.images[0],cat:c.name,slug:c.slug,score:score});
  })});
- gifts.sort(function(a,b){return b.score-a.score||a.price-b.price});gifts=gifts.slice(0,12);
+ gifts.sort(function(a,b){return b.score-a.score||a.price-b.price});gifts=gifts.slice(0,20);
  document.getElementById('gfOut').innerHTML=gifts.length?gifts.map(function(g){
   return '<div class="card"><img loading="lazy" src="'+g.img+'"><div>'+g.name+'</div><div style="color:#c4b5fd;font-family:Arial;font-size:12px">'+g.cat+' · '+g.code+'</div><div class="price">₹'+g.price+(g.strike?' <span class="strike">₹'+g.strike+'</span>':'')+'</div><a class="order" href="gift-detail.html?cat='+g.slug+'&code='+encodeURIComponent(g.code)+'">View Details</a></div>';
  }).join(''):'<p>No gifts in this budget. Try a higher budget.</p>';
