@@ -1254,4 +1254,19 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 .occ a{padding:14px!important}
 .uv-ben,.greview,.card,.panel,.offer-card{padding:14px!important}
 </style>
-</body></html>
+<style id="uvSpeedFixV1">
+/* blur kammi speed */
+*{backdrop-filter:blur(8px) saturate(140%)!important;-webkit-backdrop-filter:blur(8px) saturate(140%)!important}
+header,nav,.box,.sheet,footer{backdrop-filter:blur(12px) saturate(150%)!important;-webkit-backdrop-filter:blur(12px) saturate(150%)!important}
+/* bottom menu overlap mobile */
+@media(max-width:768px){
+nav{left:6px!important;right:6px!important;padding:6px 4px!important;gap:2px!important}
+nav a{flex:1 1 0!important;min-width:0!important;font-size:9px!important;padding:7px 2px!important;gap:2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;justify-content:center!important}
+nav a svg{width:13px!important;height:13px!important;flex:none!important}
+}
+/* magic frame responsive */
+@media(max-width:768px){
+body{overflow-x:hidden!important}
+img,video{max-width:100%!important}
+}
+</style></body></html>
