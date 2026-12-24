@@ -72,3 +72,19 @@ html body section,html body .zone,html body .cat{content-visibility:auto;contain
 html body header .iconbtn,html body .hdr-icons .iconbtn,html body .hicons .iconbtn{width:48px!important;height:48px!important;min-width:48px!important;display:grid!important;place-items:center!important;color:#fff!important;font-size:24px!important;font-weight:700!important;background:linear-gradient(160deg,rgba(37,99,235,.55),rgba(30,10,60,.72))!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 8px 20px rgba(0,0,0,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important;text-shadow:none!important}
 html body header .iconbtn svg,html body header .iconbtn .uv-line-ic{width:25px!important;height:25px!important;stroke:#fff!important;stroke-width:2.3!important;fill:none!important;opacity:1!important;filter:none!important;shape-rendering:geometricPrecision}
 html body header .brandlogo img{filter:none!important;opacity:1!important}
+
+/* uvSpeedStickyHeaderV8 2026-12-24: lag fix + sticky header + clear header icons */
+/* sticky break root cause: body overflow-x:hidden. clip keeps no-x-scroll, sticky works */
+html,body,html body{overflow-x:clip!important;overflow-y:visible!important}
+html body header,html body .hdr,html body .topbar{position:sticky!important;top:0!important;z-index:1200!important;transform:none!important;filter:none!important;will-change:auto!important;backdrop-filter:blur(8px) saturate(150%)!important;-webkit-backdrop-filter:blur(8px) saturate(150%)!important;background:linear-gradient(160deg,rgba(30,10,60,.72),rgba(10,2,24,.78))!important}
+/* lag: kill backdrop blur on all tiles/cards/buttons (GPU re-blur per scroll frame) */
+html body div,html body section,html body article,html body a,html body button,html body .zone,html body .cat,html body .catitem,html body .occ a,html body .uv-ben,html body .greview,html body .card,html body .panel,html body .box,html body .sheet,html body .pill,html body .slider,html body .fun-tile,html body .fz-tab,html body .fz-folder,html body .uv-ind-card,html body .uv-var-card,html body footer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html body nav,html body #thanksMask>div,html body #uvAddedPop>div,html body #gfPop .box{backdrop-filter:blur(8px) saturate(150%)!important;-webkit-backdrop-filter:blur(8px) saturate(150%)!important}
+/* lag: no hover tilt / glitter repaint while scrolling */
+html body .zone,html body .cat,html body .occ a,html body .card,html body .uv-ben,html body .iconbtn{transition:none!important;transform:none!important}
+html body .zone:hover,html body .cat:hover,html body .occ a:hover,html body .card:hover{transform:none!important}
+#bgFx,#festFx,.glitter{animation:none!important}
+/* header icons clear: white thick line, bigger, dark glass, no blur/transform */
+html body header .iconbtn,html body .hdr-icons .iconbtn,html body .hicons .iconbtn{width:48px!important;height:48px!important;min-width:48px!important;display:grid!important;place-items:center!important;color:#fff!important;font-size:24px!important;font-weight:700!important;background:linear-gradient(160deg,rgba(37,99,235,.55),rgba(30,10,60,.72))!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 8px 20px rgba(0,0,0,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important;text-shadow:none!important}
+html body header .iconbtn svg,html body header .iconbtn .uv-line-ic{width:25px!important;height:25px!important;stroke:#fff!important;stroke-width:2.3!important;fill:none!important;opacity:1!important;filter:none!important;shape-rendering:geometricPrecision}
+html body header .brandlogo img{filter:none!important;opacity:1!important}
