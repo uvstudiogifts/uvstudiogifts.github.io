@@ -217,7 +217,7 @@ var css=document.createElement('style');css.textContent=
 '.uv-dsearch svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}'+
 '.uv-dmedia{position:relative;margin:14px 14px 0}'+
 '.uv-dside{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:10px;z-index:5}'+
-'.uv-dside .uv-dicon{width:44px;height:44px;flex-basis:44px}'+
+'.uv-dside .uv-dicon{width:44px;height:44px;flex-basis:44px;background:linear-gradient(145deg,rgba(42,6,64,.82),rgba(18,0,43,.68));box-shadow:0 8px 22px rgba(0,0,0,.45)}'+
 '.uv-dside button.saved svg{fill:#ef4444;stroke:#ef4444}'+
 'body.uv-detail-v2 .uv-ind-swipe{border-radius:32px 12px}'+
 'body.uv-detail-v2 .uv-ind-box,body.uv-detail-v2 .uv-rev{margin-left:14px;margin-right:14px;border-radius:32px 12px;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.07));border:1.5px solid rgba(255,255,255,.6)}'+
