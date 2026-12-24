@@ -304,10 +304,10 @@ body{background:radial-gradient(circle at 15% 0,#67e8f9,transparent 30%),radial-
 
 <div class="pillwrap"><div class="pill"><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>By Occasion</div></div>
 <div class="occ">
-<a href="#" onclick="return toast('For Her')">For Her</a>
-<a href="#" onclick="return toast('For Him')">For Him</a>
-<a href="#" onclick="return toast('Anniversary Gift')">Anniversary</a>
-<a href="#" onclick="return toast('Birthday Gift')">Birthday</a></div>
+<a href="gifts.html?occ=her&v=occ1">For Her</a>
+<a href="gifts.html?occ=him&v=occ1">For Him</a>
+<a href="gifts.html?occ=anniversary&v=occ1">Anniversary</a>
+<a href="gifts.html?occ=birthday&v=occ1">Birthday</a></div>
 
 
 
@@ -532,7 +532,7 @@ if(grid){var list=occ&&D.occasions[occ]?D.occasions[occ].map(function(s){return 
   var pill=document.querySelector('.pill'); if(pill)pill.textContent=(names[occ]||'Shop by Category');
   document.title=(names[occ]||'Photo Gifts')+' | UV Studio & Gifts';}}
 document.querySelectorAll('.occ a').forEach(function(a){var t=a.textContent.toLowerCase();var k=t.includes('her')?'her':t.includes('him')?'him':t.includes('anniversary')?'anniversary':t.includes('birthday')?'birthday':null;
- if(k){a.href='gifts.html?occ='+k;a.removeAttribute('onclick');}});
+ if(k){a.href='gifts.html?occ='+k+'&v=occ1';a.removeAttribute('onclick');}});
 var more=document.querySelector('a.more'); if(more){more.href='gifts.html';more.removeAttribute('onclick');more.textContent='All 36 Categories ›';}
 /* cart / saved render */
 function renderList(key){var a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){} if(!a.length)return;
