@@ -67,7 +67,6 @@ html body nav,html body #thanksMask>div,html body #uvAddedPop>div,html body #gfP
 html body .zone,html body .cat,html body .occ a,html body .card,html body .uv-ben,html body .iconbtn{transition:none!important;transform:none!important}
 html body .zone:hover,html body .cat:hover,html body .occ a:hover,html body .card:hover{transform:none!important}
 #bgFx,#festFx,.glitter{animation:none!important}
-html body section,html body .zone,html body .cat{content-visibility:auto;contain-intrinsic-size:auto 300px}
 /* header icons clear: white thick line, bigger, dark glass, no blur/transform */
 html body header .iconbtn,html body .hdr-icons .iconbtn,html body .hicons .iconbtn{width:48px!important;height:48px!important;min-width:48px!important;display:grid!important;place-items:center!important;color:#fff!important;font-size:24px!important;font-weight:700!important;background:linear-gradient(160deg,rgba(37,99,235,.55),rgba(30,10,60,.72))!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 8px 20px rgba(0,0,0,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important;text-shadow:none!important}
 html body header .iconbtn svg,html body header .iconbtn .uv-line-ic{width:25px!important;height:25px!important;stroke:#fff!important;stroke-width:2.3!important;fill:none!important;opacity:1!important;filter:none!important;shape-rendering:geometricPrecision}
@@ -88,3 +87,5 @@ html body .zone:hover,html body .cat:hover,html body .occ a:hover,html body .car
 html body header .iconbtn,html body .hdr-icons .iconbtn,html body .hicons .iconbtn{width:48px!important;height:48px!important;min-width:48px!important;display:grid!important;place-items:center!important;color:#fff!important;font-size:24px!important;font-weight:700!important;background:linear-gradient(160deg,rgba(37,99,235,.55),rgba(30,10,60,.72))!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 8px 20px rgba(0,0,0,.45)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;opacity:1!important;text-shadow:none!important}
 html body header .iconbtn svg,html body header .iconbtn .uv-line-ic{width:25px!important;height:25px!important;stroke:#fff!important;stroke-width:2.3!important;fill:none!important;opacity:1!important;filter:none!important;shape-rendering:geometricPrecision}
 html body header .brandlogo img{filter:none!important;opacity:1!important}
+
+/* uvSpeedStickyHeaderV9 */ html body section,html body .zone,html body .cat{content-visibility:visible!important}
