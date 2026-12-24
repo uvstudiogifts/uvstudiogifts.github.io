@@ -207,7 +207,25 @@ var css=document.createElement('style');css.textContent=
 '.uv-media-tabs{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}'+
 '.uv-media-tabs button{padding:6px 18px;border-radius:999px;border:1px solid #6d3fc4;background:transparent;color:#d9c8ff;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,sans-serif}'+
 '.uv-media-tabs button.on{background:#f5b921;color:#241047;border-color:#f5b921}'+
-'.uv-vid-swipe video{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;scroll-snap-align:start;display:block;background:#f3e8ff}@media(min-width:760px){.uv-vid-swipe video{aspect-ratio:16/11}}';
+'.uv-vid-swipe video{flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;scroll-snap-align:start;display:block;background:#f3e8ff}@media(min-width:760px){.uv-vid-swipe video{aspect-ratio:16/11}}'+
+'html[data-uv-theme] body.uv-detail-v2 header,html[data-uv-theme] body.uv-detail-v2 nav,html[data-uv-theme] body.uv-detail-v2 footer,html[data-uv-theme] body.uv-detail-v2 #uvOneBackBar{display:none!important}'+
+'body.uv-detail-v2 .uv-ind{padding:0 0 96px;max-width:980px}'+
+'.uv-dtop{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;padding:12px;background:rgba(18,0,43,.78);backdrop-filter:blur(12px)}'+
+'.uv-dicon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.7);border-radius:28px 10px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.07));color:#fff;cursor:pointer;padding:0}'+
+'.uv-dicon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'+
+'.uv-dsearch{flex:1;height:46px;display:flex;align-items:center;gap:8px;padding:0 16px;border:1.5px solid rgba(255,255,255,.7);border-radius:28px 10px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.07));color:#e9d5ff;font:600 15px Arial}'+
+'.uv-dsearch svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}'+
+'.uv-dmedia{position:relative;margin:14px 14px 0}'+
+'.uv-dside{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:10px;z-index:5}'+
+'.uv-dside .uv-dicon{width:44px;height:44px;flex-basis:44px}'+
+'.uv-dside button.saved svg{fill:#ef4444;stroke:#ef4444}'+
+'body.uv-detail-v2 .uv-ind-swipe{border-radius:32px 12px}'+
+'body.uv-detail-v2 .uv-ind-box,body.uv-detail-v2 .uv-rev{margin-left:14px;margin-right:14px;border-radius:32px 12px;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(255,255,255,.07));border:1.5px solid rgba(255,255,255,.6)}'+
+'.uv-dbottom{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));background:rgba(18,0,43,.82);backdrop-filter:blur(12px)}'+
+'.uv-dbottom button{flex:1;min-height:54px;border-radius:28px 10px;font:800 16px Arial;cursor:pointer;border:1.5px solid rgba(255,255,255,.75)}'+
+'.uv-dbottom .uv-dadd{background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.09));color:#fff}'+
+'.uv-dbottom .uv-dbuy{background:linear-gradient(180deg,#60a5fa,#1d4ed8);color:#fff}'+
+'.uv-dbottom small{display:block;font-size:12px;font-weight:700}';
 document.head.appendChild(css);
 // Tap sound EVERY tap (link/image/View Details/background enga tap pannalum);
 // swipe/scroll/drag-ku sound illa. Link navigation chinna delay: page maaruradhukku
@@ -418,19 +436,19 @@ if(page=='gift-detail.html'){
    host.querySelectorAll('[data-save-gift]').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var g=cat.gifts.filter(function(x){return x.id==btn.getAttribute('data-save-gift')})[0];if(!g)return;var pr=g.variants.map(function(v){return v.price});var v0=g.variants[pr.indexOf(Math.min.apply(null,pr))];var nowSaved=toggleGiftSaved(cat,g,v0);btn.classList.toggle('saved',nowSaved);btn.setAttribute('aria-label',nowSaved?'Remove from Wishlist':'Save to Wishlist');toast2(nowSaved?'Saved to Wishlist':'Removed from Wishlist')})});
   }else{
    document.title=gift.name+' | '+cat.name+' | UV Studio & Gifts';
-   host.classList.add('uv-ind-detail');
+   host.classList.add('uv-ind-detail');document.body.classList.add('uv-detail-v2');
    var giftVideos=GIFT_VIDEOS[gift.id]||[];
-   host.innerHTML='<div class="uv-ind-bar"><a class="uv-ind-back" href="gift-detail.html?cat='+cat.slug+'" aria-label="Back">‹</a><div><h2>'+esc(cat.name)+'</h2><p>Individual gift details</p></div></div>'
-   +'<div class="uv-ind-swipe" id="uvIndSwipe">'+gift.images.map(function(im,i){return '<img '+(i?'loading="lazy"':'')+' src="'+esc(im)+'" alt="'+esc(gift.name)+' image '+(i+1)+'">'}).join('')+'</div>'
+   host.innerHTML='<div class="uv-dtop"><a class="uv-dicon" href="gift-detail.html?cat='+cat.slug+'" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><a class="uv-dsearch" href="gifts.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for gift</a><a class="uv-dicon" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a></div>'
+   +'<div class="uv-dmedia"><div class="uv-dside"><button type="button" class="uv-dicon" id="uvIndWish" aria-label="Save to Wishlist">'+HEART_SVG+'</button><button type="button" class="uv-dicon" id="uvIndShare" aria-label="Share this gift"><svg viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></button></div><div class="uv-ind-swipe" id="uvIndSwipe">'+gift.images.map(function(im,i){return '<img '+(i?'loading="lazy"':'')+' src="'+esc(im)+'" alt="'+esc(gift.name)+' image '+(i+1)+'">'}).join('')+'</div>'
    +(giftVideos.length?'<div class="uv-ind-swipe uv-vid-swipe" id="uvVidSwipe" style="display:none">'+giftVideos.map(function(src,i){var poster=(src.indexOf('mdf-clock-heart-shape')>=0?(gift.images[1]||gift.images[0]):gift.images[0])||'';var label=(src.indexOf('mdf-clock-heart-shape')>=0?'MDF Heart Shape Wall Clock':gift.name);return '<video controls playsinline preload="none" poster="'+esc(poster)+'" data-src="'+esc(src)+'" aria-label="'+esc(label)+' video '+(i+1)+'"></video>'}).join('')+'</div>':'')
    +(gift.images.length>1?'<div class="uv-ind-dots" id="uvIndDots">'+gift.images.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>'}).join('')+'</div>':'')
    +(giftVideos.length>1?'<div class="uv-ind-dots" id="uvVidDots" style="display:none">'+giftVideos.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>'}).join('')+'</div>':'')
    +(giftVideos.length?'<div class="uv-media-tabs"'+(gift.images.length>1?'':' style="margin-top:12px"')+'><button type="button" id="uvTabImages" class="on" aria-pressed="true">Images</button><button type="button" id="uvTabVideo" aria-pressed="false">Video</button></div>':'')
-   +'<p class="uv-ind-note">Note: Product images may vary slightly due to photography lighting.</p>'
+   +'</div><p class="uv-ind-note">Note: Product images may vary slightly due to photography lighting.</p>'
    +'<div class="uv-ind-box"><span class="uv-ind-code" id="uvIndCode"></span><h3>'+esc(gift.name)+'</h3>'
    +(gift.variants.length>1?'<div class="uv-var-head"><span class="k">'+varKind(gift)+':</span><span class="v" id="uvVarName"></span></div><div class="uv-var-swipe" id="uvVarSwipe">'+gift.variants.map(function(v,i){return '<button type="button" class="uv-var-card" data-var="'+i+'" aria-pressed="false"><span class="t">'+esc(varTitle(gift,v))+'</span><span class="p">'+inr(v.price)+'<s>'+inr(v.strike)+'</s></span></button>'}).join('')+'</div>':'')
    +'<div class="uv-ind-bigprice" id="uvIndPrice"></div><p class="uv-ind-note" style="text-align:left">Courier Charges extra · Designing Charges extra</p>'
-   +'<button type="button" class="uv-ind-orderbtn" id="uvIndOrder">Order</button><div class="uv-ind-btns"><button type="button" id="uvIndAdd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>Add to Cart</button><button type="button" id="uvIndWish"><span class="ic">'+HEART_SVG+'</span>Add to Wishlist</button><button type="button" id="uvIndShare"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="5" r="2.5"/><circle cx="17" cy="19" r="2.5"/><path d="M8.2 10.8 14.8 6.2M8.2 13.2l6.6 4.6"/></svg></span>Share</button></div></div>';
+   +'</div><div class="uv-dbottom"><button type="button" class="uv-dadd" id="uvIndAdd">Add to Cart</button><button type="button" class="uv-dbuy" id="uvIndOrder">Buy Now<small id="uvBuyPrice"></small></button></div>';
    var selIdx=variantIndex,sw=document.getElementById('uvIndSwipe'),programmatic=false,viewIdx=0,syncGiftVideos=null;
    uvMouseSwipe(sw);uvMouseSwipe(document.getElementById('uvVidSwipe'));uvMouseSwipe(document.getElementById('uvVarSwipe'));
    function cur(){return gift.variants[selIdx]||gift.variants[0]}
@@ -448,7 +466,7 @@ if(page=='gift-detail.html'){
      var v=cur();document.getElementById('uvIndCode').textContent=v.code;
      var vn=document.getElementById('uvVarName');if(vn)vn.textContent=varTitle(gift,v);
      document.querySelectorAll('.uv-var-card').forEach(function(card,i){var on=i==selIdx;card.classList.toggle('on',on);card.setAttribute('aria-pressed',on?'true':'false')});
-     document.getElementById('uvIndPrice').innerHTML='<b>'+inr(v.price)+'</b><s>'+inr(v.strike)+'</s><span>'+esc(v.code)+(v.size?' · '+esc(v.size):'')+'</span>';
+     var bp=document.getElementById('uvBuyPrice');if(bp)bp.textContent='at '+inr(v.price);document.getElementById('uvIndPrice').innerHTML='<b>'+inr(v.price)+'</b><s>'+inr(v.strike)+'</s><span>'+esc(v.code)+(v.size?' · '+esc(v.size):'')+'</span>';
      if(syncGiftVideos)syncGiftVideos();
      if(scroll!==false&&v.image){var idx=gift.images.indexOf(v.image);if(idx>=0){viewIdx=idx;programmatic=true;sw.scrollTo({left:idx*sw.clientWidth,behavior:'smooth'});setTimeout(function(){programmatic=false},650)}}
    }
@@ -586,7 +604,7 @@ if(page=='gift-detail.html'){
      syncGiftVideos();
    })();
    document.getElementById('uvIndAdd').onclick=function(){var v=cur();storeItem('uvGiftCartV1',cat,gift,v,swipeExtra());showAddedPopup(cat,gift,v)};
-   function syncWishBtn(){var b=document.getElementById('uvIndWish');var s=isGiftSaved(cat,gift);b.classList.toggle('saved',s);b.innerHTML='<span class="ic">'+HEART_SVG+'</span>Add to Wishlist'}
+   function syncWishBtn(){var b=document.getElementById('uvIndWish');var s=isGiftSaved(cat,gift);b.classList.toggle('saved',s);b.innerHTML=HEART_SVG;b.setAttribute('aria-label',s?'Remove from Wishlist':'Save to Wishlist')}
    syncWishBtn();
    document.getElementById('uvIndWish').onclick=function(){var nowSaved;if(isGiftSaved(cat,gift)){nowSaved=toggleGiftSaved(cat,gift,cur())}else{storeItem('uvGiftFavV1',cat,gift,cur(),swipeExtra());nowSaved=true}syncWishBtn();toast2(nowSaved?'Saved to Wishlist':'Removed from Wishlist')};
    document.getElementById('uvIndShare').onclick=function(){shareGift(cat,gift,cur())};
