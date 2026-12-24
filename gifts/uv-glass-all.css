@@ -22,3 +22,36 @@ html body .uv-ind-orderbtn{background:linear-gradient(160deg,#60a5fa,#1d4ed8)!im
 html body .uv-var-card.on,html body .uv-var-card.sel,html body .uv-media-tabs .on{border-color:#fbbf24!important;background:linear-gradient(150deg,rgba(251,191,36,.45),rgba(255,255,255,.14))!important}
 html body .searchbar,html body .searchbar input{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.10))!important;border:1.5px solid rgba(255,255,255,.75)!important;border-radius:28px 10px!important;color:#fff!important}
 html body .searchbar input::placeholder{color:rgba(255,255,255,.85)!important}
+
+/* uvListDetailGlassV6: gift list + gift detail full Liquid Glass (force) */
+html body{background:radial-gradient(120% 60% at 85% -5%,rgba(249,115,22,.55),transparent 60%),radial-gradient(110% 55% at 0% 18%,rgba(219,39,119,.50),transparent 60%),radial-gradient(120% 70% at 50% 110%,rgba(124,58,237,.55),transparent 65%),linear-gradient(165deg,#1b0533 0%,#2a0640 45%,#12002b 100%)!important;background-attachment:fixed!important;color:#fff!important}
+html body header,html body .hdr,html body .topbar{background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.08))!important;border-bottom:1.5px solid rgba(255,255,255,.65)!important;backdrop-filter:blur(12px) saturate(165%)!important;-webkit-backdrop-filter:blur(12px) saturate(165%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 14px 34px rgba(0,0,0,.40)!important}
+html body .iconbtn,html body .hicons a,html body .hicons button,html body .hdr-icons a,html body .hdr-icons button{background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.12) 55%,rgba(147,197,253,.28))!important;border:1.5px solid rgba(255,255,255,.85)!important;border-radius:28px 10px!important;color:#fff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 10px 24px rgba(0,0,0,.38)!important}
+html body .uv-ind-bar h2,html body .uv-ind-bar p{color:#fff!important;text-shadow:0 2px 10px rgba(20,0,40,.65)}
+html body .uv-ind-back{background:linear-gradient(150deg,rgba(147,197,253,.80),rgba(37,99,235,.60))!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;color:#fff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 12px 28px rgba(0,0,0,.42)!important}
+html body .uv-ind-card,html body .uv-ind-box,html body .uv-rev-box,html body .uv-reviews,html body .reviews-box{background:linear-gradient(150deg,rgba(255,255,255,.40),rgba(255,255,255,.14) 52%,rgba(147,197,253,.26))!important;border:1.5px solid rgba(255,255,255,.85)!important;border-radius:32px 12px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -16px 30px rgba(30,4,51,.26),0 18px 40px rgba(0,0,0,.44)!important;color:#fff!important;backdrop-filter:blur(8px) saturate(160%)!important;-webkit-backdrop-filter:blur(8px) saturate(160%)!important}
+html body .uv-ind-card .bd{background:transparent!important}
+html body .uv-ind-card h3,html body .uv-ind-box h3{color:#fff!important}
+html body .uv-ind-card .meta,html body .uv-ind-box p,html body .uv-ind-box span{color:rgba(255,255,255,.92)}
+html body .uv-ind-imgwrap{background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.22))!important;border-radius:26px 10px!important;overflow:hidden}
+html body .uv-ind-card img{background:rgba(255,255,255,.35)!important;border-radius:26px 10px!important}
+html body .uv-ind-code{background:linear-gradient(150deg,rgba(147,197,253,.85),rgba(37,99,235,.65))!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 8px 20px rgba(0,0,0,.35)!important}
+html body .uv-ind-view{display:block;text-align:center;background:linear-gradient(160deg,#60a5fa,#1d4ed8)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;padding:12px!important;font-weight:800;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 12px 28px rgba(37,99,235,.45)!important}
+html body .uv-ind-save{background:linear-gradient(150deg,rgba(255,255,255,.50),rgba(255,255,255,.16))!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:50%!important;color:#fff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 10px 24px rgba(0,0,0,.38)!important;backdrop-filter:blur(8px)!important}
+html body .uv-ind-price,html body .uv-ind-bigprice b{color:#fde68a!important}
+html body .uv-ind-price s,html body .uv-ind-bigprice s{color:rgba(255,255,255,.75)!important}
+html body .uv-ind-swipe{border-radius:32px 12px!important;border:1.5px solid rgba(255,255,255,.85)!important;background:linear-gradient(150deg,rgba(255,255,255,.45),rgba(255,255,255,.18))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 18px 40px rgba(0,0,0,.44)!important;overflow:hidden}
+html body .uv-ind-swipe img,html body .uv-ind-swipe video{background:rgba(255,255,255,.30)!important;border-radius:32px 12px!important}
+html body .uv-ind-dots i{background:rgba(255,255,255,.55)!important}
+html body .uv-ind-dots i.on{background:#60a5fa!important}
+html body .uv-ind-note{background:linear-gradient(150deg,rgba(255,255,255,.32),rgba(255,255,255,.10))!important;border:1.5px solid rgba(255,255,255,.70)!important;border-radius:28px 10px!important;color:#fff!important;padding:10px 14px!important}
+html body .uv-var-card{background:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.12) 55%,rgba(147,197,253,.24))!important;border:1.5px solid rgba(255,255,255,.80)!important;border-radius:32px 12px!important;color:#fff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.92),0 14px 32px rgba(0,0,0,.40)!important}
+html body .uv-var-card.on,html body .uv-var-card.sel{background:linear-gradient(150deg,rgba(96,165,250,.75),rgba(29,78,216,.55))!important;border-color:#fff!important}
+html body .uv-ind-box label{color:#fff!important}
+html body .uv-ind-orderbtn{background:linear-gradient(160deg,#60a5fa,#1d4ed8)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.9)!important;border-radius:28px 10px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 14px 32px rgba(37,99,235,.48)!important}
+html body .uv-ind-btns button,html body .uv-ind-btns a,html body .uv-media-tabs button{background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.14) 55%,rgba(147,197,253,.26))!important;border:1.5px solid rgba(255,255,255,.85)!important;border-radius:28px 10px!important;color:#fff!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 12px 28px rgba(0,0,0,.40)!important}
+html body .uv-media-tabs button.on{background:linear-gradient(160deg,#60a5fa,#1d4ed8)!important}
+html body .uv-rev{background:linear-gradient(150deg,rgba(255,255,255,.40),rgba(255,255,255,.14) 52%,rgba(147,197,253,.26))!important;border:1.5px solid rgba(255,255,255,.85)!important;border-radius:32px 12px!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 18px 40px rgba(0,0,0,.44)!important;color:#fff!important}
+html body .uv-rev .sub,html body .uv-rev-bar,html body .uv-rev-meta{color:rgba(255,255,255,.88)!important}
+html body .uv-rev-item{border-bottom:1px solid rgba(255,255,255,.35)!important}
+html body .uv-rev-ava{background:linear-gradient(150deg,rgba(147,197,253,.85),rgba(37,99,235,.65))!important;border-color:#fff!important;color:#fff!important}
