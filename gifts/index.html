@@ -522,7 +522,7 @@ if(location.hash=='#contact'){openSheet('contactSheet')}
 (function(){var D=window.UV_CATALOGUE;if(!D)return;var bySlug={};D.categories.forEach(function(c){bySlug[c.slug]=c});
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function strike(p){return p<500?p+200:p+500}
-function catCard(c){return '<a class="cat catitem" data-name="'+c.name.toLowerCase()+'" href="gift-detail.html?cat='+c.slug+'"><img loading="lazy" src="'+c.tile+'" alt="'+c.name+'"><span>'+c.name+'</span></a>'}
+function catCard(c){return '<a class="cat catitem" data-name="'+c.name.toLowerCase()+'" href="gifts.html?cat='+c.slug+'"><img loading="lazy" src="'+c.tile+'" alt="'+c.name+'"><span>'+c.name+'</span></a>'}
 var occ=new URLSearchParams(location.search).get('occ');
 var row=document.getElementById('catRow'); if(row) row.innerHTML=D.categories.map(catCard).join('');
 var grid=document.getElementById('catGrid');
@@ -622,7 +622,7 @@ var bySlug={};D.categories.forEach(function(c){bySlug[c.slug]=c});
 var pfImg='assets/tiles/other-frames.webp';
 var zoneFrame=document.querySelector('.zone[href="frames.html"] img');if(zoneFrame)pfImg=zoneFrame.getAttribute('src');
 function pfCard(){return '<a class="cat catitem" data-name="photo frame frames" href="frames.html"><img loading="lazy" src="'+pfImg+'" alt="Photo Frame"><span>Photo Frame</span></a>'}
-function catCard(c){return '<a class="cat catitem" data-name="'+esc(c.name.toLowerCase())+'" href="gift-detail.html?cat='+c.slug+'"><img loading="lazy" src="'+c.tile+'" alt="'+esc(c.name)+'"><span>'+esc(c.name)+'</span></a>'}
+function catCard(c){return '<a class="cat catitem" data-name="'+esc(c.name.toLowerCase())+'" href="gifts.html?cat='+c.slug+'"><img loading="lazy" src="'+c.tile+'" alt="'+esc(c.name)+'"><span>'+esc(c.name)+'</span></a>'}
 var occ=new URLSearchParams(location.search).get('occ');
 var row=document.getElementById('catRow');if(row)row.innerHTML=pfCard()+D.categories.map(catCard).join('');
 var grid=document.getElementById('catGrid');
@@ -666,7 +666,7 @@ function search(qRaw){
  D.categories.forEach(function(c){
   var cs=scoreText(c.name,q,toks);
   if(cs>0)cats.push({type:'category',score:cs+30,name:c.name,img:c.tile,cat:c,
-   href:'gift-detail.html?cat='+c.slug,sub:c.items.length+' designs · tap to view catalogue'});
+   href:'gifts.html?cat='+c.slug,sub:c.items.length+' designs · tap to view catalogue'});
   c.items.forEach(function(it){
    var is=0;
    if(qc&&codeNorm(it.code).indexOf(qc)===0)is+=80;
