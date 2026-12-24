@@ -213,8 +213,18 @@ var css=document.createElement('style');css.textContent=
 '.uv-dtop{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;padding:12px;background:rgba(18,0,43,.78);backdrop-filter:blur(12px)}'+
 '.uv-dicon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.7);border-radius:28px 10px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.07));color:#fff;cursor:pointer;padding:0}'+
 '.uv-dicon svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'+
-'.uv-dsearch{flex:1;height:46px;display:flex;align-items:center;gap:8px;padding:0 16px;border:1.5px solid rgba(255,255,255,.7);border-radius:28px 10px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.07));color:#e9d5ff;font:600 15px Arial}'+
-'.uv-dsearch svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}'+
+'.uv-dsearch{position:relative;flex:1;height:46px;display:flex;align-items:center;gap:8px;padding:0 16px;border:1.5px solid rgba(255,255,255,.7);border-radius:28px 10px;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.07));color:#e9d5ff;font:600 15px Arial}'+
+'.uv-dsearch svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round}'+
+'.uv-dsearch input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fff;font:600 15px Arial;padding:0}'+
+'.uv-dsearch input::placeholder{color:#e9d5ff;opacity:1}'+
+'.uv-dsearch-results{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:80;max-height:min(62vh,520px);overflow:auto;border-radius:28px 12px;border:1.5px solid rgba(255,255,255,.65);background:rgba(24,2,52,.96);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.55);padding:6px}'+
+'.uv-dsearch-results a{display:flex;align-items:center;gap:11px;padding:8px;border-radius:20px 8px;color:#fff;text-decoration:none}'+
+'.uv-dsearch-results a:active,.uv-dsearch-results a:hover{background:rgba(255,255,255,.14)}'+
+'.uv-dsearch-results img{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:16px 6px;background:#fff}'+
+'.uv-dsearch-results .t{flex:1;min-width:0}.uv-dsearch-results .t b{display:block;font:700 14px/1.25 Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.uv-dsearch-results .t small{display:block;color:#d8b4fe;font:600 12px Arial;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.uv-dsearch-results .p{font:800 14px Arial;color:#fbbf24;white-space:nowrap}'+
+'.uv-dsearch-none{padding:16px 12px;color:#e9d5ff;font:600 14px Arial;text-align:center}'+
 '.uv-dmedia{position:relative;margin:14px 14px 0}'+
 '.uv-dside{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:10px;z-index:5}'+
 '.uv-dside .uv-dicon{width:44px;height:44px;flex-basis:44px;background:linear-gradient(145deg,rgba(42,6,64,.82),rgba(18,0,43,.68));box-shadow:0 8px 22px rgba(0,0,0,.45)}'+
@@ -438,7 +448,7 @@ if(page=='gift-detail.html'){
    document.title=gift.name+' | '+cat.name+' | UV Studio & Gifts';
    host.classList.add('uv-ind-detail');document.body.classList.add('uv-detail-v2');
    var giftVideos=GIFT_VIDEOS[gift.id]||[];
-   host.innerHTML='<div class="uv-dtop"><a class="uv-dicon" href="gift-detail.html?cat='+cat.slug+'" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><a class="uv-dsearch" href="gifts.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for gift</a><a class="uv-dicon" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a></div>'
+   host.innerHTML='<div class="uv-dtop"><a class="uv-dicon" href="gift-detail.html?cat='+cat.slug+'" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><div class="uv-dsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="uvDetailSearch" placeholder="Search for gift" aria-label="Search for gift" autocomplete="off" enterkeyhint="search"><div class="uv-dsearch-results" id="uvDetailSearchResults" hidden></div></div><a class="uv-dicon" href="cart.html" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></a></div>'
    +'<div class="uv-dmedia"><div class="uv-dside"><button type="button" class="uv-dicon" id="uvIndWish" aria-label="Save to Wishlist">'+HEART_SVG+'</button><button type="button" class="uv-dicon" id="uvIndShare" aria-label="Share this gift"><svg viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></button></div><div class="uv-ind-swipe" id="uvIndSwipe">'+gift.images.map(function(im,i){return '<img '+(i?'loading="lazy"':'')+' src="'+esc(im)+'" alt="'+esc(gift.name)+' image '+(i+1)+'">'}).join('')+'</div>'
    +(giftVideos.length?'<div class="uv-ind-swipe uv-vid-swipe" id="uvVidSwipe" style="display:none">'+giftVideos.map(function(src,i){var poster=(src.indexOf('mdf-clock-heart-shape')>=0?(gift.images[1]||gift.images[0]):gift.images[0])||'';var label=(src.indexOf('mdf-clock-heart-shape')>=0?'MDF Heart Shape Wall Clock':gift.name);return '<video controls playsinline preload="none" poster="'+esc(poster)+'" data-src="'+esc(src)+'" aria-label="'+esc(label)+' video '+(i+1)+'"></video>'}).join('')+'</div>':'')
    +(gift.images.length>1?'<div class="uv-ind-dots" id="uvIndDots">'+gift.images.map(function(_,i){return '<i class="'+(i==0?'on':'')+'"></i>'}).join('')+'</div>':'')
@@ -449,6 +459,43 @@ if(page=='gift-detail.html'){
    +(gift.variants.length>1?'<div class="uv-var-head"><span class="k">'+varKind(gift)+':</span><span class="v" id="uvVarName"></span></div><div class="uv-var-swipe" id="uvVarSwipe">'+gift.variants.map(function(v,i){return '<button type="button" class="uv-var-card" data-var="'+i+'" aria-pressed="false"><span class="t">'+esc(varTitle(gift,v))+'</span><span class="p">'+inr(v.price)+'<s>'+inr(v.strike)+'</s></span></button>'}).join('')+'</div>':'')
    +'<div class="uv-ind-bigprice" id="uvIndPrice"></div><p class="uv-ind-note" style="text-align:left">Courier Charges extra · Designing Charges extra</p>'
    +'</div><div class="uv-dbottom"><button type="button" class="uv-dadd" id="uvIndAdd">Add to Cart</button><button type="button" class="uv-dbuy" id="uvIndOrder">Buy Now<small id="uvBuyPrice"></small></button></div>';
+   (function(){
+     var inp=document.getElementById('uvDetailSearch'),box=document.getElementById('uvDetailSearchResults');
+     if(!inp||!box)return;
+     function hide(){box.hidden=true;box.innerHTML=''}
+     function find(q){
+       q=q.trim().toLowerCase();if(!q)return[];
+       var exact=codeMap[q.toUpperCase()]||[],out=[],seen={};
+       exact.forEach(function(x){var k=x.cat.slug+'/'+x.gift.id;if(!seen[k]){seen[k]=1;out.push({cat:x.cat,gift:x.gift,code:x.variant.code,price:x.variant.price})}});
+       D.categories.forEach(function(c){c.gifts.forEach(function(g){
+         if(out.length>=14)return;
+         var k=c.slug+'/'+g.id;if(seen[k])return;
+         var codes=g.variants.map(function(v){return v.code.toLowerCase()}).join(' ');
+         if(g.name.toLowerCase().indexOf(q)>=0||c.name.toLowerCase().indexOf(q)>=0||codes.indexOf(q)>=0){
+           seen[k]=1;var v0=g.variants[0];
+           g.variants.forEach(function(v){if(v.price<v0.price)v0=v});
+           out.push({cat:c,gift:g,code:v0.code,price:v0.price});
+         }
+       })});
+       return out.slice(0,14);
+     }
+     function render(){
+       var q=inp.value.trim();
+       if(!q){hide();return}
+       var hits=find(q);
+       box.innerHTML=hits.length?hits.map(function(h){
+         return '<a href="'+detailHref(h.cat,h.gift,h.code)+'"><img loading="lazy" src="'+esc(h.gift.images[0]||'')+'" alt=""><span class="t"><b>'+esc(h.gift.name)+'</b><small>'+esc(h.code)+' \u00b7 '+esc(h.cat.name)+'</small></span><span class="p">'+inr(h.price)+'</span></a>';
+       }).join(''):'<div class="uv-dsearch-none">No gifts found</div>';
+       box.hidden=false;
+     }
+     inp.addEventListener('input',render);
+     inp.addEventListener('focus',render);
+     inp.addEventListener('keydown',function(e){
+       if(e.key==='Escape'){hide();inp.blur()}
+       if(e.key==='Enter'){e.preventDefault();var hits=find(inp.value);if(hits.length)location.href=detailHref(hits[0].cat,hits[0].gift,hits[0].code)}
+     });
+     document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.uv-dsearch'))hide()});
+   })();
    var selIdx=variantIndex,sw=document.getElementById('uvIndSwipe'),programmatic=false,viewIdx=0,syncGiftVideos=null;
    uvMouseSwipe(sw);uvMouseSwipe(document.getElementById('uvVidSwipe'));uvMouseSwipe(document.getElementById('uvVarSwipe'));
    function cur(){return gift.variants[selIdx]||gift.variants[0]}
