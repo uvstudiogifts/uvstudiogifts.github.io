@@ -106,4 +106,11 @@ html[data-uv-theme] body #upHost .uvUpStatus,html[data-uv-theme] body #upHost p,
 html[data-uv-theme] body .zone,html[data-uv-theme] body .cat,html[data-uv-theme] body .occ a,html[data-uv-theme] body .uv-ben,html[data-uv-theme] body .greview,html[data-uv-theme] body .card,html[data-uv-theme] body .panel,html[data-uv-theme] body .offer-card,html[data-uv-theme] body .fun-tile,html[data-uv-theme] body .fz-tab,html[data-uv-theme] body .fz-folder{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;transition:none!important}
 @media(min-width:1024px){html[data-uv-theme] body nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(860px,calc(100vw - 48px))!important}html[data-uv-theme] body nav a{flex-direction:row!important;font-size:13px!important;gap:6px!important}html[data-uv-theme] body nav a svg{width:18px!important;height:18px!important}}
 </style>
-</body></html>
+<style id="uvBottomLeafV1">
+/* bottom leaf, no finder/theme */
+nav a[href*="gift-finder"],nav button[onclick*="gfPop"],nav a[onclick*="gfPop"],.uv-gf-nav{display:none!important}
+#uvThemeToggle,.uv-theme-picker,.uvThemeRow{display:none!important}
+html[data-uv-theme] body nav,body nav{border-radius:32px 12px!important}
+html[data-uv-theme] body nav a,html[data-uv-theme] body nav button,body nav a,body nav button{border-radius:32px 12px!important}
+</style>
+<script id="uvBottomLeafV1Js">(function(){function clean(){document.querySelectorAll('nav a,nav button').forEach(function(el){if(/Gift Finder/i.test(el.textContent||''))el.remove();});document.querySelectorAll('#uvThemeToggle,.uv-theme-picker').forEach(function(el){el.remove();});document.querySelectorAll('#topMenu a,#topMenu button,#topMenu div').forEach(function(el){if(/^\s*Theme\b/i.test(el.textContent||'')&&el.children.length<4)el.remove();});try{localStorage.removeItem('uvGiftThemeConfirmed');localStorage.removeItem('uvGiftTheme');}catch(e){}document.documentElement.setAttribute('data-uv-theme','default');document.documentElement.classList.remove('uv-light');}clean();document.addEventListener('DOMContentLoaded',clean);setTimeout(clean,300);setTimeout(clean,1200);})();</script></body></html>
