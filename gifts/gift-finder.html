@@ -381,4 +381,5 @@ nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important
 nav a{flex:1 1 0!important;min-width:0!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;white-space:nowrap!important;font-size:13px!important;padding:10px 8px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 nav a svg{width:18px!important;height:18px!important;flex:none!important}
 }
-</style></body></html>
+</style><script id="uvForceGlassV1">(function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='default'&&c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light')}}catch(e){document.documentElement.dataset.uvTheme='default'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#uvThemePicker [data-uv-theme]');if(!b)return;var t=b.dataset.uvTheme;var name=t==='default'?'Default (Liquid Glass)':t==='purple'?'UV Purple':'Light Mode';if(!confirm('Set '+name+' as your theme? Next time you open, this theme will show.')){e.preventDefault();e.stopImmediatePropagation();return}try{localStorage.setItem('uvGiftThemeConfirmed',t);localStorage.setItem('uvGiftTheme',t)}catch(err){}},true);})();</script></body></html>
