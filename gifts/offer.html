@@ -965,7 +965,7 @@ html.uv-light #topMenu a i{color:#7e22ce!important}
 html.uv-light .uv-theme-state{color:#7e22ce!important}
 </style>
 <script>/* UV theme v13 */
-try{if(localStorage.getItem('uvGiftTheme')==='light')document.documentElement.classList.add('uv-light')}catch(e){}
+try{if(localStorage.getItem('uvGiftThemeConfirmed')==='light')document.documentElement.classList.add('uv-light')}catch(e){}
 function uvSyncThemeLabel(){var on=document.documentElement.classList.contains('uv-light');var t=document.getElementById('uvThemeTitle'),s=document.getElementById('uvThemeState'),i=document.getElementById('uvThemeIcon');if(t)t.textContent=on?'Dark Mode':'Light Mode';if(s)s.textContent=on?'Tap for dark theme':'Tap for light theme';if(i)i.textContent=on?'\u263E':'\u2600';var a=document.getElementById('uvThemeToggle');if(a)a.setAttribute('aria-pressed',on?'true':'false')}
 function uvToggleTheme(e){if(e)e.preventDefault();var on=document.documentElement.classList.toggle('uv-light');try{localStorage.setItem('uvGiftTheme',on?'light':'dark')}catch(err){}uvSyncThemeLabel();return false}
 document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
@@ -986,7 +986,7 @@ html.uv-light .txt em,html.uv-light .sec-title .o,html.uv-light .page-title em{c
 html.uv-light .btn,html.uv-light button.btn,html.uv-light a.btn{color:#fff!important}
 html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!important}
 </style>
-<script>try{if(localStorage.getItem('uvGiftTheme')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script></head><body>
+<script>try{if(localStorage.getItem('uvGiftThemeConfirmed')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script></head><body>
 
 <div id="bgFx" aria-hidden="true"></div>
 
@@ -1294,6 +1294,7 @@ if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
 <script data-uv-old-offer="9">
 window.UVapplyView=function(id){['offerView','giveawayView'].forEach(function(v){var e=document.getElementById(v);if(e)e.hidden=(v!==id);});window.scrollTo(0,0);};
 window.UVNav={registerModal:function(){},modalOpened:function(){},requestModalClose:function(){return false;},viewOpened:function(){},goHomeDirect:function(){location.href='index.html#welcome';},backTo:function(){return false;},setViewDirect:function(id){window.UVapplyView(id);}};
+document.addEventListener('DOMContentLoaded',function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light');['uv-liquid-glass-ref','uvLiquidGlassV10','uvLiquidGlassV11','uvLiquidGlassV12','uvLiquidGlassV13','uvLiquidGlassV14','uvLiquidGlassTotalV1','uvLiquidGlassTotalV2','uvLiquidGlassTotalV3','uvLiquidGlassTotalV4'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=false})}}catch(e){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-goto]');if(!b)return;var t=b.getAttribute('data-goto');if(t==='mainView'){location.href='index.html#welcome';}else{window.UVapplyView(t);}});
 </script>
 <script data-uv-old-offer="10">window.UV_GIVEAWAY_ALERT_URL = 'https://script.google.com/macros/s/AKfycbzLlyrsIJsjOQAlLB4N5feFHVzqlNJMRXDNqu1HRr3G9E6AxZiyYFwVqOO3GU3W_6K8Uw/exec';</script>
@@ -3506,7 +3507,7 @@ html.uv-light #uvThemePicker button{background:linear-gradient(180deg,#fff,#faf5
 (function(){
 var GLASS=['uv-liquid-glass-ref','uvLiquidGlassV10','uvLiquidGlassV11','uvLiquidGlassV12','uvLiquidGlassV13','uvLiquidGlassV14','uvLiquidGlassTotalV1','uvLiquidGlassTotalV2','uvLiquidGlassTotalV3','uvLiquidGlassTotalV4'];
 var LABELS={default:'Default (Liquid Glass)',purple:'UV Purple',light:'Light Mode'};
-function saved(){try{var v=localStorage.getItem('uvGiftTheme');if(v==='default'||v==='purple'||v==='light')return v;if(v==='dark')return 'purple'}catch(e){}return 'default'}
+function saved(){try{var v=localStorage.getItem('uvGiftThemeConfirmed');if(v==='default'||v==='purple'||v==='light')return v}catch(e){}return 'default'}
 function apply(theme,store){
  if(!LABELS[theme])theme='default';
  document.documentElement.dataset.uvTheme=theme;
@@ -3551,7 +3552,7 @@ html[data-uv-theme="default"] .occ a:hover .uv-occ-ic,html:not([data-uv-theme]) 
 html[data-uv-theme="purple"] .uv-occ-ic,html[data-uv-theme="light"] .uv-occ-ic,html.uv-light .uv-occ-ic{display:none!important}
 </style>
 <script id="uvLiquidGlassTotalV6Js">
-(function(){try{var v=localStorage.getItem('uvGiftTheme');if(v==='dark')v='purple';if(v==='default'||v==='purple'||v==='light'){document.documentElement.dataset.uvTheme=v;document.documentElement.classList.toggle('uv-light',v==='light')}}catch(e){}})();
+(function(){try{var v=localStorage.getItem('uvGiftThemeConfirmed');if(v==='default'||v==='purple'||v==='light'){document.documentElement.dataset.uvTheme=v;document.documentElement.classList.toggle('uv-light',v==='light')}}catch(e){}})();
 </script>
 <style id="uvBottomGlassV7">
 nav a{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:999px!important;backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(255,255,255,.25),0 12px 28px rgba(0,0,0,.35)!important;color:#111!important}
@@ -3564,4 +3565,5 @@ nav a{flex:1 1 0!important;min-width:0!important;display:inline-flex!important;f
 nav a svg{width:18px!important;height:18px!important;flex:none!important}
 }
 </style><script id="uvForceGlassV1">(function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='default'&&c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light')}}catch(e){document.documentElement.dataset.uvTheme='default'}
+document.addEventListener('DOMContentLoaded',function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light');['uv-liquid-glass-ref','uvLiquidGlassV10','uvLiquidGlassV11','uvLiquidGlassV12','uvLiquidGlassV13','uvLiquidGlassV14','uvLiquidGlassTotalV1','uvLiquidGlassTotalV2','uvLiquidGlassTotalV3','uvLiquidGlassTotalV4'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=false})}}catch(e){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#uvThemePicker [data-uv-theme]');if(!b)return;var t=b.dataset.uvTheme;var name=t==='default'?'Default (Liquid Glass)':t==='purple'?'UV Purple':'Light Mode';if(!confirm('Set '+name+' as your theme? Next time you open, this theme will show.')){e.preventDefault();e.stopImmediatePropagation();return}try{localStorage.setItem('uvGiftThemeConfirmed',t);localStorage.setItem('uvGiftTheme',t)}catch(err){}},true);})();</script></body></html>
