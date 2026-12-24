@@ -1,0 +1,23 @@
+
+html,body{overflow-x:clip!important}
+#uvOneBackBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--uvNavH,72px) + 12px);z-index:64;display:flex}
+#uvOneBack{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:26px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none}
+#uvOneBack:active{transform:scale(.95)}
+#uvOneBackTitle{display:none}
+/* older duplicate backs: hidden, the sticky one above replaces them */
+.v17backbar,.uv-backbar,.detailbar,.sz-back,.back-btn,.uv-ind-back,.v17close{display:none!important}
+.uv-ind-bar{margin-top:10px!important}
+.view-topbar{margin-top:10px!important}
+#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 12px)}
+/* popup close fix 2026-12-20: main z-index:1 created a stacking context trapping
+   fixed popups (z90) under header/sticky back bar, hiding their close buttons */
+main,#detailView,footer{z-index:auto!important}
+
+
+/* Karthik 2026-12-20: desktop top sticky back, mobile bottom-center float apdiye */
+@media(min-width:1024px){
+#uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);left:auto;right:auto;bottom:auto;transform:none;align-items:center;gap:12px;padding:10px 48px;background:linear-gradient(180deg,#2a0640,#17032b);border-bottom:1px solid rgba(245,158,11,.35);z-index:55}
+#uvOneBackTitle{display:block;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff}
+html.uv-light #uvOneBackBar{background:linear-gradient(180deg,#ffffff,#f3e8ff)}
+html.uv-light #uvOneBackTitle{color:#2a0640}
+}

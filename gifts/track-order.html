@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" class="notranslate" translate="no">
-<head><script id="uvGlassFirstPaint">(function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');var t=(c==='purple'||c==='light')?c:'default';document.documentElement.dataset.uvTheme=t;if(t==='light')document.documentElement.classList.add('uv-light');else document.documentElement.classList.remove('uv-light')}catch(e){document.documentElement.dataset.uvTheme='default'}function paint(){document.documentElement.classList.add('uv-painted')}document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(paint)});setTimeout(paint,1500)})();</script><style id="uvGlassFirstPaintCss">html{background:#0a0210}html[data-uv-theme="light"]{background:#faf5ff}body{opacity:0!important}html.uv-painted body{opacity:1!important;transition:opacity .15s ease}</style>
+<html data-uv-theme="default" lang="en" class="notranslate" translate="no">
+<head><script id="uvGlassFirstPaint">(function(){function p(){document.documentElement.classList.add('uv-painted')}document.addEventListener('DOMContentLoaded',function(){requestAnimationFrame(p)});setTimeout(p,1500)})();</script><style id="uvGlassFirstPaintCss">html{background:#0a0210}body{opacity:0!important}html.uv-painted body{opacity:1!important;transition:opacity .15s ease}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate"><link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=apphome1"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=apphome1"><link rel="manifest" href="manifest.webmanifest?v=apphome1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UV Gifts"><meta name="theme-color" content="#1d0433">
@@ -52,52 +52,9 @@ input:focus{border-color:#f5a623}
 .error{display:none;color:#fda4af;text-align:center;margin-top:12px;font-size:14px;line-height:1.5}
 </style>
 
-<style id="uv-light-fix-v2">
-/* Light theme fix v2: white/pale text on light background -> deep purple; dark cards/buttons keep white */
-html.uv-light .sec-title,html.uv-light .page-title,html.uv-light main>h1,html.uv-light main>h2,html.uv-light .wrap>h1,html.uv-light .wrap>h2{color:#2a0640!important}
-html.uv-light .sec-sub,html.uv-light .page-sub,html.uv-light .sub,html.uv-light .subtitle,html.uv-light .lead{color:#5b21b6!important}
-html.uv-light footer,html.uv-light footer *,html.uv-light .foot,html.uv-light .foot *,html.uv-light .footer,html.uv-light .footer *{color:#5b21b6!important} html.uv-light footer a,html.uv-light .foot a,html.uv-light .footer a{color:#b45309!important}
-html.uv-light .card,html.uv-light .rows,html.uv-light .panel,html.uv-light .box-card{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important;box-shadow:0 12px 28px rgba(88,28,135,.16)!important}
-html.uv-light .card h1,html.uv-light .card h2,html.uv-light .card h3,html.uv-light .card p,html.uv-light .card span,html.uv-light .card b,html.uv-light .card small,html.uv-light .rows span,html.uv-light .rows b,html.uv-light .rows small{color:#2a0640!important}
-html.uv-light .card .total span,html.uv-light .rows .total span{color:#7e22ce!important}
-html.uv-light input::placeholder,html.uv-light textarea::placeholder{color:#8b5cf6!important;opacity:1}
-html.uv-light .muted,html.uv-light .note,html.uv-light .hint,html.uv-light .small,html.uv-light small{color:#6d28d9!important}
-html.uv-light .fun-tile,html.uv-light .fun-tile .fun-t,html.uv-light .fun-tile .fun-s,html.uv-light .offer-card,html.uv-light .offer-card h3,html.uv-light .offer-card p,html.uv-light .txt h2,html.uv-light .txt p,html.uv-light .hero .txt h2,html.uv-light .hero .txt p{color:#fff!important}
-html.uv-light .txt em,html.uv-light .sec-title .o,html.uv-light .page-title em{color:#d97706!important}
-html.uv-light .btn,html.uv-light button.btn,html.uv-light a.btn{color:#fff!important}
-html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!important}
-</style>
-<style id="uv-light-track-review-v2">
-/* Track/Review light support completion: these pages have no uv-light-css, so light bg + readable text (same palette as uv-light-css) */
-html.uv-light{color-scheme:light}
-html.uv-light body{background:radial-gradient(ellipse at 50% -10%,#ede9fe,#faf5ff 55%)!important;color:#2a0640!important}
-html.uv-light h1,html.uv-light h2,html.uv-light h3{color:#2a0640!important}
-html.uv-light .sub{color:#5b21b6!important}
-html.uv-light label{color:#b45309!important}
-html.uv-light input,html.uv-light select,html.uv-light textarea{background:#ffffff!important;color:#2a0640!important;border-color:#d8b4fe!important}
-html.uv-light .btn{color:#2a1200!important}
-html.uv-light .btn.green{color:#ffffff!important}
-html.uv-light .btn.ghost{color:#b45309!important;background:#ffffff!important}
-html.uv-light .btn.google{color:#1f2937!important}
-html.uv-light .note,html.uv-light .orderdate,html.uv-light .orderline,html.uv-light .item .meta,html.uv-light .itemcard .meta,html.uv-light .stage p,html.uv-light .state p,html.uv-light .picklabel{color:#6d28d9!important}
-html.uv-light .hello,html.uv-light .item .nm,html.uv-light .itemcard .nm,html.uv-light .orderid,html.uv-light .pay .amt{color:#2a0640!important}
-html.uv-light .hello b,html.uv-light .item .pr,html.uv-light .pay .pend,html.uv-light .stage.now h3{color:#b45309!important}
-html.uv-light .pay .ok{color:#15803d!important}
-html.uv-light .itemcard{background:#faf5ff!important}
-html.uv-light .dot{background:#faf5ff!important;color:#b45309!important}
-html.uv-light .stage.done .dot{background:#f5a623!important;color:#2a1200!important}
-html.uv-light .stage.now .dot{background:#ec4899!important;color:#ffffff!important}
-html.uv-light .error{color:#be123c!important}
-html.uv-light .pop{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important}
-html.uv-light .pop p{color:#6d28d9!important}
-html.uv-light .top{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,245,255,.94))!important;border-bottom:1px solid rgba(245,158,11,.45)!important}
-html.uv-light .top h1{color:#2a0640!important}
-html.uv-light button.btn,html.uv-light a.btn{color:#2a1200!important}
-html.uv-light button.btn.green,html.uv-light a.btn.green{color:#ffffff!important}
-html.uv-light button.btn.ghost,html.uv-light a.btn.ghost{color:#b45309!important}
-html.uv-light button.btn.google,html.uv-light a.btn.google{color:#1f2937!important}
-</style>
-<script>try{if(localStorage.getItem('uvGiftThemeConfirmed')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script><link rel="stylesheet" href="uv-glass-all.css?v=10"></head>
+
+
+<link rel="stylesheet" href="uv-glass-all.css?v=10"></head>
 <body>
 <div class="wrap">
   <div class="top">
@@ -425,39 +382,11 @@ window.uvFileUploadUI=function(box,getCreds){
 
 <!-- v10 corrections 2026-12-24: final override, must stay last -->
 
-<script id="uvLiquidGlassV10Js">
-/* Home page: no back float. Present bottom-center back (#uvOneBackBar, 42px)
-   stays as-is for detail/occasion/tool views only. Preview filename is not
-   index.html, so the original page check missed home — this fixes that. */
-(function(){
- function homeBackFix(){
-  var bar=document.getElementById('uvOneBackBar');if(!bar)return;
-  var dv=document.getElementById('detailView');
-  var detail=dv&&(dv.classList.contains('on')||(dv.offsetParent!==null&&getComputedStyle(dv).display!=='none'&&dv.querySelector('.backbtn')));
-  var occ=new URLSearchParams(location.search).get('occ');
-  var tool=['szPosters','szGreet','szFrame','szCard'].some(function(id){var e=document.getElementById(id);return e&&!e.hidden;});
-  if(!detail&&!occ&&!tool){bar.style.display='none';}
- }
- homeBackFix();window.addEventListener('load',homeBackFix);
- new MutationObserver(homeBackFix).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','hidden']});
- 
-})();
-</script>
+<script src="uv-glass-v10.js?v=1"></script>
 
 <!-- v11 pure liquid glass ref 2026-12-24: final override, must stay last -->
 
-<script id="uvLiquidGlassV11Js">
-(function(){
-var icons=[
-'<svg viewBox="0 0 24 24"><path d="M12 21c-5-3.2-8-6.1-8-9.6C4 8.6 6 6.5 8.5 6.5c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2C18 6.5 20 8.6 20 11.4c0 3.5-3 6.4-8 9.6z"/></svg>',
-'<svg viewBox="0 0 24 24"><path d="M9 3h6l1 4-4 3-4-3 1-4zM8 7L5 21h14L16 7M12 10v11"/></svg>',
-'<svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5"/><circle cx="15" cy="15" r="5"/><path d="M9 10l-2-5h4l-2 5zM15 10l-2-5h4l-2 5z"/></svg>',
-'<svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M5 14c2 1.6 4 1.6 7 0s5-1.6 7 0M12 10V6M12 3.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/></svg>'];
-function add(){document.querySelectorAll('.occ a').forEach(function(a,i){if(a.querySelector('.uv-occ-ic'))return;var sp=document.createElement('span');sp.className='uv-occ-ic';sp.innerHTML=icons[i%icons.length];a.prepend(sp)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
-setInterval(add,1500);
-})();
-</script>
+<script src="uv-glass-v11.js?v=1"></script>
 
 <!-- v12 Apple liquid glass ref 2026-12-24: dark black, red-orange-gold-pink ribbon, dark glass card, dark pill button; final override, must stay last -->
 
@@ -475,5 +404,5 @@ setInterval(add,1500);
 
 
 
-<script id="uvBottomLeafV1Js">(function(){function clean(){document.querySelectorAll('nav a,nav button').forEach(function(el){if(/Gift Finder/i.test(el.textContent||''))el.remove();});document.querySelectorAll('#uvThemeToggle,.uv-theme-picker').forEach(function(el){el.remove();});document.querySelectorAll('#topMenu a,#topMenu button,#topMenu div').forEach(function(el){if(/^\s*Theme\b/i.test(el.textContent||'')&&el.children.length<4)el.remove();});try{localStorage.removeItem('uvGiftThemeConfirmed');localStorage.removeItem('uvGiftTheme');}catch(e){}document.documentElement.setAttribute('data-uv-theme','default');document.documentElement.classList.remove('uv-light');}clean();document.addEventListener('DOMContentLoaded',clean);setTimeout(clean,300);setTimeout(clean,1200);})();</script><link rel="stylesheet" href="uv-glass-clean.css?v=2" id="uvGlassCleanV1"><script src="uv-glass-all.js?v=9"></script><nav><a href="frames.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="22" height="22" rx="2"/><circle cx="19" cy="20" r="3"/><path d="M14 34l8-9 5 6 3-3 5 6"/></svg></b>Photo Frame</a><a href="gifts.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20h30v20H9zM7 14h34v7H7zM24 14v26"/><path d="M24 14c-8 0-10-9-4-10 5-1 5 6 4 10zm0 0c8 0 10-9 4-10-5-1-5 6-4 10z"/></svg></b>Photo Gifts</a><a href="magic-frame.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38L34 16"/><path d="M31 8l2.2 5.8L39 16l-5.8 2.2L31 24l-2.2-5.8L23 16l5.8-2.2z"/><path d="M12 8l1.2 3.3L16.5 12.5l-3.3 1.2L12 17l-1.2-3.3L7.5 12.5l3.3-1.2zM39 29l1 2.7 2.7 1-2.7 1L39 36.4l-1-2.7-2.7-1 2.7-1z"/></svg></b>Magic Frame</a><a href="saved.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 18.5C8 11.8 13 8 18 8c3 0 5 1.5 6 3.5C25 9.5 27 8 30 8c5 0 10 3.8 10 10.5C40 30 24 40 24 40z"/><path d="M16 18c1-3 4-4 6-2"/></svg></b>Wishlist</a></nav></body>
+<link rel="stylesheet" href="uv-glass-clean.css?v=2" id="uvGlassCleanV1"><script src="uv-glass-all.js?v=9"></script><nav><a href="frames.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="22" height="22" rx="2"/><circle cx="19" cy="20" r="3"/><path d="M14 34l8-9 5 6 3-3 5 6"/></svg></b>Photo Frame</a><a href="gifts.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20h30v20H9zM7 14h34v7H7zM24 14v26"/><path d="M24 14c-8 0-10-9-4-10 5-1 5 6 4 10zm0 0c8 0 10-9 4-10-5-1-5 6-4 10z"/></svg></b>Photo Gifts</a><a href="magic-frame.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38L34 16"/><path d="M31 8l2.2 5.8L39 16l-5.8 2.2L31 24l-2.2-5.8L23 16l5.8-2.2z"/><path d="M12 8l1.2 3.3L16.5 12.5l-3.3 1.2L12 17l-1.2-3.3L7.5 12.5l3.3-1.2zM39 29l1 2.7 2.7 1-2.7 1L39 36.4l-1-2.7-2.7-1 2.7-1z"/></svg></b>Magic Frame</a><a href="saved.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 18.5C8 11.8 13 8 18 8c3 0 5 1.5 6 3.5C25 9.5 27 8 30 8c5 0 10 3.8 10 10.5C40 30 24 40 24 40z"/><path d="M16 18c1-3 4-4 6-2"/></svg></b>Wishlist</a></nav></body>
 </html>
