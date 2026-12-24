@@ -97,7 +97,7 @@ html.uv-light button.btn.green,html.uv-light a.btn.green{color:#ffffff!important
 html.uv-light button.btn.ghost,html.uv-light a.btn.ghost{color:#b45309!important}
 html.uv-light button.btn.google,html.uv-light a.btn.google{color:#1f2937!important}
 </style>
-<script>try{if(localStorage.getItem('uvGiftTheme')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script></head>
+<script>try{if(localStorage.getItem('uvGiftThemeConfirmed')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script></head>
 <body>
 <div class="wrap">
   <div class="top">
@@ -726,7 +726,7 @@ html.uv-light #uvThemePicker button{background:linear-gradient(180deg,#fff,#faf5
 (function(){
 var GLASS=['uv-liquid-glass-ref','uvLiquidGlassV10','uvLiquidGlassV11','uvLiquidGlassV12','uvLiquidGlassV13','uvLiquidGlassV14','uvLiquidGlassTotalV1','uvLiquidGlassTotalV2','uvLiquidGlassTotalV3','uvLiquidGlassTotalV4'];
 var LABELS={default:'Default (Liquid Glass)',purple:'UV Purple',light:'Light Mode'};
-function saved(){try{var v=localStorage.getItem('uvGiftTheme');if(v==='default'||v==='purple'||v==='light')return v;if(v==='dark')return 'purple'}catch(e){}return 'default'}
+function saved(){try{var v=localStorage.getItem('uvGiftThemeConfirmed');if(v==='default'||v==='purple'||v==='light')return v}catch(e){}return 'default'}
 function apply(theme,store){
  if(!LABELS[theme])theme='default';
  document.documentElement.dataset.uvTheme=theme;
@@ -771,7 +771,7 @@ html[data-uv-theme="default"] .occ a:hover .uv-occ-ic,html:not([data-uv-theme]) 
 html[data-uv-theme="purple"] .uv-occ-ic,html[data-uv-theme="light"] .uv-occ-ic,html.uv-light .uv-occ-ic{display:none!important}
 </style>
 <script id="uvLiquidGlassTotalV6Js">
-(function(){try{var v=localStorage.getItem('uvGiftTheme');if(v==='dark')v='purple';if(v==='default'||v==='purple'||v==='light'){document.documentElement.dataset.uvTheme=v;document.documentElement.classList.toggle('uv-light',v==='light')}}catch(e){}})();
+(function(){try{var v=localStorage.getItem('uvGiftThemeConfirmed');if(v==='default'||v==='purple'||v==='light'){document.documentElement.dataset.uvTheme=v;document.documentElement.classList.toggle('uv-light',v==='light')}}catch(e){}})();
 </script>
 <style id="uvBottomGlassV7">
 nav a{background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:999px!important;backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(255,255,255,.25),0 12px 28px rgba(0,0,0,.35)!important;color:#111!important}
@@ -784,5 +784,6 @@ nav a{flex:1 1 0!important;min-width:0!important;display:inline-flex!important;f
 nav a svg{width:18px!important;height:18px!important;flex:none!important}
 }
 </style><script id="uvForceGlassV1">(function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='default'&&c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light')}}catch(e){document.documentElement.dataset.uvTheme='default'}
+document.addEventListener('DOMContentLoaded',function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light');['uv-liquid-glass-ref','uvLiquidGlassV10','uvLiquidGlassV11','uvLiquidGlassV12','uvLiquidGlassV13','uvLiquidGlassV14','uvLiquidGlassTotalV1','uvLiquidGlassTotalV2','uvLiquidGlassTotalV3','uvLiquidGlassTotalV4'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=false})}}catch(e){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#uvThemePicker [data-uv-theme]');if(!b)return;var t=b.dataset.uvTheme;var name=t==='default'?'Default (Liquid Glass)':t==='purple'?'UV Purple':'Light Mode';if(!confirm('Set '+name+' as your theme? Next time you open, this theme will show.')){e.preventDefault();e.stopImmediatePropagation();return}try{localStorage.setItem('uvGiftThemeConfirmed',t);localStorage.setItem('uvGiftTheme',t)}catch(err){}},true);})();</script></body>
 </html>
