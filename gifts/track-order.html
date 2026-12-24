@@ -785,5 +785,18 @@ nav a svg{width:18px!important;height:18px!important;flex:none!important}
 }
 </style><script id="uvForceGlassV1">(function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='default'&&c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light')}}catch(e){document.documentElement.dataset.uvTheme='default'}
 document.addEventListener('DOMContentLoaded',function(){try{var c=localStorage.getItem('uvGiftThemeConfirmed');if(c!=='purple'&&c!=='light'){document.documentElement.dataset.uvTheme='default';document.documentElement.classList.remove('uv-light');['uv-liquid-glass-ref','uvLiquidGlassV10','uvLiquidGlassV11','uvLiquidGlassV12','uvLiquidGlassV13','uvLiquidGlassV14','uvLiquidGlassTotalV1','uvLiquidGlassTotalV2','uvLiquidGlassTotalV3','uvLiquidGlassTotalV4'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=false})}}catch(e){}});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#uvThemePicker [data-uv-theme]');if(!b)return;var t=b.dataset.uvTheme;var name=t==='default'?'Default (Liquid Glass)':t==='purple'?'UV Purple':'Light Mode';if(!confirm('Set '+name+' as your theme? Next time you open, this theme will show.')){e.preventDefault();e.stopImmediatePropagation();return}try{localStorage.setItem('uvGiftThemeConfirmed',t);localStorage.setItem('uvGiftTheme',t)}catch(err){}},true);})();</script></body>
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#uvThemePicker [data-uv-theme]');if(!b)return;var t=b.dataset.uvTheme;var name=t==='default'?'Default (Liquid Glass)':t==='purple'?'UV Purple':'Light Mode';if(!confirm('Set '+name+' as your theme? Next time you open, this theme will show.')){e.preventDefault();e.stopImmediatePropagation();return}try{localStorage.setItem('uvGiftThemeConfirmed',t);localStorage.setItem('uvGiftTheme',t)}catch(err){}},true);})();</script><style id="uvTileLeafV1">
+/* Option 3 leaf tiles, smaller */
+.zone,.cat,.catitem,.occ a,.uv-ben,.greview,.uvb-book-card,.card,.fun-tile,.fz-folder,.fz-tab,.tile,.panel,.offer-card,.uv-item,#gfPop .card,.pf-scard,.gal-item{border-radius:32px 12px!important}
+.fun-tile{padding:18px 14px!important;margin-bottom:12px!important}
+.fun-t{font-size:19px!important}
+.fz-tab{padding:16px 10px!important}
+.fz-folder{padding:16px 10px!important}
+.zone{padding:12px 8px 14px!important}
+.cat,.catitem{padding:12px 8px 14px!important}
+.cat img,.catitem img{border-radius:24px 10px!important}
+.occ a{padding:14px!important}
+.uv-ben,.greview,.card,.panel,.offer-card{padding:14px!important}
+</style>
+</body>
 </html>
