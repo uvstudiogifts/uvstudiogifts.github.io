@@ -364,6 +364,27 @@ body{background:radial-gradient(circle at 15% 0,#67e8f9,transparent 30%),radial-
 .uvb-zoom-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(251,191,36,.85);background:rgba(59,7,100,.92);color:#fbbf24;font-size:19px;font-weight:800;display:grid;place-items:center;cursor:pointer;z-index:3}
 .uvb-zoom-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:#e9d5ff;background:rgba(30,4,51,.78);border:1px solid rgba(251,191,36,.4);border-radius:999px;padding:6px 14px;font:600 12.5px Arial,sans-serif;white-space:nowrap;pointer-events:none;z-index:3}
 .uvb-zoom-btn{display:none;place-items:center;color:#fbbf24;margin-right:8px}
+/* ===== book inside: normal solid (no glass); main page glass unchanged ===== */
+html body #bookView{background:#160a2e!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #bookView *,html body #bookView *::before,html body #bookView *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #bookView .uvb-topbar,html body #bookView .uvb-controls{background:#160a2e!important;background-image:none!important;box-shadow:none!important;border:none!important}
+html body #bookView .uvb-cat b{color:#ffffff!important}
+html body #bookView .uvb-cat span,html body #bookView .uvb-hint{color:#cdbcf5!important}
+html body #bookView button{background:#2a0f57!important;background-color:#2a0f57!important;background-image:none!important;color:#ffffff!important;border:1.5px solid #d4a017!important;box-shadow:none!important;transform:none!important}
+html body #bookView .uvb-xbtn{color:#ffd75e!important}
+html body #bookView .uvb-shop{background:#d4a017!important;background-color:#d4a017!important;background-image:none!important;color:#24104d!important;border:1.5px solid #d4a017!important}
+html body #bookView .uvb-bar{background:#3b1470!important;background-image:none!important;box-shadow:none!important}
+html body #bookView .uvb-bar i{background:#d4a017!important;background-image:none!important}
+html body #bookShell{background:#20180f!important;background-image:none!important;box-shadow:none!important}
+html body #bookShell::before,html body #bookShell::after{background:#3a2f22!important;background-image:none!important;box-shadow:none!important}
+html body #pageVignette{background:none!important;box-shadow:none!important}
+html body #bookView .uvb-cover::after{box-shadow:none!important}
+html body #bookView .uvb-index{background:#fffaf0!important;background-image:none!important}
+html body #uvbZoom{background:#160a2e!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #uvbZoom .uvb-zoom-page{box-shadow:none!important}
+html body #uvbZoom .uvb-zoom-x{background:#2a0f57!important;background-image:none!important;color:#ffd75e!important;border:2px solid #d4a017!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #uvbZoom .uvb-zoom-hint{background:#2a0f57!important;background-image:none!important;color:#ffffff!important;border:1px solid #d4a017!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #uvBookToast{background:#2a0f57!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 </style>
 <div class="uvb-section" id="uvCatBookSection">
 <div class="pillwrap"><div class="pill" style="background:#d4a017!important;background-color:#d4a017!important;background-image:none!important;color:#24104d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important"><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Shop by Catalogue Book</div></div><div class="uvb-sec-sub">Flip our catalogue book, tap a page to shop that category</div>
