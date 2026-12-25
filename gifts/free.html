@@ -250,18 +250,18 @@
 .uv-exact-free .sec-title{font-size:32px}
 .uv-exact-free #catView .sec-title{flex:1 1 auto;margin:0}
 .uv-exact-free .fun-tile{
-    appearance:none;-webkit-appearance:none;cursor:pointer;font-family:inherit;color:#fff;width:100%;
-    position:relative;overflow:hidden;border-radius:24px;padding:20px 10px 16px;min-height:118px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;
-    border:1px solid rgba(255,255,255,.32);
+    appearance:none;-webkit-appearance:none;cursor:pointer;font-family:inherit;color:#fff;width:100%;height:100%;margin:0!important;
+    position:relative;overflow:hidden;border-radius:32px 12px;padding:16px 14px!important;min-height:0;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;text-align:left;
+    border:1px solid rgba(255,255,255,.38);
     transition:transform .16s ease;
   }
 .uv-exact-free .fun-tile.offer{background:linear-gradient(160deg,#8b5cf6,#7c3aed 58%,#5b21b6);box-shadow:0 12px 26px rgba(124,58,237,.38), inset 0 2px 3px rgba(255,255,255,.4), inset 0 -3px 6px rgba(46,16,101,.5);text-shadow:0 1px 2px rgba(46,16,101,.55)}
 .uv-exact-free .fun-tile.selfie{background:linear-gradient(160deg,#ffa53a,#f97316 58%,#ea580c);box-shadow:0 12px 26px rgba(249,115,22,.35), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 6px rgba(124,45,18,.45);text-shadow:0 1px 2px rgba(124,45,18,.5)}
 .uv-exact-free .fun-tile:active{transform:scale(.97)}
-.uv-exact-free .fun-tile svg{width:30px;height:30px;flex:none}
-.uv-exact-free .fun-tile .fun-t{font-family:'Fredoka',sans-serif;font-weight:700;font-size:18.5px;line-height:1.15}
-.uv-exact-free .fun-tile .fun-s{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.88);line-height:1.3}
+.uv-exact-free .fun-tile svg{width:48px;height:48px;flex:none;box-sizing:border-box;padding:11px;border-radius:20px 8px;border:1px solid rgba(255,255,255,.45);background:linear-gradient(150deg,rgba(255,150,60,.45),rgba(255,45,149,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.5);margin-bottom:7px}
+.uv-exact-free .fun-tile .fun-t{font-family:'Fredoka',sans-serif;font-weight:700;font-size:15.5px;line-height:1.3}
+.uv-exact-free .fun-tile .fun-s{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.78);line-height:1.45}
 .uv-exact-free .fun-tile.selfie .g1{animation-delay:.5s}
 .uv-exact-free .fun-tile.selfie .g2{animation-delay:1.5s}
 .uv-exact-free .fun-tile.selfie .g3{animation-delay:2.3s}
@@ -577,7 +577,7 @@
 .uv-exact-free and returns via its own
      "← Free Zone" back button (.sz-back) --- */
   .fz-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
-.uv-exact-free .fz-grid{grid-template-columns:1fr}
+.uv-exact-free .fz-grid{grid-template-columns:1fr 1fr;gap:12px}
 .uv-exact-free .fun-tile.fz-frame{background:linear-gradient(160deg,#ffa53a,#f97316 58%,#ea580c);box-shadow:0 12px 26px rgba(249,115,22,.35), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 6px rgba(124,45,18,.45);text-shadow:0 1px 2px rgba(124,45,18,.5)}
 .uv-exact-free .fun-tile.fz-posters{background:linear-gradient(160deg,#8b5cf6,#7c3aed 58%,#5b21b6);box-shadow:0 12px 26px rgba(124,58,237,.38), inset 0 2px 3px rgba(255,255,255,.4), inset 0 -3px 6px rgba(46,16,101,.5);text-shadow:0 1px 2px rgba(46,16,101,.55)}
 .uv-exact-free .fun-tile.fz-greet{background:linear-gradient(160deg,#fb7185,#e11d48 58%,#9f1239);box-shadow:0 12px 26px rgba(225,29,72,.35), inset 0 2px 3px rgba(255,255,255,.45), inset 0 -3px 6px rgba(80,5,25,.5);text-shadow:0 1px 2px rgba(80,5,25,.55)}
@@ -736,7 +736,7 @@
      opens only from its own tile, and returns via its own
      "← Free Zone" back button (.sz-back) --- */
   .fz-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
-  @media (max-width:400px){ .fz-grid{grid-template-columns:1fr} }
+  @media (max-width:400px){ .fz-grid{grid-template-columns:1fr 1fr} }
   .fun-tile.fz-frame{background:linear-gradient(160deg,#ffa53a,#f97316 58%,#ea580c);box-shadow:0 12px 26px rgba(249,115,22,.35), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 6px rgba(124,45,18,.45);text-shadow:0 1px 2px rgba(124,45,18,.5)}
   .fun-tile.fz-posters{background:linear-gradient(160deg,#8b5cf6,#7c3aed 58%,#5b21b6);box-shadow:0 12px 26px rgba(124,58,237,.38), inset 0 2px 3px rgba(255,255,255,.4), inset 0 -3px 6px rgba(46,16,101,.5);text-shadow:0 1px 2px rgba(46,16,101,.55)}
   .fun-tile.fz-greet{background:linear-gradient(160deg,#fb7185,#e11d48 58%,#9f1239);box-shadow:0 12px 26px rgba(225,29,72,.35), inset 0 2px 3px rgba(255,255,255,.45), inset 0 -3px 6px rgba(80,5,25,.5);text-shadow:0 1px 2px rgba(80,5,25,.55)}
@@ -930,7 +930,7 @@ html,body{overflow-x:hidden!important;max-width:100%}
 #selfieView canvas,#selfieView img,#selfieView video{max-width:100%!important;height:auto!important}
 #dfCanvas,#greetCanvas{display:block;width:100%!important;margin:0 auto}
 #selfieView input,#selfieView select,#selfieView textarea,#selfieView button{max-width:100%;box-sizing:border-box}
-.fz-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.fz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:700px){.fz-grid{grid-template-columns:1fr 1fr}#selfieView .panel{max-width:860px;margin:0 auto}}
 #selfieView .panel{padding-left:14px;padding-right:14px}
 @media(max-width:699px){.sfm-layout{display:block!important}.sfm-layout>*{width:100%!important;max-width:100%!important;box-sizing:border-box}}
@@ -1027,6 +1027,7 @@ html body main .v17backbar b{font-family:Arial,sans-serif;font-size:19px;font-we
 .zone-search input:focus{border-color:#ffb347}
 html body main .sz-back{display:inline-flex!important}
 html body main .back-btn{display:inline-block!important}
+.uv-exact-free .fun-tile .fun-go{margin-top:auto;padding:7px 14px;font-size:12.5px;font-weight:800;line-height:1.2;border-radius:18px 8px;border:1px solid rgba(255,255,255,.5);background:linear-gradient(120deg,#ff7a1a,#ff2d95 58%,#7c3aed);color:#fff}
 </style>
 
 
@@ -1078,25 +1079,25 @@ html body main .back-btn{display:inline-block!important}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
             <span class="fun-t">Diya Frame</span>
             <span class="fun-s">Unga photo, Diya present panra periya frame-la!</span>
-          </button>
+          <span class="fun-go">Open</span></button>
           <button type="button" class="fun-tile fz-posters glitter" data-sz-tool="posters">
             <span class="glit g1" aria-hidden="true"></span><span class="glit g2" aria-hidden="true"></span><span class="glit g3" aria-hidden="true"></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="5.5"/><path d="m8.6 14-1.6 6.5L12 18l5 2.5L15.4 14"/></svg>
             <span class="fun-t">Posters</span>
             <span class="fun-s">Insta post, movie poster, newspaper — selfie frame models!</span>
-          </button>
+          <span class="fun-go">Open</span></button>
           <button type="button" class="fun-tile fz-greet glitter" data-sz-tool="greet">
             <span class="glit g1" aria-hidden="true"></span><span class="glit g2" aria-hidden="true"></span><span class="glit g3" aria-hidden="true"></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.7l4.8 2.3-4.8 2.3z" fill="currentColor" stroke="none"/></svg>
             <span class="fun-t">Diya Greetings</span>
             <span class="fun-s">Diya &amp; Chinnu video wish — unga peru sign-la varum!</span>
-          </button>
+          <span class="fun-go">Open</span></button>
           <button type="button" class="fun-tile fz-card glitter" data-sz-tool="card">
             <span class="glit g1" aria-hidden="true"></span><span class="glit g2" aria-hidden="true"></span><span class="glit g3" aria-hidden="true"></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3C6.8 16.4 3.4 13.2 3.4 9.7A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.6 3.1c0 3.5-3.4 6.7-8.6 10.6z"/></svg>
             <span class="fun-t">Greeting Cards</span>
             <span class="fun-s">Birthday, anniversary &amp; more — photo melt aagura azhagana card!</span>
-          </button>
+          <span class="fun-go">Open</span></button>
         </div>
       </div><!-- /szMenu -->
 
