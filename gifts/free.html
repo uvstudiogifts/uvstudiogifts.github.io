@@ -3740,6 +3740,8 @@ function openSheet(id){var m=document.getElementById('topMenu');if(m)m.classList
 function closeSheets(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('on')})}
 document.querySelectorAll('.sheet').forEach(function(s){s.addEventListener('click',function(e){if(e.target==s)closeSheets()})});
 
+/* Free Zone tool back: top Back returns to Free Zone menu when a tool is open, home only from menu */
+(function(){var b=document.querySelector('.v17backbar .backbtn');if(!b)return;b.addEventListener('click',function(e){var open=['szFrame','szPosters','szGreet','szCard'].some(function(id){var el=document.getElementById(id);return el&&!el.hidden});if(!open)return;e.preventDefault();if(history.state&&history.state.uvFreeTool){history.back()}else{['szFrame','szPosters','szGreet','szCard'].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true});var m=document.getElementById('szMenu');if(m)m.hidden=false;try{history.replaceState({uvFreeTool:null},'',location.pathname+location.search)}catch(err){}window.scrollTo(0,0)}});})();
 /* zone search: icon tap opens field, tap/swipe elsewhere auto-closes, Enter searches gifts */
 (function(){var btn=document.getElementById('zoneSearchBtn'),row=document.getElementById('zoneSearchRow'),input=document.getElementById('zoneSearchInput');if(!btn||!row||!input)return;
 function closeSearch(){row.classList.remove('open');input.value=''}
