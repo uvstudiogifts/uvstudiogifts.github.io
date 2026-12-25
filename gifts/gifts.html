@@ -76,6 +76,7 @@ body{margin:0;font-family:Arial,sans-serif;color:#fff;overflow:hidden}
 <div class="uvac-mask" id="uvacMask"></div>
 <div class="uvac-sheet" id="uvacSheet"><h3>Sort Gifts</h3>
  <button class="uvac-opt" data-sort="low">Price: Low to High <span></span></button>
+ <button class="uvac-opt" data-sort="high">Price: High to Low <span></span></button>
  <button class="uvac-opt" data-sort="popular">Popular <span></span></button>
  <button class="uvac-opt" data-sort="newest">Newest <span></span></button>
 </div>
@@ -134,6 +135,7 @@ function render(){
   document.getElementById('uvacCatName').textContent=CATS[cur].name;
  }
  if(sortMode=='low')list.sort(function(a,b){return minVar(a.g).price-minVar(b.g).price});
+ if(sortMode=='high')list.sort(function(a,b){return minVar(b.g).price-minVar(a.g).price});
  if(sortMode=='newest')list=list.slice().reverse();
  grid.innerHTML=list.length?list.map(function(x){return card(x.c,x.g)}).join(''):'<div class="uvac-empty">No gifts found</div>';
 }
