@@ -191,6 +191,7 @@ if(occMode){title.textContent='Shop by Occasion';document.title='Shop by Occasio
 else{var want=params.get('cat');
  if(want){var idx=CATS.findIndex(function(c){return c.slug==want});if(idx>0)cur=idx}}
 rail.querySelectorAll('.uvac-cat').forEach(function(x,j){x.classList.toggle('on',j==cur)});
+var q0=params.get('q');if(q0){query=q0.trim().toLowerCase();searchBox.value=q0;searchBox.style.display='block';title.style.display='none'}
 render();
 var active=rail.children[cur];
 if(active)active.scrollIntoView({block:'center'});
