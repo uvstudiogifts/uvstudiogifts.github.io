@@ -97,3 +97,7 @@ html body nav a.on,html body nav a.act,html body nav a.active{background:linear-
 html body nav a b{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;height:auto!important;margin:0!important}
 html body nav a svg{width:16px!important;height:16px!important;flex:none!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important}
 @media(min-width:1024px){html body nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(820px,calc(100vw - 48px))!important;gap:10px!important}html body nav a{height:46px!important;min-height:46px!important;max-height:46px!important;font-size:13px!important;gap:6px!important;border-radius:30px 11px!important}html body nav a svg{width:18px!important;height:18px!important}}
+
+/* top icon back freeze fix: touch tap hover must not stick after wishlist/cart back */
+@media(hover:none){html body header .iconbtn:hover,html body header .iconbtn:active,html body #topMenu a:hover{transform:none!important}html body header .iconbtn:hover svg,html body header .iconbtn:active svg,html body #topMenu a:hover svg{transform:none!important;animation-play-state:running!important}}
+html body header .iconbtn svg{animation-play-state:running!important}
