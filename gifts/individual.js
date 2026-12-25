@@ -203,7 +203,8 @@ var css=document.createElement('style');css.textContent=
 '.uv-ind-card{position:relative}.uv-ind-cardlink{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}.uv-ind-imgwrap{position:relative}.uv-ind-save{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;box-shadow:none}.uv-ind-save svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.55))}.uv-ind-save.saved svg{fill:#ef4444;stroke:#ef4444}.uv-ind-save:active{transform:scale(.92)}'+
 '.uv-ind-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px}.uv-ind-orderbtn{width:100%;margin-top:18px;border:0;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border-radius:999px;padding:16px 12px;font:800 17px Arial;cursor:pointer}.uv-ind-orderbtn:active{transform:scale(.98)}'+
 '.uv-ind-btns button{border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;border-radius:999px;padding:11px 4px;font:800 13px/1.25 Arial;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px}.uv-ind-btns button .ic{display:flex;line-height:1}.uv-ind-btns button .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.uv-ind-btns button.saved .ic{color:#ef4444}.uv-ind-btns button.saved .ic svg{fill:#ef4444;stroke:#ef4444}.uv-ind-btns button:active{transform:scale(.98)}'+
-'.uv-wish-row{display:flex;gap:12px;align-items:center;border:1.5px solid rgba(245,158,11,.6);border-radius:18px;padding:10px;margin:12px 0;background:#1e0433}.uv-wish-row img{width:72px;height:90px;object-fit:cover;border-radius:12px}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-row button{border:1.5px solid #f59e0b;background:#2a0640;color:#fde68a;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}.uv-wish-row button.rm{border-color:#fb7185;color:#fda4af}'+
+'.uv-wish-card{margin-top:14px;padding:6px 16px;border-radius:32px 12px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 34px rgba(6,0,24,.35)}'+
+'.uv-wish-row{display:flex;gap:13px;padding:14px 0}.uv-wish-row+.uv-wish-row{border-top:1px solid rgba(255,255,255,.16)}.uv-wish-row img{width:82px;height:96px;flex:0 0 82px;object-fit:cover;border-radius:24px 10px;border:1px solid rgba(255,255,255,.45)}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-top{display:flex;align-items:flex-start;gap:8px}.uv-wish-name{margin:0;font-size:16px;font-weight:750;line-height:1.3}.uv-wish-heart{flex:0 0 auto;width:38px;height:38px;margin:-6px -6px 0 auto;display:grid;place-items:center;border:0;background:none;border-radius:16px 7px;cursor:pointer}.uv-wish-heart svg{width:22px;height:22px;fill:#ff2d95;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}.uv-wish-code{display:inline-block;margin-top:5px;padding:2px 8px;font-size:11.5px;font-weight:700;letter-spacing:.6px;border-radius:12px 5px;border:1px solid rgba(255,179,71,.65);color:#ffcf8a;background:rgba(255,150,60,.14)}.uv-wish-var{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.74);line-height:1.45}.uv-wish-foot{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}.uv-wish-price{font-size:19px;font-weight:850}.uv-wish-strike{font-size:14px;color:rgba(255,255,255,.55);text-decoration:line-through}.uv-wish-add{margin-left:auto;height:42px;padding:0 16px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;font-family:Arial,sans-serif;color:#fff;border-radius:22px 9px;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(120deg,#ff7a1a,#ff2d95 58%,#7c3aed);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(255,45,149,.3);cursor:pointer}.uv-wish-add svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.uv-wish-add.added{background:linear-gradient(140deg,rgba(46,204,113,.9),rgba(20,160,90,.7))}'+
 '.uv-media-tabs{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}'+
 '.uv-media-tabs button{padding:6px 18px;border-radius:999px;border:1px solid #6d3fc4;background:transparent;color:#d9c8ff;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,sans-serif}'+
 '.uv-media-tabs button.on{background:#f5b921;color:#241047;border-color:#f5b921}'+
@@ -723,19 +724,52 @@ if(page=='cart.html'){
  enhanceCart();new MutationObserver(enhanceCart).observe(document.getElementById('cartItems'),{childList:true});
 }
 if(page=='saved.html'){
- var fav=loadArr('uvGiftFavV1');
- if(fav.length){
-  var main2=document.querySelector('main');var pill=main2.querySelector('.pillwrap');if(pill)pill.style.display='';
-  Array.prototype.forEach.call(main2.querySelectorAll(':scope > div'),function(d){if(!d.classList.contains('v17backbar')&&!d.classList.contains('pillwrap'))d.remove()});
-  var box=document.createElement('div');box.className='uv-ind';box.style.paddingTop='4px';
-  box.innerHTML=fav.map(function(x,i){return '<div class="uv-wish-row"><img src="'+esc(x.img||'')+'" alt=""><div class="mid"><b>'+esc(x.category||'')+' · '+esc(x.code||'')+'</b><br>'+esc(x.name||'')+(x.size?'<br><small>'+esc(x.size)+'</small>':'')+'<br><b style="color:#fbbf24">'+inr(x.price)+'</b></div><div style="display:flex;flex-direction:column;gap:8px"><button type="button" data-wish-order="'+i+'">Order</button><button type="button" class="rm" data-wish-rm="'+i+'">Remove</button></div></div>'}).join('');
+ var main2=document.querySelector('main');
+ function renderWish(){
+  var fav=loadArr('uvGiftFavV1');
+  var pill=document.getElementById('wishCount');
+  if(pill)pill.textContent=fav.length+(fav.length===1?' item':' items');
+  Array.prototype.forEach.call(main2.querySelectorAll(':scope > div'),function(d){if(!d.classList.contains('v17backbar'))d.remove()});
+  if(!fav.length){
+   var em=document.createElement('div');em.className='empty';
+   em.innerHTML='<div class="heart">♡</div><h3>Your wishlist is empty</h3><p>Tap the heart on any gift to save it here.</p><p style="margin-top:20px"><a class="explore" href="gifts.html">Explore Photo Gifts ›</a></p>';
+   main2.appendChild(em);return;
+  }
+  var box=document.createElement('div');box.className='uv-wish-card';
+  box.innerHTML=fav.map(function(x,i){
+   var price=x.price||0,strike=x.strike||(price?(price<500?price+200:price+500):0);
+   var variant=[x.category,x.model,x.size].filter(Boolean).join(' · ');
+   return '<div class="uv-wish-row"><img src="'+esc(x.img||'')+'" alt="">'
+    +'<div class="mid"><div class="uv-wish-top"><p class="uv-wish-name">'+esc(x.name||x.code||'Gift')+'</p>'
+    +'<button type="button" class="uv-wish-heart" data-wish-rm="'+i+'" aria-label="Remove '+esc(x.name||'gift')+' from wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.3 4 9.6C4 6.8 6.1 5 8.4 5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2C17.9 5 20 6.8 20 9.6c0 5.7-8 10.9-8 10.9z"/></svg></button></div>'
+    +(x.code?'<span class="uv-wish-code">'+esc(x.code)+'</span>':'')
+    +(variant?'<p class="uv-wish-var">'+esc(variant)+'</p>':'')
+    +'<div class="uv-wish-foot"><span class="uv-wish-price">'+(price?inr(price):'On request')+'</span>'
+    +(strike&&price?'<span class="uv-wish-strike">'+inr(strike)+'</span>':'')
+    +'<button type="button" class="uv-wish-add" data-wish-add="'+i+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>Add to Cart</button></div>'
+    +'</div></div>';
+  }).join('');
   main2.appendChild(box);
   box.addEventListener('click',function(e){
-   var ob=e.target.closest('[data-wish-order]'),rb=e.target.closest('[data-wish-rm]'),a=loadArr('uvGiftFavV1');
-   if(ob){var x=a[+ob.getAttribute('data-wish-order')];var cart=loadArr('uvGiftCartV1');var ex=cart.filter(function(y){return y.code==x.code&&y.category==x.category&&(y.size||'')==(x.size||'')&&(y.model||'')==(x.model||'')})[0];if(ex)ex.qty=(ex.qty||1)+1;else cart.push(Object.assign({},x,{qty:1}));localStorage.setItem('uvGiftCartV1',JSON.stringify(cart));location.href='cart.html'}
-   if(rb){a.splice(+rb.getAttribute('data-wish-rm'),1);localStorage.setItem('uvGiftFavV1',JSON.stringify(a));location.reload()}
+   var ab=e.target.closest('[data-wish-add]'),rb=e.target.closest('[data-wish-rm]'),a=loadArr('uvGiftFavV1');
+   if(ab){
+    if(ab.classList.contains('added'))return;
+    var x=a[+ab.getAttribute('data-wish-add')];if(!x)return;
+    var cart=loadArr('uvGiftCartV1');
+    var ex=cart.filter(function(y){return y.code==x.code&&y.category==x.category&&(y.size||'')==(x.size||'')&&(y.model||'')==(x.model||'')})[0];
+    if(ex)ex.qty=(ex.qty||1)+1;else cart.push(Object.assign({},x,{qty:1}));
+    localStorage.setItem('uvGiftCartV1',JSON.stringify(cart));
+    ab.classList.add('added');ab.lastChild.textContent='Added ✓';
+    toast2((x.name||'Gift')+' added to cart ✓');return;
+   }
+   if(rb){
+    var rm=a.splice(+rb.getAttribute('data-wish-rm'),1)[0];
+    localStorage.setItem('uvGiftFavV1',JSON.stringify(a));
+    renderWish();toast2(((rm&&rm.name)||'Gift')+' removed from wishlist');
+   }
   });
  }
+ renderWish();
 }
 if(page=='order-confirmation.html'){
  var cart=loadArr('uvGiftCartV1');
