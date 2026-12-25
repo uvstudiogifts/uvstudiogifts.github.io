@@ -185,14 +185,7 @@ function showAddedPopup(c,g,v){
 function toast2(m){if(window.toast){toast(m);return}var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;background:#2a0640;color:#fde68a;border:1.5px solid #f59e0b;border-radius:999px;padding:12px 20px;font:700 15px Arial;box-shadow:0 10px 30px rgba(0,0,0,.5)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 var css=document.createElement('style');css.textContent=
 '.uv-ind{max-width:1180px;margin:0 auto;padding:14px 14px 110px;font-family:Arial,sans-serif;color:#fff;position:relative;z-index:2}'+
-'.uv-ind-bar{display:flex;align-items:center;gap:14px;margin:6px 0 16px}.uv-ind-back{width:56px;height:56px;flex:0 0 56px;border-radius:50%;border:1.5px solid #f59e0b;color:#fbbf24;background:#1e0433;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1;box-shadow:0 0 14px rgba(245,158,11,.45)}'+
-'.uv-ind-bar h2{font-family:Georgia,serif;font-size:clamp(24px,5vw,40px);margin:0}.uv-ind-bar p{color:#e9d5ff;margin:4px 0 0}'+
-'.uv-ind-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(min-width:760px){.uv-ind-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}@media(min-width:1080px){.uv-ind-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}'+
-'.uv-ind-card{display:flex;flex-direction:column;background:linear-gradient(180deg,#2a0640,#160328);border:1.5px solid rgba(245,158,11,.55);border-radius:20px;overflow:hidden;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.35)}'+
-'.uv-ind-card img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;background:#f3e8ff}.uv-ind-card .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}'+
 '.uv-ind-code{align-self:flex-start;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}'+
-'.uv-ind-card h3{font-size:16px;line-height:1.3;margin:0}.uv-ind-card .meta{color:#e9d5ff;font-size:13px;line-height:1.4}.uv-ind-price{margin-top:auto;font-size:19px;font-weight:800;color:#fbbf24}.uv-ind-price s{color:#c4b5fd;font-size:14px;margin-left:8px;font-weight:400}'+
-'.uv-ind-view{margin-top:8px;text-align:center;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;font-weight:800;border-radius:999px;padding:11px}'+
 '.uv-ind-detail{max-width:980px}.uv-ind-swipe{display:flex;overflow-x:auto!important;overflow-y:hidden;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;border:1.5px solid rgba(245,158,11,.6);background:#f3e8ff}.uv-ind-swipe::-webkit-scrollbar{display:none}'+
 '.uv-ind-swipe img{touch-action:pan-x pan-y;flex:0 0 100%;width:100%;aspect-ratio:3/4;object-fit:contain;scroll-snap-align:start;display:block}@media(min-width:760px){.uv-ind-swipe img{aspect-ratio:16/11;object-fit:contain}}'+
 '.uv-ind-dots{display:flex;justify-content:center;gap:7px;margin:12px}.uv-ind-dots i{width:8px;height:8px;border-radius:50%;background:#7e57a8}.uv-ind-dots i.on{background:#fbbf24;width:24px;border-radius:99px}'+
@@ -200,9 +193,6 @@ var css=document.createElement('style');css.textContent=
 '.uv-ind-box h3{font-family:Georgia,serif;font-size:clamp(24px,5vw,36px);margin:8px 0}.uv-ind-box label{display:block;font-size:12px;letter-spacing:.12em;color:#fde68a;font-weight:800;margin:14px 0 7px}'+
 '.uv-var-head{display:flex;align-items:baseline;gap:8px;margin:16px 0 9px;flex-wrap:wrap}.uv-var-head .k{font-size:16px;color:#fff}.uv-var-head .v{font-size:17px;font-weight:800;color:#fbbf24}'+'.uv-var-swipe{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px 2px 8px;margin:0 -2px}.uv-var-swipe::-webkit-scrollbar{display:none}'+'.uv-var-card{flex:0 0 43%;max-width:210px;scroll-snap-align:start;text-align:left;background:#fff;color:#1c1030;border:1.5px solid #c9b8e8;border-radius:16px;padding:13px 14px;cursor:pointer;font-family:Arial;box-shadow:0 6px 16px rgba(0,0,0,.25)}'+'.uv-var-card .t{display:block;font-size:17px;font-weight:800;line-height:1.25;min-height:42px}.uv-var-card .p{display:block;font-size:19px;font-weight:800;margin-top:6px}.uv-var-card .p s{color:#7a6a96;font-size:14px;font-weight:400;margin-left:7px}'+'.uv-var-card.on{border:2.5px solid #f59e0b;background:#fff7e0;box-shadow:0 0 0 2px rgba(245,158,11,.35),0 8px 20px rgba(0,0,0,.3)}'+'.uv-var-card:active{transform:scale(.98)}@media(min-width:760px){.uv-var-card{flex-basis:24%}}'+
 '.uv-ind-bigprice{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}.uv-ind-bigprice b{font-size:34px;color:#fbbf24}.uv-ind-bigprice s{color:#c4b5fd;font-size:19px}.uv-ind-bigprice span{color:#e9d5ff}'+
-'.uv-ind-card{position:relative}.uv-ind-cardlink{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}.uv-ind-imgwrap{position:relative}.uv-ind-save{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:3;box-shadow:none}.uv-ind-save svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.55))}.uv-ind-save.saved svg{fill:#ef4444;stroke:#ef4444}.uv-ind-save:active{transform:scale(.92)}'+
-'.uv-ind-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:11px}.uv-ind-orderbtn{width:100%;margin-top:18px;border:0;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;border-radius:999px;padding:16px 12px;font:800 17px Arial;cursor:pointer}.uv-ind-orderbtn:active{transform:scale(.98)}'+
-'.uv-ind-btns button{border:1.5px solid #f59e0b;background:#1e0433;color:#fde68a;border-radius:999px;padding:11px 4px;font:800 13px/1.25 Arial;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px}.uv-ind-btns button .ic{display:flex;line-height:1}.uv-ind-btns button .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.uv-ind-btns button.saved .ic{color:#ef4444}.uv-ind-btns button.saved .ic svg{fill:#ef4444;stroke:#ef4444}.uv-ind-btns button:active{transform:scale(.98)}'+
 '.uv-wish-card{margin-top:14px;padding:6px 16px;border-radius:32px 12px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 34px rgba(6,0,24,.35)}'+
 '.uv-wish-row{display:flex;gap:13px;padding:14px 0}.uv-wish-row+.uv-wish-row{border-top:1px solid rgba(255,255,255,.16)}.uv-wish-row img{width:82px;height:96px;flex:0 0 82px;object-fit:cover;border-radius:24px 10px;border:1px solid rgba(255,255,255,.45)}.uv-wish-row .mid{flex:1;min-width:0}.uv-wish-top{display:flex;align-items:flex-start;gap:8px}.uv-wish-name{margin:0;font-size:16px;font-weight:750;line-height:1.3}.uv-wish-heart{flex:0 0 auto;width:38px;height:38px;margin:-6px -6px 0 auto;display:grid;place-items:center;border:0;background:none;border-radius:16px 7px;cursor:pointer}.uv-wish-heart svg{width:22px;height:22px;fill:#ff2d95;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}.uv-wish-code{display:inline-block;margin-top:5px;padding:2px 8px;font-size:11.5px;font-weight:700;letter-spacing:.6px;border-radius:12px 5px;border:1px solid rgba(255,179,71,.65);color:#ffcf8a;background:rgba(255,150,60,.14)}.uv-wish-var{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.74);line-height:1.45}.uv-wish-foot{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}.uv-wish-price{font-size:19px;font-weight:850}.uv-wish-strike{font-size:14px;color:rgba(255,255,255,.55);text-decoration:line-through}.uv-wish-add{margin-left:auto;height:42px;padding:0 16px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;font-family:Arial,sans-serif;color:#fff;border-radius:22px 9px;border:1.5px solid rgba(255,255,255,.55);background:linear-gradient(120deg,#ff7a1a,#ff2d95 58%,#7c3aed);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(255,45,149,.3);cursor:pointer}.uv-wish-add svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.uv-wish-add.added{background:linear-gradient(140deg,rgba(46,204,113,.9),rgba(20,160,90,.7))}'+
 '.uv-media-tabs{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}'+
@@ -429,24 +419,18 @@ function shareGift(c,g,v){
 var page=location.pathname.split('/').pop();
 if(page=='gift-detail.html'){
  var q=new URLSearchParams(location.search),cat=bySlug[q.get('cat')];
- if(cat){
-  var main=document.querySelector('main');if(main)main.style.display='none';
-  var old=document.getElementById('detailView');if(old)old.remove();
-  var host=document.createElement('div');host.className='uv-ind';host.id='uvIndividual';
-  var ft=document.querySelector('footer');if(ft)ft.parentNode.insertBefore(host,ft);else document.body.appendChild(host);
   var giftId=q.get('gift'),code=q.get('code'),gift=null,variantIndex=0;
-  if(giftId)gift=cat.gifts.filter(function(g){return g.id==giftId})[0];
-  if(!gift&&code){var hit=(codeMap[code.toUpperCase()]||[]).filter(function(x){return x.cat.slug==cat.slug})[0];if(hit){gift=hit.gift;variantIndex=hit.index}}
+  if(cat&&giftId)gift=cat.gifts.filter(function(g){return g.id==giftId})[0];
+  if(!gift&&code){var hit=(codeMap[code.toUpperCase()]||[])[0];if(hit){if(!cat||hit.cat.slug!=cat.slug){location.replace(detailHref(hit.cat,hit.gift,code));return}gift=hit.gift;variantIndex=hit.index}}
   if(gift&&code){var vi=gift.variants.findIndex(function(v){return v.code.toUpperCase()==code.toUpperCase()});if(vi>=0)variantIndex=vi}
-  if(!gift){
-   document.title=cat.name+' — Individual Gifts | UV Studio & Gifts';
-   host.innerHTML='<div class="uv-ind-bar"><a class="uv-ind-back" href="gifts.html" aria-label="Back">‹</a><div><h2>'+esc(cat.name)+'</h2><p>'+cat.gifts.length+' individual gifts · tap a gift to view details</p></div></div>'
-   +'<div class="uv-ind-grid">'+cat.gifts.map(function(g){
-     var prices=g.variants.map(function(v){return v.price}),min=Math.min.apply(null,prices),v0=g.variants[prices.indexOf(min)];
-     var codes=g.variants.map(function(v){return v.code}).filter(function(x,i,a){return a.indexOf(x)==i});
-     var saved=isGiftSaved(cat,g);return '<div class="uv-ind-card"><a class="uv-ind-cardlink" href="'+detailHref(cat,g)+'"><span class="uv-ind-imgwrap"><img loading="lazy" src="'+esc(g.images[0])+'" alt="'+esc(g.name)+'"></span><div class="bd"><span class="uv-ind-code">'+esc(codes.length>1?codes[0]+' – '+codes[codes.length-1]:codes[0])+'</span><h3>'+esc(g.name)+'</h3><div class="meta">'+(g.variants.length>1?g.variants.length+' '+(g.dropdown||'options').toLowerCase()+' options':'')+(v0.size?'<br>'+esc(v0.size):'')+'</div><div class="uv-ind-price">'+(prices.length>1&&Math.max.apply(null,prices)!=min?'From ':'')+inr(min)+'<s>'+inr(v0.strike)+'</s></div><span class="uv-ind-view">View Details</span></div></a><button type="button" class="uv-ind-save'+(saved?' saved':'')+'" data-save-gift="'+esc(g.id)+'" aria-label="'+(saved?'Remove from Wishlist':'Save to Wishlist')+'" title="'+(saved?'Saved':'Save')+'">'+HEART_SVG+'</button></div>'}).join('')+'</div>';
-   host.querySelectorAll('[data-save-gift]').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var g=cat.gifts.filter(function(x){return x.id==btn.getAttribute('data-save-gift')})[0];if(!g)return;var pr=g.variants.map(function(v){return v.price});var v0=g.variants[pr.indexOf(Math.min.apply(null,pr))];var nowSaved=toggleGiftSaved(cat,g,v0);btn.classList.toggle('saved',nowSaved);btn.setAttribute('aria-label',nowSaved?'Remove from Wishlist':'Save to Wishlist');toast2(nowSaved?'Saved to Wishlist':'Removed from Wishlist')})});
+  if(!cat||!gift){
+   /* Old gift-list link (gift-detail.html?cat=... with no gift) and invalid
+      links go to the All Categories page for that category. */
+   location.replace(cat?('gifts.html?cat='+encodeURIComponent(cat.slug)):'gifts.html');
   }else{
+   var main=document.querySelector('main');if(main)main.style.display='none';
+   var host=document.createElement('div');host.className='uv-ind';host.id='uvIndividual';
+   var ft=document.querySelector('footer');if(ft)ft.parentNode.insertBefore(host,ft);else document.body.appendChild(host);
    document.title=gift.name+' | '+cat.name+' | UV Studio & Gifts';
    host.classList.add('uv-ind-detail');document.body.classList.add('uv-detail-v2');
    var giftVideos=GIFT_VIDEOS[gift.id]||[];
@@ -690,7 +674,6 @@ if(page=='gift-detail.html'){
    document.getElementById('uvIndShare').onclick=function(){shareGift(cat,gift,cur())};
    document.getElementById('uvIndOrder').onclick=function(){storeItem('uvGiftCartV1',cat,gift,cur(),swipeExtra());location.href='cart.html'};
   }
- }
 }
 if(page=='frames.html'){
  window.UVAddFrameToCart=function(name,price){
@@ -1250,58 +1233,6 @@ if(page=='order-receipt.html'){
  });
 })();
 window.UV_INDIVIDUAL_READY=true;
-})();
-
-// Scroll restore (2026-12-20, Karthik correction): category list-la keezha
-// scroll panni oru gift open pannitu back vandha, list top-ku pogama
-// click panna gift position-ke thirumba poganum.
-(function(){
- var KEY='uvListScrollV1';
- function load(){try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}}
- function save(v){try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
- function clear(){try{sessionStorage.removeItem(KEY)}catch(e){}}
- var page=location.pathname.split('/').pop();
- if(page!='gift-detail.html'){clear();return}
- var q=new URLSearchParams(location.search),cat=q.get('cat'),gift=q.get('gift');
- if(!cat||gift)return; // detail page: pending apdiye irukatum
- // List page: card click-la position save
- document.querySelectorAll('.uv-ind-cardlink').forEach(function(a){
-  a.addEventListener('click',function(){
-   var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){return}
-   save({cat:cat,gift:u.searchParams.get('gift')||'',code:u.searchParams.get('code')||'',y:Math.round(window.scrollY||window.pageYOffset||0),ts:Date.now(),pending:true});
-  },true);
- });
- // Back vandha restore (site back + browser/phone back rendu-me list reload dhaan)
- var st=load();
- if(!st||!st.pending||st.cat!==cat||Date.now()-(st.ts||0)>30*60*1000){if(st&&!st.pending)clear();return}
- clear(); // one-time restore; fresh category open top-la dhaan start aaganum
- var card=null;
- document.querySelectorAll('.uv-ind-cardlink').forEach(function(a){
-  try{var u=new URL(a.getAttribute('href'),location.href);if(u.searchParams.get('gift')===st.gift)card=a.closest('.uv-ind-card')||a}catch(e){}
- });
- function restore(){
-  var target=(typeof st.y=='number')?st.y:0;
-  if(card){var top=card.getBoundingClientRect().top+(window.scrollY||0);target=Math.max(0,Math.min(target,top-70));if(Math.abs(target-(top-70))>window.innerHeight)target=Math.max(0,top-70)}
-  window.scrollTo(0,target);
- }
- if('scrollRestoration' in history)history.scrollRestoration='manual';
- // Flick fix (2026-12-20): restore once; user scroll panna start pannita
- // pending timers cancel — illana timers thirumba adhe gift-ku izhukum.
- var cancelled=false,timers=[];
- function cancelRestore(){cancelled=true;timers.forEach(clearTimeout);timers=[]}
- ['touchstart','wheel','pointerdown','keydown'].forEach(function(ev){
-  window.addEventListener(ev,cancelRestore,{passive:true,once:true});
- });
- restore();
- requestAnimationFrame(function(){if(!cancelled)restore()});
- timers.push(setTimeout(function(){if(!cancelled)restore()},120));
- timers.push(setTimeout(function(){cancelRestore()},600));
- if(card){
-  card.style.transition='box-shadow .3s ease, outline-color .3s ease';
-  card.style.outline='3px solid #fbbf24';card.style.outlineOffset='2px';
-  card.style.boxShadow='0 0 0 3px rgba(251,191,36,.55),0 12px 28px rgba(0,0,0,.35)';
-  setTimeout(function(){card.style.outline='';card.style.outlineOffset='';card.style.boxShadow=''},2600);
- }
 })();
 
 // Category scroll restore v2 (2026-12-20, Karthik correction): category

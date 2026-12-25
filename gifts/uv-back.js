@@ -42,22 +42,13 @@
     var href=defHref,text=defTitle,show=true,ctx=null;
     if(page==='index.html'){
       var occ=new URLSearchParams(location.search).get('occ');
-      var dv=document.getElementById('detailView');
       if(occ){href='index.html';text='Gift Store';}
-      else if(dv&&(dv.classList.contains('on')||visible(dv))&&dv.querySelector('.backbtn')){
-        ctx=dv.querySelector('.backbtn');text='Gift Detail';}
       else show=false; /* home itself: no back, as before */
     }
     var tool=toolOpen();
     if(tool){ctx=tool;text='Free Zone';}
     var inner=innerOpen();
     if(inner&&inner.back){ctx=inner.back;text=inner.title;}
-    if(page==='gift-detail.html'){
-      var ind=document.querySelector('.uv-ind-back');
-      if(ind)href=ind.getAttribute('href')||href;
-      var h2=document.querySelector('.uv-ind-bar h2');
-      if(h2&&h2.textContent.trim())text=h2.textContent.trim();
-    }
     if(show&&window.innerWidth<1024&&popupOpen())show=false; /* popup open: float back hides, close stays clear */
     var disp=show?'flex':'none';
     if(bar.style.display!==disp)bar.style.display=disp;

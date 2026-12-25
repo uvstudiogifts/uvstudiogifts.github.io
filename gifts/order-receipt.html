@@ -59,14 +59,7 @@ nav a{flex:1;text-align:center;padding:11px 0 13px;font-family:Arial,sans-serif;
 nav a.on{color:#fbbf24}nav b{display:block;font-size:19px;margin-bottom:2px}
 #toast{z-index:80;position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:#2a0640;border:1.5px solid #f59e0b;color:#fde68a;padding:12px 22px;border-radius:999px;font-family:Arial,sans-serif;font-size:14px;opacity:0;transition:.3s;z-index:20;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%)}
-
-#detailView{display:none}
-#detailView.on{display:block;animation:fade .4s}
-.detailbar{display:flex;align-items:center;gap:12px;padding:14px 16px 4px}
 .backbtn{width:44px;height:44px;flex:0 0 44px;border:1.5px solid #a855f7;border-radius:12px;display:grid;place-items:center;color:#fbbf24;font-size:24px;background:rgba(88,28,135,.35);box-shadow:0 0 14px rgba(217,70,239,.45);cursor:pointer}
-.detailbar h2{font-size:24px;font-weight:600}
-.detailbar p{font-family:Arial,sans-serif;font-size:12.5px;color:#e9d5ff;margin-top:2px}
-#detailView .code{margin-top:14px;padding-top:6px}
 
 /* v6: static menus, logo, category swipe */
 header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,#2a0640,#17032b);border-bottom:1.5px solid rgba(245,158,11,.55);box-shadow:0 8px 22px rgba(0,0,0,.55);padding:10px 14px}
@@ -108,7 +101,7 @@ nav a{font-size:11.5px}
  .iconbtn{width:54px;height:54px}
  #topMenu{top:104px;width:min(560px,92vw);border:1.5px solid rgba(245,158,11,.65);border-radius:0 0 22px 22px}
  .sheet .box{width:min(600px,94vw);border-radius:22px 22px 0 0}
- main,#detailView{max-width:1280px;margin:0 auto;padding:0 32px}
+ main{max-width:1280px;margin:0 auto;padding:0 32px}
  .slider{margin:28px 0 0;border-radius:28px}
  .slide{min-height:430px;padding:64px 0 64px 64px}
  .slide h2{font-size:46px}.slide h2 em{font-size:62px}
@@ -134,22 +127,12 @@ nav a{font-size:11.5px}
  footer .info{font-size:16px}
  nav{max-width:1280px;border-left:1.5px solid rgba(245,158,11,.6);border-right:1.5px solid rgba(245,158,11,.6);border-radius:22px 22px 0 0}
  nav a{font-size:15px;padding:15px 0 17px}nav b{font-size:23px}
- .detailbar{padding:28px 0 10px}.detailbar h2{font-size:34px}.detailbar p{font-size:15px}
- #detailView .code{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,.75fr);column-gap:36px;align-items:start;border-radius:28px;padding:30px 36px 42px;margin:18px 0 120px}
- #detailView .code h3{grid-column:1/-1;font-size:38px}
- #detailView .code p.sub{grid-column:1/-1;font-size:16px;margin-bottom:24px}
- #detailView .code img.page{border-radius:20px}
- #detailView .codebox{position:sticky;top:130px;padding:8px 0 0}
- #detailView select{font-size:18px;padding:17px}
- #detailView .price b{font-size:42px}
- #detailView .btns{flex-direction:column}
- #detailView .btns button{padding:17px;font-size:16px}
  #cats{scroll-margin-top:120px}
 }
 
 /* v9: WhatsApp chat-style doodle wallpaper — small line icons tiled all over, static, behind content */
 #bgFx{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22384%22%20height%3D%22384%22%20viewBox%3D%220%200%20384%20384%22%3E%3Cg%20transform%3D%22translate%285%204%29%20rotate%28-12%2032%2032%29%20scale%280.64%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2026h44v30H10z%22%2F%3E%3Cpath%20d%3D%22M7%2018h50v8H7z%22%2F%3E%3Cpath%20d%3D%22M32%2018v38%22%2F%3E%3Cpath%20d%3D%22M32%2018c-8%200-13-3-13-8%200-4%204-6%207-4%204%202%206%207%206%2012zm0%200c8%200%2013-3%2013-8%200-4-4-6-7-4-4%202-6%207-6%2012z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2874%203%29%20rotate%2816%2032%2032%29%20scale%280.62%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206l7%2017%2018%202-13%2012%204%2018-16-10-16%2010%204-18L7%2025l18-2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28132%203%29%20rotate%28-1%2032%2032%29%20scale%280.60%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2242%22%20r%3D%2215%22%2F%3E%3Cpath%20d%3D%22M22%2022l6-12h8l6%2012-10%208z%22%2F%3E%3Cpath%20d%3D%22M22%2022h20M28%2010l4%2012%204-12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28195%206%29%20rotate%28-9%2032%2032%29%20scale%280.67%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%2248%22%20height%3D%2240%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2217%22%20width%3D%2234%22%20height%3D%2226%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M15%2043l11-12%208%208%206-5%209%209%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2224%22%20r%3D%223.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28267%208%29%20rotate%28-13%2032%2032%29%20scale%280.62%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206a17%2019%200%201%201%200%2038%2017%2019%200%200%201%200-38z%22%2F%3E%3Cpath%20d%3D%22M29%2044h6l-3%205z%22%2F%3E%3Cpath%20d%3D%22M32%2049c-4%204%204%206%200%2010%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28328%206%29%20rotate%28-14%2032%2032%29%20scale%280.70%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%204l5%2020%2020%208-20%208-5%2020-5-20-20-8%2020-8z%22%2F%3E%3Cpath%20d%3D%22M52%2044l2%207%207%203-7%203-2%207-2-7-7-3%207-3z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%288%2067%29%20rotate%28-9%2032%2032%29%20scale%280.60%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%2252%22%20height%3D%2236%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M22%2018l4-7h12l4%207%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2225%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2872%2072%29%20rotate%28-10%2032%2032%29%20scale%280.64%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2056h44M14%2056V36h36v20%22%2F%3E%3Cpath%20d%3D%22M14%2044c5%204%209-3%2014%200s9-3%2014%200%206%202%208%200%22%2F%3E%3Cpath%20d%3D%22M32%2036v-8%22%2F%3E%3Cpath%20d%3D%22M32%2020c3-4%203-7%200-10-3%203-3%206%200%2010z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28136%2072%29%20rotate%28-12%2032%2032%29%20scale%280.59%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2224%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2227%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2227%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M20%2039c4%206%2020%206%2024%200%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28200%2072%29%20rotate%2811%2032%2032%29%20scale%280.61%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2016h34v34a6%206%200%200%201-6%206H18a6%206%200%200%201-6-6z%22%2F%3E%3Cpath%20d%3D%22M46%2024h4a8%208%200%200%201%200%2016h-4%22%2F%3E%3Cpath%20d%3D%22M29%2040c-6-5-9-8-9-12a5%205%200%200%201%209-3%205%205%200%200%201%209%203c0%204-3%207-9%2012z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28266%2071%29%20rotate%287%2032%2032%29%20scale%280.69%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M32%2012a7%209%200%200%201%200%2014%207%209%200%200%201%200-14zM32%2052a7%209%200%200%201%200-14%207%209%200%200%201%200%2014zM12%2032a9%207%200%200%201%2014%200%209%207%200%200%201-14%200zM52%2032a9%207%200%200%201-14%200%209%207%200%200%201%2014%200z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28325%2074%29%20rotate%28-1%2032%2032%29%20scale%280.65%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2026h44v30H10z%22%2F%3E%3Cpath%20d%3D%22M7%2018h50v8H7z%22%2F%3E%3Cpath%20d%3D%22M32%2018v38%22%2F%3E%3Cpath%20d%3D%22M32%2018c-8%200-13-3-13-8%200-4%204-6%207-4%204%202%206%207%206%2012zm0%200c8%200%2013-3%2013-8%200-4-4-6-7-4-4%202-6%207-6%2012z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%283%20133%29%20rotate%285%2032%2032%29%20scale%280.61%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206a17%2019%200%201%201%200%2038%2017%2019%200%200%201%200-38z%22%2F%3E%3Cpath%20d%3D%22M29%2044h6l-3%205z%22%2F%3E%3Cpath%20d%3D%22M32%2049c-4%204%204%206%200%2010%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2873%20133%29%20rotate%28-9%2032%2032%29%20scale%280.70%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%204l5%2020%2020%208-20%208-5%2020-5-20-20-8%2020-8z%22%2F%3E%3Cpath%20d%3D%22M52%2044l2%207%207%203-7%203-2%207-2-7-7-3%207-3z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28135%20132%29%20rotate%2815%2032%2032%29%20scale%280.58%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2054C14%2040%208%2030%208%2020a12%2012%200%200%201%2024-4%2012%2012%200%200%201%2024%204c0%2010-6%2020-24%2034z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28198%20140%29%20rotate%284%2032%2032%29%20scale%280.53%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2050%20L34%2030%20L44%2040%20L24%2056%20Z%22%2F%3E%3Cpath%20d%3D%22M34%2030l4-12M40%2034l10-8M44%2040l12-2M38%2028l-2-11M46%2036l9-11%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2214%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2226%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28261%20134%29%20rotate%2813%2032%2032%29%20scale%280.61%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2032C20%2018%208%2016%208%2026c0%209%2012%2010%2024%206zm0%200c12-14%2024-16%2024-6%200%209-12%2010-24%206z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M28%2036l-6%2016%208-4M36%2036l6%2016-8-4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28323%20131%29%20rotate%28-12%2032%2032%29%20scale%280.57%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%2252%22%20height%3D%2236%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M22%2018l4-7h12l4%207%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2225%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%283%20201%29%20rotate%2812%2032%2032%29%20scale%280.64%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M32%2012a7%209%200%200%201%200%2014%207%209%200%200%201%200-14zM32%2052a7%209%200%200%201%200-14%207%209%200%200%201%200%2014zM12%2032a9%207%200%200%201%2014%200%209%207%200%200%201-14%200zM52%2032a9%207%200%200%201-14%200%209%207%200%200%201%2014%200z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2869%20198%29%20rotate%28-15%2032%2032%29%20scale%280.64%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2026h44v30H10z%22%2F%3E%3Cpath%20d%3D%22M7%2018h50v8H7z%22%2F%3E%3Cpath%20d%3D%22M32%2018v38%22%2F%3E%3Cpath%20d%3D%22M32%2018c-8%200-13-3-13-8%200-4%204-6%207-4%204%202%206%207%206%2012zm0%200c8%200%2013-3%2013-8%200-4-4-6-7-4-4%202-6%207-6%2012z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28139%20198%29%20rotate%2815%2032%2032%29%20scale%280.63%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206l7%2017%2018%202-13%2012%204%2018-16-10-16%2010%204-18L7%2025l18-2z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28195%20202%29%20rotate%28-1%2032%2032%29%20scale%280.54%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2242%22%20r%3D%2215%22%2F%3E%3Cpath%20d%3D%22M22%2022l6-12h8l6%2012-10%208z%22%2F%3E%3Cpath%20d%3D%22M22%2022h20M28%2010l4%2012%204-12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28262%20203%29%20rotate%28-6%2032%2032%29%20scale%280.61%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%2248%22%20height%3D%2240%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2217%22%20width%3D%2234%22%20height%3D%2226%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M15%2043l11-12%208%208%206-5%209%209%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2224%22%20r%3D%223.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28326%20199%29%20rotate%2811%2032%2032%29%20scale%280.68%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206a17%2019%200%201%201%200%2038%2017%2019%200%200%201%200-38z%22%2F%3E%3Cpath%20d%3D%22M29%2044h6l-3%205z%22%2F%3E%3Cpath%20d%3D%22M32%2049c-4%204%204%206%200%2010%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2811%20261%29%20rotate%286%2032%2032%29%20scale%280.59%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2032C20%2018%208%2016%208%2026c0%209%2012%2010%2024%206zm0%200c12-14%2024-16%2024-6%200%209-12%2010-24%206z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M28%2036l-6%2016%208-4M36%2036l6%2016-8-4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2873%20262%29%20rotate%28-11%2032%2032%29%20scale%280.56%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%2218%22%20width%3D%2252%22%20height%3D%2236%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M22%2018l4-7h12l4%207%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2236%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2225%22%20r%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28132%20260%29%20rotate%2815%2032%2032%29%20scale%280.56%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2056h44M14%2056V36h36v20%22%2F%3E%3Cpath%20d%3D%22M14%2044c5%204%209-3%2014%200s9-3%2014%200%206%202%208%200%22%2F%3E%3Cpath%20d%3D%22M32%2036v-8%22%2F%3E%3Cpath%20d%3D%22M32%2020c3-4%203-7%200-10-3%203-3%206%200%2010z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28202%20260%29%20rotate%28-7%2032%2032%29%20scale%280.57%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2224%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2227%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2227%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M20%2039c4%206%2020%206%2024%200%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28262%20262%29%20rotate%28-8%2032%2032%29%20scale%280.62%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2016h34v34a6%206%200%200%201-6%206H18a6%206%200%200%201-6-6z%22%2F%3E%3Cpath%20d%3D%22M46%2024h4a8%208%200%200%201%200%2016h-4%22%2F%3E%3Cpath%20d%3D%22M29%2040c-6-5-9-8-9-12a5%205%200%200%201%209-3%205%205%200%200%201%209%203c0%204-3%207-9%2012z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28329%20263%29%20rotate%28-13%2032%2032%29%20scale%280.63%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M32%2012a7%209%200%200%201%200%2014%207%209%200%200%201%200-14zM32%2052a7%209%200%200%201%200-14%207%209%200%200%201%200%2014zM12%2032a9%207%200%200%201%2014%200%209%207%200%200%201-14%200zM52%2032a9%207%200%200%201-14%200%209%207%200%200%201%2014%200z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%287%20331%29%20rotate%289%2032%2032%29%20scale%280.69%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%2248%22%20height%3D%2240%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2217%22%20width%3D%2234%22%20height%3D%2226%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M15%2043l11-12%208%208%206-5%209%209%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2224%22%20r%3D%223.2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2870%20326%29%20rotate%289%2032%2032%29%20scale%280.61%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%206a17%2019%200%201%201%200%2038%2017%2019%200%200%201%200-38z%22%2F%3E%3Cpath%20d%3D%22M29%2044h6l-3%205z%22%2F%3E%3Cpath%20d%3D%22M32%2049c-4%204%204%206%200%2010%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28131%20323%29%20rotate%28-6%2032%2032%29%20scale%280.56%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%204l5%2020%2020%208-20%208-5%2020-5-20-20-8%2020-8z%22%2F%3E%3Cpath%20d%3D%22M52%2044l2%207%207%203-7%203-2%207-2-7-7-3%207-3z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28195%20328%29%20rotate%28-7%2032%2032%29%20scale%280.54%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2054C14%2040%208%2030%208%2020a12%2012%200%200%201%2024-4%2012%2012%200%200%201%2024%204c0%2010-6%2020-24%2034z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28263%20331%29%20rotate%28-12%2032%2032%29%20scale%280.63%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5c86b%22%20stroke-opacity%3D%220.20%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2050%20L34%2030%20L44%2040%20L24%2056%20Z%22%2F%3E%3Cpath%20d%3D%22M34%2030l4-12M40%2034l10-8M44%2040l12-2M38%2028l-2-11M46%2036l9-11%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2214%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2226%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2212%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28331%20328%29%20rotate%280%2032%2032%29%20scale%280.55%29%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2032C20%2018%208%2016%208%2026c0%209%2012%2010%2024%206zm0%200c12-14%2024-16%2024-6%200%209-12%2010-24%206z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M28%2036l-6%2016%208-4M36%2036l6%2016-8-4%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22300%22%20y%3D%2240%22%20transform%3D%22rotate%28-8%20300%2040%29%22%20font-family%3D%22Georgia%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2215%22%20letter-spacing%3D%222%22%20fill%3D%22%23f5c86b%22%20fill-opacity%3D%220.20%22%3EUV%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22210%22%20transform%3D%22rotate%286%2024%20210%29%22%20font-family%3D%22Georgia%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2213%22%20letter-spacing%3D%222%22%20fill%3D%22%23f5c86b%22%20fill-opacity%3D%220.20%22%3ESurprise%21%3C%2Ftext%3E%3Ctext%20x%3D%22210%22%20y%3D%22356%22%20transform%3D%22rotate%28-5%20210%20356%29%22%20font-family%3D%22Georgia%2Cserif%22%20font-style%3D%22italic%22%20font-size%3D%2211%22%20letter-spacing%3D%222%22%20fill%3D%22%23f5c86b%22%20fill-opacity%3D%220.20%22%3EUV%20GIFTS%3C%2Ftext%3E%3C%2Fsvg%3E");background-size:384px 384px;background-repeat:repeat}
-main,#detailView,footer{position:relative;z-index:1}
+main,footer{position:relative;z-index:1}
 
 /* all-pages shared additions, same v9 theme */
 main{position:relative;z-index:1;padding-bottom:110px}
@@ -290,7 +273,7 @@ header{gap:8px}
 .hicons .iconbtn{width:42px;height:42px;font-size:19px;text-decoration:none}
 @media(max-width:480px){header{padding:8px 8px}.hicons{gap:5px}.hicons .iconbtn,header>.iconbtn{width:38px;height:38px;font-size:17px;border-radius:10px}.brandlogo img{height:44px}}
 .v17backbar{display:flex;align-items:center;gap:12px;padding:14px 16px 6px;max-width:1100px;margin:0 auto;width:100%;box-sizing:border-box}
-.v17backbar .backbtn,.detailbar .backbtn{width:56px;height:56px;flex:0 0 56px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:32px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none;position:relative;z-index:5}
+.v17backbar .backbtn{width:56px;height:56px;flex:0 0 56px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:32px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none;position:relative;z-index:5}
 .v17backbar b{font-family:Georgia,serif;font-size:20px;color:#fff}
 .v17close{margin-left:auto;padding:11px 18px;border-radius:999px;border:1.5px solid #f59e0b;background:linear-gradient(180deg,#3b0764,#20043a);color:#fde68a;font-weight:800;font-family:Arial,sans-serif;cursor:pointer}
 .addproduct{display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:11px;padding:15px;border-radius:999px;border:1.5px solid #f59e0b;background:linear-gradient(135deg,#7e22ce,#4c1d95);color:#fff;font-weight:800;font-size:16px;font-family:Arial,sans-serif;cursor:pointer;box-shadow:0 0 16px rgba(168,85,247,.5);text-decoration:none}
@@ -325,64 +308,8 @@ header{gap:8px}
 #priceBox{min-height:44px;flex-wrap:wrap}
 .btns{flex-wrap:wrap}
 .btns button{flex:1 1 140px}
-</style><style>.uv-line-ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.iconbtn .uv-line-ic{width:21px;height:21px}#topMenu a b{display:grid;place-items:center}#topMenu .uv-line-ic{width:23px;height:23px}</style><style id="uv-light-css">
-/* UV Light Mode v13 — toggle in top menu under Photography */
-html.uv-light{color-scheme:light}
-html.uv-light body{background:radial-gradient(ellipse at 50% -10%,#ede9fe,#faf5ff 55%)!important;color:#2a0640!important}
-html.uv-light #bgFx{opacity:.28}
-html.uv-light header{background:linear-gradient(180deg,#ffffff,#f3e8ff)!important;border-bottom:1.5px solid rgba(245,158,11,.65)!important;box-shadow:0 8px 22px rgba(88,28,135,.16)!important}
-html.uv-light .iconbtn{background:#fff!important;border-color:#d8b4fe!important}
-html.uv-light #topMenu{background:rgba(255,255,255,.98)!important;box-shadow:0 18px 30px rgba(88,28,135,.22)!important}
-html.uv-light #topMenu a{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important;border-color:rgba(168,85,247,.45)!important}
-html.uv-light #topMenu a small{color:#7e22ce!important}
-html.uv-light #topMenu a i{color:#b45309!important}
-html.uv-light nav{background:rgba(255,255,255,.97)!important;box-shadow:0 -8px 24px rgba(88,28,135,.14)}
-html.uv-light nav a{color:#6b21a8!important}
-html.uv-light nav a.on{color:#b45309!important}
-html.uv-light footer{background:radial-gradient(ellipse at 20% 100%,#ede9fe,#faf5ff 75%)!important;color:#2a0640!important}
-html.uv-light .zone,html.uv-light .cat,html.uv-light .occ a,html.uv-light .pill,html.uv-light .more,html.uv-light .ghost,html.uv-light .uv-back{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important;box-shadow:0 10px 24px rgba(88,28,135,.14)!important}
-html.uv-light .slider{background:linear-gradient(100deg,#ede9fe,#ffffff)!important;box-shadow:0 0 24px rgba(217,70,239,.25),0 0 8px rgba(245,158,11,.4)!important}
-html.uv-light .sheet .box,html.uv-light #helpSheet .box,html.uv-light .uv-search-box{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important}
-html.uv-light .sheet .act,html.uv-light .uv-results a,html.uv-light .uv-search-row{background:#faf5ff!important;color:#6b21a8!important}
-html.uv-light .sheet .x{background:#fff!important;color:#b45309!important}
-html.uv-light .uv-search-row input{color:#2a0640!important}
-html.uv-light select,html.uv-light .sel-wrap select,html.uv-light .field input,html.uv-light .field textarea,html.uv-light input,html.uv-light textarea{background:#ffffff!important;color:#2a0640!important;border-color:#d8b4fe!important}
-html.uv-light .btns button,html.uv-light .qty button{background:#faf5ff!important;color:#6b21a8!important}
-html.uv-light #toast{background:#ffffff!important;color:#6b21a8!important;box-shadow:0 10px 30px rgba(88,28,135,.25)!important}
-html.uv-light .catwrap:after{background:linear-gradient(90deg,transparent,#faf5ff)!important}
-html.uv-light .thumb{background:radial-gradient(circle at 50% 35%,#ede9fe,#ffffff)!important;color:#b45309!important}
-html.uv-light .success{background:radial-gradient(circle,#ede9fe,#ffffff)!important}
-html.uv-light .uv-ind{color:#2a0640!important}
-html.uv-light .uv-ind-bar p,html.uv-light .uv-ind-card .meta,html.uv-light .uv-ind-note{color:#6b21a8!important}
-html.uv-light .uv-ind-card{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important;box-shadow:0 12px 28px rgba(88,28,135,.16)!important}
-html.uv-light .uv-ind-back{background:#ffffff!important;color:#b45309!important}
-html.uv-light .uv-ind-price,html.uv-light .uv-ind-bigprice{color:#b45309!important}
-html.uv-light .uv-ind-price s{color:#a78bfa!important}
-html.uv-light .uv-ind-box{background:#ffffff!important;color:#2a0640!important}
-html.uv-light .uv-ben b,html.uv-light .grevhead .grate span,html.uv-light .ghead b{color:#2a0640!important}
-html.uv-light h1,html.uv-light h2,html.uv-light h3,html.uv-light h4{color:#2a0640}
-html.uv-light p,html.uv-light li,html.uv-light label{color:#4c1d95}
-html.uv-light .uv-theme-state{color:#b45309!important;font-weight:800}
+</style><style>.uv-line-ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.iconbtn .uv-line-ic{width:21px;height:21px}#topMenu a b{display:grid;place-items:center}#topMenu .uv-line-ic{width:23px;height:23px}</style>
 
-html.uv-light header>a[href] img,html.uv-light header img[alt="UV Studio and Gifts"]{background:linear-gradient(180deg,#3b0764,#1e0433);border-radius:14px;padding:4px 10px;box-shadow:0 6px 18px rgba(88,28,135,.35)}
-html.uv-light .slider h1,html.uv-light .slider h2,html.uv-light .slider h3,html.uv-light .slider p,html.uv-light .hv-cap h2,html.uv-light .hv-cap p{color:#ffffff!important;text-shadow:0 2px 10px rgba(0,0,0,.75)}
-html.uv-light .slider em{color:#fbbf24!important}
-html.uv-light .txt h1,html.uv-light .txt h2,html.uv-light .txt h3,html.uv-light .txt p{color:#ffffff!important;text-shadow:0 2px 10px rgba(0,0,0,.75)}
-html.uv-light .txt em{color:#fbbf24!important}
-
-/* v14: light-mode top menu icons purple (was yellow) */
-html.uv-light header .iconbtn{color:#7e22ce!important}
-html.uv-light header .iconbtn svg{stroke:#7e22ce!important}
-html.uv-light #topMenu a svg{stroke:#7e22ce!important}
-html.uv-light #topMenu a i{color:#7e22ce!important}
-html.uv-light .uv-theme-state{color:#7e22ce!important}
-</style>
-<script>/* UV theme v13 */
-try{if(localStorage.getItem('uvGiftTheme')==='light')document.documentElement.classList.add('uv-light')}catch(e){}
-function uvSyncThemeLabel(){var on=document.documentElement.classList.contains('uv-light');var t=document.getElementById('uvThemeTitle'),s=document.getElementById('uvThemeState'),i=document.getElementById('uvThemeIcon');if(t)t.textContent=on?'Dark Mode':'Light Mode';if(s)s.textContent=on?'Tap for dark theme':'Tap for light theme';if(i)i.textContent=on?'\u263E':'\u2600';var a=document.getElementById('uvThemeToggle');if(a)a.setAttribute('aria-pressed',on?'true':'false')}
-function uvToggleTheme(e){if(e)e.preventDefault();var on=document.documentElement.classList.toggle('uv-light');try{localStorage.setItem('uvGiftTheme',on?'light':'dark')}catch(err){}uvSyncThemeLabel();return false}
-document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
-</script>
 <style id="uvReceiptDesignCss">
 #receiptCard.uvrc{position:relative;max-width:500px;margin:0 auto;background:#fff;color:#111;border:1.5px solid #7e22ce;border-radius:14px;overflow:hidden;padding:12px 14px 0;box-shadow:0 18px 45px rgba(0,0,0,.45);font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;text-align:left}
 #receiptCard.uvrc:before,#receiptCard.uvrc:after{content:none!important}
@@ -449,22 +376,8 @@ document.addEventListener('DOMContentLoaded',uvSyncThemeLabel);
 .uvrc-wave{width:calc(100% + 22px);margin-left:-11px;margin-right:-11px;height:26px}
 }
 </style>
-<style id="uv-light-fix-v2">
-/* Light theme fix v2: white/pale text on light background -> deep purple; dark cards/buttons keep white */
-html.uv-light .sec-title,html.uv-light .page-title,html.uv-light main>h1,html.uv-light main>h2,html.uv-light .wrap>h1,html.uv-light .wrap>h2{color:#2a0640!important}
-html.uv-light .sec-sub,html.uv-light .page-sub,html.uv-light .sub,html.uv-light .subtitle,html.uv-light .lead{color:#5b21b6!important}
-html.uv-light footer,html.uv-light footer *,html.uv-light .foot,html.uv-light .foot *,html.uv-light .footer,html.uv-light .footer *{color:#5b21b6!important} html.uv-light footer a,html.uv-light .foot a,html.uv-light .footer a{color:#b45309!important}
-html.uv-light .card,html.uv-light .rows,html.uv-light .panel,html.uv-light .box-card{background:linear-gradient(180deg,#ffffff,#faf5ff)!important;color:#2a0640!important;box-shadow:0 12px 28px rgba(88,28,135,.16)!important}
-html.uv-light .card h1,html.uv-light .card h2,html.uv-light .card h3,html.uv-light .card p,html.uv-light .card span,html.uv-light .card b,html.uv-light .card small,html.uv-light .rows span,html.uv-light .rows b,html.uv-light .rows small{color:#2a0640!important}
-html.uv-light .card .total span,html.uv-light .rows .total span{color:#7e22ce!important}
-html.uv-light input::placeholder,html.uv-light textarea::placeholder{color:#8b5cf6!important;opacity:1}
-html.uv-light .muted,html.uv-light .note,html.uv-light .hint,html.uv-light .small,html.uv-light small{color:#6d28d9!important}
-html.uv-light .fun-tile,html.uv-light .fun-tile .fun-t,html.uv-light .fun-tile .fun-s,html.uv-light .offer-card,html.uv-light .offer-card h3,html.uv-light .offer-card p,html.uv-light .txt h2,html.uv-light .txt p,html.uv-light .hero .txt h2,html.uv-light .hero .txt p{color:#fff!important}
-html.uv-light .txt em,html.uv-light .sec-title .o,html.uv-light .page-title em{color:#d97706!important}
-html.uv-light .btn,html.uv-light button.btn,html.uv-light a.btn{color:#fff!important}
-html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!important}
-</style>
-<script>try{if(localStorage.getItem('uvGiftTheme')==='light')document.documentElement.classList.add('uv-light')}catch(e){}</script></head><body>
+
+</head><body>
 
 <div id="bgFx" aria-hidden="true"></div>
 
@@ -476,7 +389,6 @@ html.uv-light .ghost,html.uv-light .more,html.uv-light .pill{color:#2a0640!impor
 <a href="#" onclick="return openSheet('helpSheet')"><b><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5"/></svg></b><span>Help Desk<small>Ask us, we will help!</small></span><i>›</i></a>
 <a href="track-order.html"><b><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.8"/></svg></b><span>Track Order<small>Check your order status</small></span><i>›</i></a>
 <a href="https://uvstudiogifts.github.io/" target="_blank" rel="noopener"><b><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg></b><span>Photography<small>Open Main Site</small></span><i>↗</i></a>
-<a href="#" id="uvThemeToggle" onclick="return uvToggleTheme(event)" aria-pressed="false"><b><svg class="uv-line-ic" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></b><span><span id="uvThemeTitle">Light Mode</span><small id="uvThemeState">Tap for light theme</small></span><i class="uv-theme-state" id="uvThemeIcon">☀</i></a>
 </div>
 <div class="sheet" id="contactSheet"><div class="box"><button class="x" onclick="closeSheets()">×</button><h3>Contact <em>UV Studio</em></h3><p>UV Studio and Gifts, 150, Velachery Main Rd,<br>Pallikaranai, Medavakkam, Chennai 600100</p><a class="act gold" href="tel:+917010744548">📞 Call 7010744548</a><a class="act" href="https://wa.me/917010744548" target="_blank" rel="noopener">💬 WhatsApp</a><a class="act" href="mailto:uvstudio100@gmail.com">✉️ uvstudio100@gmail.com</a><a class="act" href="https://maps.app.goo.gl/bzsVseM7ZJHqgnkT6" target="_blank" rel="noopener">📍 Get Directions</a></div></div>
 <div class="sheet" id="helpSheet"><div class="box panel" style="position:relative"><button class="x" onclick="closeSheets()" aria-label="Close Help Desk"><svg class="draw-ic x-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M14 14l20 20"/><path pathLength="100" d="M34 14L14 34"/></svg></button>
@@ -634,37 +546,7 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
 })();
 </script>
 
-<script src="catalogue-data.js"></script>
-<script>
-(function(){var D=window.UV_CATALOGUE;if(!D)return;var bySlug={};D.categories.forEach(function(c){bySlug[c.slug]=c});
-function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
-function strike(p){return p<500?p+200:p+500}
-function catCard(c){return '<a class="cat catitem" data-name="'+c.name.toLowerCase()+'" href="gift-detail.html?cat='+c.slug+'"><img loading="lazy" src="'+c.tile+'" alt="'+c.name+'"><span>'+c.name+'</span></a>'}
-var occ=new URLSearchParams(location.search).get('occ');
-var row=document.getElementById('catRow'); if(row) row.innerHTML=D.categories.map(catCard).join('');
-var grid=document.getElementById('catGrid');
-if(grid){var list=occ&&D.occasions[occ]?D.occasions[occ].map(function(s){return bySlug[s]}).filter(Boolean):D.categories;
- grid.innerHTML=list.map(catCard).join('');
- if(occ){var names={her:'For Her',him:'For Him',anniversary:'Anniversary Gift',birthday:'Birthday Gift'};
-  var pill=document.querySelector('.pill'); if(pill)pill.textContent='🎁 '+(names[occ]||'Shop by Category');
-  document.title=(names[occ]||'Photo Gifts')+' | UV Studio & Gifts';}}
-document.querySelectorAll('.occ a').forEach(function(a){var t=a.textContent.toLowerCase();var k=t.includes('her')?'her':t.includes('him')?'him':t.includes('anniversary')?'anniversary':t.includes('birthday')?'birthday':null;
- if(k){a.href='gifts.html?occ='+k;a.removeAttribute('onclick');}});
-var more=document.querySelector('a.more'); if(more){more.href='gifts.html';more.removeAttribute('onclick');more.textContent='All 36 Categories ›';}
-/* cart / saved render */
-function renderList(key){var a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){} if(!a.length)return;
- var host=document.querySelector('main')||document.body;var box=document.createElement('div');
- box.style.cssText='padding:16px;font-family:Arial,sans-serif;max-width:720px;margin:auto';
- var total=a.reduce(function(s,x){return s+(x.price||0)*(x.qty||1)},0);
- box.innerHTML='<h2 style="font-family:Georgia,serif;margin-bottom:12px">'+(key=='uvGiftCartV1'?'Your Cart':'Wishlist')+'</h2>'
- +a.map(function(x){return '<div class="uv17-listrow"><img src="'+(x.img||'')+'"><div class="mid"><b>'+x.category+' · '+x.code+'</b><br>'+x.name+(x.size?'<br><small>'+x.size+'</small>':'')+'</div><b class="pr">'+(x.price?inr(x.price):'On request')+'</b></div>'}).join('')
- +(key=='uvGiftCartV1'?'<p style="text-align:right;font-size:20px">Total <b style="color:#fbbf24">'+inr(total)+'</b></p><a href="order-confirmation.html" style="display:block;text-align:center;margin-top:14px;padding:15px;border-radius:999px;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#3b1d02;font-weight:700">Confirm Booking</a>':'');
- var bb=host.querySelector('.v17backbar');if(bb&&bb.parentNode===host)host.insertBefore(box,bb.nextSibling);else host.prepend(box);Array.prototype.forEach.call(host.children,function(c){if(c!==box&&!(c.classList&&c.classList.contains('v17backbar')))c.style.display='none'});}
-if(/cart\.html/.test(location.pathname))renderList('uvGiftCartV1');
-if(/saved\.html/.test(location.pathname))renderList('uvGiftFavV1');
-})();
-</script>
-<script src="individual-data.js?v=ttcal1"></script><script src="individual.js?v=fileup6"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
+<script src="individual-data.js?v=ttcal1"></script><script src="individual.js?v=deadclean1"></script><!-- UV one sticky back for the whole Gift Store (2026-12-19): exactly one
      back control per page/view, sticky under the header. All older back
      buttons (page backbar, Free Zone tool "← Free Zone", Magic/Offer inner
      back, category/detail back, occasion back, cart Close) are hidden and
@@ -676,21 +558,18 @@ html,body{overflow-x:clip!important}
 #uvOneBack:active{transform:scale(.95)}
 #uvOneBackTitle{display:none}
 /* older duplicate backs: hidden, the sticky one above replaces them */
-.v17backbar,.uv-backbar,.detailbar,.sz-back,.back-btn,.uv-ind-back,.v17close{display:none!important}
-.uv-ind-bar{margin-top:10px!important}
+.v17backbar,.uv-backbar,.sz-back,.back-btn,.v17close{display:none!important}
 .view-topbar{margin-top:10px!important}
 #selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 12px)}
 /* popup close fix 2026-12-20: main z-index:1 created a stacking context trapping
    fixed popups (z90) under header/sticky back bar, hiding their close buttons */
-main,#detailView,footer{z-index:auto!important}
+main,footer{z-index:auto!important}
 
 
 /* Karthik 2026-12-20: desktop top sticky back, mobile bottom-center float apdiye */
 @media(min-width:1024px){
 #uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);left:auto;right:auto;bottom:auto;transform:none;align-items:center;gap:12px;padding:10px 48px;background:linear-gradient(180deg,#2a0640,#17032b);border-bottom:1px solid rgba(245,158,11,.35);z-index:55}
 #uvOneBackTitle{display:block;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff}
-html.uv-light #uvOneBackBar{background:linear-gradient(180deg,#ffffff,#f3e8ff)}
-html.uv-light #uvOneBackTitle{color:#2a0640}
 }
 </style>
 <script id="uvOneBackJs">
@@ -737,22 +616,13 @@ html.uv-light #uvOneBackTitle{color:#2a0640}
     var href=defHref,text=defTitle,show=true,ctx=null;
     if(page==='index.html'){
       var occ=new URLSearchParams(location.search).get('occ');
-      var dv=document.getElementById('detailView');
       if(occ){href='index.html';text='Gift Store';}
-      else if(dv&&(dv.classList.contains('on')||visible(dv))&&dv.querySelector('.backbtn')){
-        ctx=dv.querySelector('.backbtn');text='Gift Detail';}
       else show=false; /* home itself: no back, as before */
     }
     var tool=toolOpen();
     if(tool){ctx=tool;text='Free Zone';}
     var inner=innerOpen();
     if(inner&&inner.back){ctx=inner.back;text=inner.title;}
-    if(page==='gift-detail.html'){
-      var ind=document.querySelector('.uv-ind-back');
-      if(ind)href=ind.getAttribute('href')||href;
-      var h2=document.querySelector('.uv-ind-bar h2');
-      if(h2&&h2.textContent.trim())text=h2.textContent.trim();
-    }
     if(show&&window.innerWidth<1024&&popupOpen())show=false; /* popup open: float back hides, close stays clear */
     var disp=show?'flex':'none';
     if(bar.style.display!==disp)bar.style.display=disp;
