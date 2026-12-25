@@ -1037,7 +1037,19 @@ sb.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=res.querySel
      back, category/detail back, occasion back, cart Close) are hidden and
      this one button takes over their job contextually. -->
 <script src="uv-menu-close.js?v=1"></script>
-<style id="fzPreviewPopCss">#fzPreviewPop{z-index:120}#fzPreviewPop .fz-modal-x{z-index:5}#fzPreviewPop .fzp-stage{height:min(50dvh,400px)}</style>
+<style id="fzPreviewPopCss">
+#fzChartPop,#fzPreviewPop{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:9999!important;margin:0!important;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important;background:rgba(10,4,24,.94)!important;align-items:center!important;justify-items:center!important}
+#fzChartPop:not([hidden]),#fzPreviewPop:not([hidden]){display:grid!important}
+#fzChartPop .fz-modal-card,#fzPreviewPop .fz-modal-card{position:relative!important;width:min(760px,100%)!important;max-width:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;padding:18px 14px 16px!important;margin:0!important}
+#fzChartPop .fz-modal-x,#fzPreviewPop .fz-modal-x{position:absolute!important;top:10px!important;right:10px!important;z-index:5!important;width:44px!important;height:44px!important;flex:none!important}
+#fzChartPop .kick,#fzChartPop .sec-title,#fzChartPop .sec-sub,#fzPreviewPop .kick,#fzPreviewPop .sec-title{max-width:calc(100% - 56px)!important;box-sizing:border-box!important}
+#fzChartPop .sec-title,#fzPreviewPop .sec-title{font-size:clamp(26px,8vw,40px)!important;line-height:1.12!important;overflow-wrap:break-word!important}
+#fzChartPop .chart-img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
+#fzChartPop .fz-compare{overflow:visible!important;max-width:100%!important}
+#fzPreviewPop .fzp-stage{width:100%!important;height:min(44dvh,400px)!important;box-sizing:border-box!important}
+#fzPreviewPop select,#fzPreviewPop input,#fzPreviewPop button{max-width:100%!important;box-sizing:border-box!important}
+#fzPreviewPop .fzp-zoomrow{flex-wrap:wrap!important;gap:8px!important}#fzPreviewPop .fzp-zoomrow input[type=range]{flex:1 1 110px!important;min-width:0!important}#fzPreviewPop .fld{margin-top:14px!important}
+</style><script>(function(){['fzChartPop','fzPreviewPop'].forEach(function(id){var el=document.getElementById(id);if(el){el.classList.add('uv-exact-frame');if(el.parentNode!==document.body)document.body.appendChild(el);}});})();</script>
 
 
 
