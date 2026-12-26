@@ -16,7 +16,7 @@ document.querySelectorAll("#logoBtn img,.brandlogo img,header .brand img").forEa
 cleanFx();
 var fx=document.createElement("div");fx.id="uvThemeFxAll";fx.className="uv-theme-fx";document.body.insertBefore(fx,document.body.firstChild);
 var cols=["#ff4757","#ffa502","#2ed573","#1e90ff","#eccc68","#ff6b81","#7bed9f"],h="";
-if(skin==="christmas"||skin==="newyear"){for(var i=0;i<36;i++)h+="<span class=star style='left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;color:"+cols[i%7]+";font-size:"+(14+Math.random()*12)+"px;animation-delay:"+(-Math.random()*2)+"s;text-shadow:0 0 10px currentColor'>\u2605</span>";}
+if(skin==="christmas"){for(var i=0;i<36;i++)h+="<span class=star style='left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;color:"+cols[i%7]+";font-size:"+(14+Math.random()*12)+"px;animation-delay:"+(-Math.random()*2)+"s;text-shadow:0 0 10px currentColor'>\u2605</span>";}
 else if(skin==="valentines"){for(var i=0;i<18;i++)h+="<span class=p style='left:"+(Math.random()*100)+"%;color:#e11d48;font-size:"+(14+Math.random()*12)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>\u2665</span>";}
 else if(skin==="independence"||skin==="pongal"){var src=base+(skin==="pongal"?"nel.webp":"rose-petal.webp"),w=skin==="pongal"?22:18;for(var i=0;i<16;i++)h+="<img class=p src='"+src+"' style='left:"+(Math.random()*100)+"%;width:"+(w+Math.random()*w)+"px;animation-duration:"+(3+Math.random()*5)+"s;animation-delay:"+(-Math.random()*5)+"s'>";}
 fx.innerHTML=h;
