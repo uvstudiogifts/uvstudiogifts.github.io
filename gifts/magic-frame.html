@@ -116,7 +116,7 @@ h2 span{background:linear-gradient(90deg,#ffe082,#f6c453,#ff2e9a);-webkit-backgr
 @media(max-height:700px){.stage{padding-top:76px}.title3d .l1,.title3d .l2{font-size:46px}.camWrap{margin-top:26px}.card{padding:15px 12px}.spec div{padding:10px 14px}}
 
 /* v5 single screen + demo instructions */
-#demoPanel{position:fixed;inset:0;z-index:70;background:rgba(13,2,24,.88);display:none;overflow-y:auto;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+#demoPanel{position:fixed;inset:0;z-index:1300;background:rgba(13,2,24,.88);display:none;overflow-y:auto;padding:calc(8px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
 #demoPanel.open{display:block}
 .demoWrap{width:min(560px,100%);min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;animation:stageIn .5s cubic-bezier(.2,.9,.3,1.15) both}
 .demoTop{display:flex;justify-content:flex-end;margin-bottom:6px}
@@ -132,9 +132,11 @@ h2 span{background:linear-gradient(90deg,#ffe082,#f6c453,#ff2e9a);-webkit-backgr
 .bigPurple:active{transform:translateY(5px);box-shadow:0 2px 0 #16042a}
 .bigGold{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:13px 14px;border:0;border-radius:17px;background:linear-gradient(160deg,#fff3c4,#ffe082 30%,#f6c453 62%,#d99a12);color:#2a0a45;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #8a5f06,0 20px 40px rgba(0,0,0,.6)}
 .bigGold:active{transform:translateY(5px);box-shadow:0 2px 0 #8a5f06}
-#sampleView{position:fixed;inset:0;z-index:80;background:rgba(13,2,24,.96);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
+#sampleView{position:fixed;inset:0;z-index:1310;background:rgba(13,2,24,.96);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
 #sampleView.open{display:flex}
-.sampleTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sampleTop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sampleBack{display:flex;align-items:center;gap:4px;padding:10px 16px;border:2px solid #ffe082;border-radius:999px;background:linear-gradient(145deg,#ffe082,#f6c453,#c9930a);color:#2a0a45;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #8a5f06,0 12px 24px rgba(0,0,0,.6);flex:none}
+.sampleBack:active{transform:translateY(4px);box-shadow:0 1px 0 #8a5f06}
 .sampleTitle{font-weight:900;font-size:18px;color:#ffe082}
 .sampleImgWrap{flex:1;display:grid;place-items:center;overflow:hidden}
 .sampleImgWrap img{max-width:100%;max-height:100%;border-radius:20px;border:2px solid #f6c453;box-shadow:0 30px 70px #000;object-fit:contain;background:#000}
@@ -196,7 +198,7 @@ h2 span{background:linear-gradient(90deg,#ffe082,#f6c453,#ff2e9a);-webkit-backgr
 </div>
 </div>
 <div id="sampleView" role="dialog" aria-modal="true" aria-label="Sample Photo">
-<div class="sampleTop"><span class="sampleTitle">&#128444;&#65039; Sample Photo</span><button class="panelClose" id="sampleClose" aria-label="Close">&#10005;</button></div>
+<div class="sampleTop"><button class="sampleBack" id="sampleBack" type="button" aria-label="Back">&#8249; Back</button><span class="sampleTitle">&#128444;&#65039; Sample Photo</span><button class="panelClose" id="sampleClose" aria-label="Close">&#10005;</button></div>
 <div class="sampleImgWrap"><img id="sampleImg" src="https://uniquevisuals.github.io/uv-media/magic/sample-photo.jpg" alt="Magic Frame Sample Photo"></div>
 <button class="bigGold" id="btnShareSample" type="button">&#128228; Share Photo</button>
 </div>
@@ -226,7 +228,7 @@ tabTa.addEventListener('click',function(){setTab(true)});
 tabEn.addEventListener('click',function(){setTab(false)});
 var sampleView=document.getElementById('sampleView');
 document.getElementById('btnSamplePhoto').addEventListener('click',function(){sampleView.classList.add('open')});
-document.getElementById('sampleClose').addEventListener('click',function(){sampleView.classList.remove('open')});
+['sampleClose','sampleBack'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){sampleView.classList.remove('open')})});
 document.getElementById('btnShareSample').addEventListener('click',function(){
 var url='https://uniquevisuals.github.io/uv-media/magic/sample-photo.jpg';
 function shareUrl(){if(navigator.share){navigator.share({title:'UV Studio - Magic Frame Sample Photo',url:url}).catch(function(){})}else{window.open(url,'_blank')}}
