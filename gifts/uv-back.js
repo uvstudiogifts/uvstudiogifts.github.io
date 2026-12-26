@@ -61,7 +61,7 @@
     if(btn._uvCtx){e.preventDefault();btn._uvCtx.click();}
   });
   update();
-  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(!bar.contains(ms[i].target)){update();return;}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});
+  var _raf=0;function schedule(){if(_raf)return;_raf=requestAnimationFrame(function(){_raf=0;update();});}new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(!bar.contains(ms[i].target)){schedule();return;}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});
   window.addEventListener('popstate',function(){setTimeout(update,0);});
   window.addEventListener('hashchange',function(){setTimeout(update,0);});
   /* Order Summary had a second "Back to Cart" under the form: the sticky

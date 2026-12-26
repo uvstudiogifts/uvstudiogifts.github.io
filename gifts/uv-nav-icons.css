@@ -1,5 +1,6 @@
 /* drawn bottom icons */
-nav a{padding:8px 0 10px}nav b{display:grid;place-items:center;height:30px;margin:0}nav svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(245,158,11,.35));animation:drawIcon 2.8s ease-in-out infinite alternate}
+nav a{padding:8px 0 10px}nav b{display:grid;place-items:center;height:30px;margin:0}nav svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on svg,nav a.act svg{animation:drawIcon 2.8s ease-in-out infinite alternate}
 nav svg *{stroke-dasharray:90;stroke-dashoffset:0}
 nav a.on svg{color:#fbbf24;stroke-width:2.6}
 @keyframes drawIcon{from{transform:translateY(1px) rotate(-1deg)}to{transform:translateY(-2px) rotate(1deg)}}

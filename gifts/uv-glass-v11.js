@@ -7,5 +7,5 @@ var icons=[
 '<svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M5 14c2 1.6 4 1.6 7 0s5-1.6 7 0M12 10V6M12 3.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/></svg>'];
 function add(){document.querySelectorAll('.occ a').forEach(function(a,i){if(a.querySelector('.uv-occ-ic'))return;var sp=document.createElement('span');sp.className='uv-occ-ic';sp.innerHTML=icons[i%icons.length];a.prepend(sp)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
-setInterval(add,1500);
+var _t=0,_iv=setInterval(function(){add();_t++;if(_t>=10||document.querySelector('.occ a .uv-occ-ic'))clearInterval(_iv);},1500);
 })();
