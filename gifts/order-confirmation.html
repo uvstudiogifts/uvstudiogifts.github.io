@@ -360,7 +360,7 @@ header{gap:8px}
 </div>
 </div></div>
 
-<main class="flow"><div class="v17backbar"><a class="backbtn" href="cart.html" aria-label="Back">‹</a><b>Order Summary</b></div><div class="success"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="M32 16v22"/><circle cx="32" cy="46" r="2.6" fill="currentColor" stroke="none"/></svg></div><h2>Order <em>Summary</em></h2><p class="sub">Please check your order and confirm the booking.<br>Your selected gift code will be included in the order alert.</p>
+<main class="flow"><div class="v17backbar"><a class="backbtn" href="cart.html" aria-label="Back">‹</a><b>Order Summary</b><span class="uv-order-count" id="uvOrderCount"></span></div><div class="success"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="M32 16v22"/><circle cx="32" cy="46" r="2.6" fill="currentColor" stroke="none"/></svg></div><h2>Order <em>Summary</em></h2><p class="sub">Please check your order and confirm the booking.<br>Your selected gift code will be included in the order alert.</p>
 <div class="card rows"><div><span id="sumItem">Your cart is empty</span><b id="sumPrice">₹0</b></div><div><span>Selected Code</span><b id="sumCode">—</b></div><div><span>Courier / Designing</span><span>Extra</span></div><div class="total"><span>Total</span><span id="sumTotal">₹0</span></div></div>
 <div class="orderactions"><button class="cta" id="confirmBtn" type="button">✅ Confirm Booking</button><a class="wa" id="askBtn" href="https://wa.me/917010744548" target="_blank" rel="noopener">💬 Ask About Order</a></div>
 <a class="ghost" href="cart.html">Back to Cart</a>
@@ -375,7 +375,7 @@ header{gap:8px}
 <p class="alertnote">This popup will not close automatically. It stays here until you tap Close — even if you leave and come back.</p>
 <button class="closebtn" id="thanksClose" type="button">Close</button>
 </div></div><footer><div class="info">Since 2017 · ★ 5.0 Google Rating</div><div class="copyright" style="clear:both;font-family:Arial,sans-serif;font-size:13px;line-height:1.8;color:#c4b5fd;text-align:center;padding-top:14px">© 2026 UV Studio &amp; Gifts. All Rights Reserved.<br>Designed by <a href="https://uvstudiogifts.github.io/karthikraj.html" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:none;font-weight:700">Karthikraj</a></div></footer>
-<nav><a href="frames.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="22" height="22" rx="2"/><circle cx="19" cy="20" r="3"/><path d="M14 34l8-9 5 6 3-3 5 6"/></svg></b>Photo Frame</a><a href="gifts.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20h30v20H9zM7 14h34v7H7zM24 14v26"/><path d="M24 14c-8 0-10-9-4-10 5-1 5 6 4 10zm0 0c8 0 10-9 4-10-5-1-5 6-4 10z"/></svg></b>Photo Gifts</a><a href="magic-frame.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38L34 16"/><path d="M31 8l2.2 5.8L39 16l-5.8 2.2L31 24l-2.2-5.8L23 16l5.8-2.2z"/><path d="M12 8l1.2 3.3L16.5 12.5l-3.3 1.2L12 17l-1.2-3.3L7.5 12.5l3.3-1.2zM39 29l1 2.7 2.7 1-2.7 1L39 36.4l-1-2.7-2.7-1 2.7-1z"/></svg></b>Magic Frame</a><a href="saved.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 18.5C8 11.8 13 8 18 8c3 0 5 1.5 6 3.5C25 9.5 27 8 30 8c5 0 10 3.8 10 10.5C40 30 24 40 24 40z"/><path d="M16 18c1-3 4-4 6-2"/></svg></b>Wishlist</a></nav><div id="toast"></div>
+<nav><a href="frames.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="3"/><rect x="13" y="13" width="22" height="22" rx="2"/><circle cx="19" cy="20" r="3"/><path d="M14 34l8-9 5 6 3-3 5 6"/></svg></b>Photo Frame</a><a class="on" href="gifts.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 20h30v20H9zM7 14h34v7H7zM24 14v26"/><path d="M24 14c-8 0-10-9-4-10 5-1 5 6 4 10zm0 0c8 0 10-9 4-10-5-1-5 6-4 10z"/></svg></b>Photo Gifts</a><a href="magic-frame.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 38L34 16"/><path d="M31 8l2.2 5.8L39 16l-5.8 2.2L31 24l-2.2-5.8L23 16l5.8-2.2z"/><path d="M12 8l1.2 3.3L16.5 12.5l-3.3 1.2L12 17l-1.2-3.3L7.5 12.5l3.3-1.2zM39 29l1 2.7 2.7 1-2.7 1L39 36.4l-1-2.7-2.7-1 2.7-1z"/></svg></b>Magic Frame</a><a href="saved.html"><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 18.5C8 11.8 13 8 18 8c3 0 5 1.5 6 3.5C25 9.5 27 8 30 8c5 0 10 3.8 10 10.5C40 30 24 40 24 40z"/><path d="M16 18c1-3 4-4 6-2"/></svg></b>Wishlist</a></nav><div id="toast"></div>
 <script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2400);return false}
 function toggleTopMenu(){document.getElementById('topMenu').classList.toggle('on');return false}
@@ -393,7 +393,7 @@ function inr(n){return '₹'+n.toLocaleString('en-IN')}
 document.getElementById('sumCode').textContent=code;
 document.getElementById('sumItem').textContent=itemName;
 document.getElementById('sumPrice').textContent=inr(unit);
-document.getElementById('sumTotal').textContent=inr(total);
+document.getElementById('sumTotal').textContent=inr(total);var _oc=document.getElementById('uvOrderCount');if(_oc){var _qn=_cart.reduce(function(a,x){return a+(x.qty||1)},0);_oc.textContent=_qn?(_qn+(_qn===1?' item':' items')):'';_oc.style.display=_qn?'':'none'}
 var orderText='Hi UV Studio! I have a doubt about my order:\n'+itemName+' (Code: '+code+') — '+inr(unit)+'\nTotal: '+inr(total)+'\nCourier / Designing Charges extra';
 document.getElementById('askBtn').href='https://wa.me/917010744548?text='+encodeURIComponent(orderText);
 function upiLink(amount,note){var u='upi://pay?pa=7010744548@okbizaxis&pn='+encodeURIComponent('UV Studio and Gifts')+'&cu=INR&tn='+encodeURIComponent(note.slice(0,78));if(amount)u+='&am='+amount;return u}
@@ -551,25 +551,45 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
      back, category/detail back, occasion back, cart Close) are hidden and
      this one button takes over their job contextually. -->
 <style id="uvOneBackCss">
+/* Order Summary Liquid Glass v2 (preview approved 2026-12-26): no old header/footer,
+   top blue leaf Back + small thin title + count, leaf glass cards, colour Confirm
+   button (muted disabled / bright enabled), 4 floating leaf bottom buttons.
+   Checkout/Order ID/receipt configuration untouched. */
 html,body{overflow-x:clip!important}
-#uvOneBackBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--uvNavH,72px) + 12px);z-index:64;display:flex}
-#uvOneBack{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:26px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none}
-#uvOneBack:active{transform:scale(.95)}
-#uvOneBackTitle{display:none}
-/* older duplicate backs: hidden, the sticky one above replaces them */
-.v17backbar,.uv-backbar,.sz-back,.back-btn,.v17close{display:none!important}
-.view-topbar{margin-top:10px!important}
-#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 12px)}
-/* popup close fix 2026-12-20: main z-index:1 created a stacking context trapping
-   fixed popups (z90) under header/sticky back bar, hiding their close buttons */
+body{background:radial-gradient(700px 420px at 85% -5%,rgba(124,58,237,.55),transparent 60%),radial-gradient(600px 500px at -10% 40%,rgba(217,70,239,.28),transparent 60%),linear-gradient(160deg,#2a0a52,#16042e 55%,#0d021f)!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important}
+header,#topMenu,footer,#uvOneBackBar{display:none!important}
 main,footer{z-index:auto!important}
-
-
-/* Karthik 2026-12-20: desktop top sticky back, mobile bottom-center float apdiye */
-@media(min-width:1024px){
-#uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);left:auto;right:auto;bottom:auto;transform:none;align-items:center;gap:12px;padding:10px 48px;background:linear-gradient(180deg,#2a0640,#17032b);border-bottom:1px solid rgba(245,158,11,.35);z-index:55}
-#uvOneBackTitle{display:block;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff}
-}
+.flow{max-width:560px!important;margin:0 auto!important;padding:14px 14px 104px!important;position:relative;z-index:1}
+.v17backbar{display:flex!important;align-items:center;gap:12px;padding:0 0 4px!important;max-width:none!important;margin:0!important;position:sticky;top:10px;z-index:40}
+.v17backbar .backbtn{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:32px 12px!important;border:1px solid rgba(255,255,255,.45)!important;background:linear-gradient(145deg,rgba(59,130,246,.95),rgba(37,99,235,.7))!important;color:#fff!important;font-size:26px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35)!important}
+.v17backbar b{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;font-size:19px!important;font-weight:500!important;color:#fff}
+.uv-order-count{margin-left:auto;padding:7px 12px;border-radius:32px 12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);font-size:12px;color:#e9d5ff}
+.flow .success{width:72px!important;height:72px!important;margin:22px auto 13px!important;border:2px solid rgba(251,191,36,.85)!important;background:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 34px rgba(251,191,36,.28)!important}
+.flow .success svg{width:44px!important;height:44px!important}
+.flow h2{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;font-size:30px!important;font-weight:800}
+.flow h2 em{color:#fbbf24;font-style:italic}
+.flow .sub{color:#e9d5ff!important;font-size:15px;line-height:1.55;margin:10px 0 4px!important}
+.flow .card{border:1px solid rgba(255,255,255,.38)!important;border-radius:32px 12px!important;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 34px rgba(0,0,0,.32)!important;padding:20px 18px!important;margin:16px 0 0!important}
+.flow .card h3{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;font-size:21px}
+#uvCustomerForm label{color:#fbbf24!important;font-size:13px!important;letter-spacing:1.6px;text-transform:uppercase}
+#uvCustomerForm input{border-radius:32px 12px!important;border:1px solid rgba(255,255,255,.5)!important;background:rgba(255,255,255,.94)!important;padding:15px 16px!important;font-size:17px!important}
+.flow .rows>div{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;color:#e9d5ff;font-size:15px;line-height:1.45}
+.flow .rows>div b{color:#fff;text-align:right}
+.flow .rows .total{border-top:1px solid rgba(255,255,255,.25);margin-top:6px;padding-top:14px;color:#fff;font-weight:800;font-size:18px}
+.orderactions{display:grid!important;grid-template-columns:1fr!important;gap:11px;margin-top:18px!important}
+#confirmBtn{width:100%;padding:17px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:32px 12px!important;background:linear-gradient(120deg,#fbbf24 0%,#f97316 45%,#db2777 100%)!important;color:#fff!important;font-size:17px!important;font-weight:800;letter-spacing:.3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 30px rgba(249,115,22,.45)!important;text-shadow:0 1px 2px rgba(0,0,0,.25);filter:none!important;opacity:1!important}
+#confirmBtn:disabled{background:linear-gradient(120deg,rgba(251,191,36,.55),rgba(249,115,22,.55) 45%,rgba(219,39,119,.55))!important;color:rgba(255,255,255,.88)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(249,115,22,.22)!important;cursor:not-allowed}
+#askBtn{border-radius:32px 12px!important;padding:15px 10px!important}
+.flow .ghost{display:none!important}
+.flow .alertnote{color:#c4b5fd!important;font-size:13px;line-height:1.55;margin-top:14px}
+.thanksbox{border-radius:32px 12px!important;border:1px solid rgba(255,255,255,.38)!important;background:linear-gradient(160deg,rgba(76,29,149,.96),rgba(30,4,51,.97))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 44px rgba(0,0,0,.5)!important}
+.thanksbox .paybtn,.thanksbox .wa,.thanksbox .closebtn{border-radius:32px 12px!important}
+nav{position:fixed!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:none!important;width:auto!important;max-width:560px!important;margin:0 auto;display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;background:none!important;border:0!important;z-index:65!important}
+nav a{height:46px;display:flex!important;align-items:center;justify-content:center;gap:5px;padding:0 2px!important;border:1px solid rgba(255,255,255,.42);border-radius:32px 12px;background:linear-gradient(145deg,rgba(124,58,237,.78),rgba(76,29,149,.62));color:#fff!important;font-size:11px!important;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.35)}
+nav a.on{background:linear-gradient(145deg,rgba(59,130,246,.95),rgba(37,99,235,.78))!important;color:#fff!important}
+nav a b{display:inline-flex!important;margin:0!important}
+nav a b svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1024px){.flow{max-width:620px!important}nav{max-width:620px!important}}
 </style>
 <script id="uvOneBackJs">
 (function(){
