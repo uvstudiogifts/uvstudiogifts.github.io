@@ -1039,7 +1039,43 @@ if(page=='order-receipt.html'){
   if(!card){downloadReceiptImageLegacy();return}
   function capture(){
    var scale=Math.max(1.5,Math.min(3,1080/Math.max(1,card.offsetWidth)));
-   window.html2canvas(card,{scale:scale,backgroundColor:'#ffffff',logging:false,useCORS:true}).then(function(c){
+   // html2canvas drops the header swoosh SVG and cuts the footer wave at the
+   // card padding, so the downloaded corners look broken. Redraw both as
+   // canvas in the clone only (display card untouched), same paths/colours.
+   var onclone=null;
+   try{
+    if(window.Path2D){
+     var mkCv=function(paths,vbW,vbH,w,h){
+      var cv=document.createElement('canvas');cv.width=Math.round(w*3);cv.height=Math.round(h*3);
+      var x=cv.getContext('2d');x.scale(w*3/vbW,h*3/vbH);
+      paths.forEach(function(p){x.globalAlpha=(p[2]==null?1:p[2]);x.fillStyle=p[1];x.fill(new Path2D(p[0]))});
+      return cv;
+     };
+     var swooshCv=mkCv([
+      ['M40 56 C95 10 145 0 190 0 L190 22 C135 22 95 40 62 56 Z','#f97316'],
+      ['M74 56 C115 25 155 15 190 15 L190 35 C145 35 115 45 94 56 Z','#7e22ce',.85]],190,56,140,38);
+     var waveEl=card.querySelector('.uvrc-wave');
+     var waveH=waveEl?(parseFloat(getComputedStyle(waveEl).height)||26):26;
+     var waveCv=mkCv([
+      ['M0 64 L0 34 C90 58 170 10 300 26 C420 40 490 18 560 30 L560 64 Z','#f97316'],
+      ['M0 64 L0 48 C110 64 220 22 360 38 C460 48 520 36 560 44 L560 64 Z','#4c1d95'],
+      ['M0 30 C40 44 70 52 110 54 L0 64 Z','#f97316',.9]],560,64,560,waveH);
+     onclone=function(doc){
+      var c=doc.getElementById('receiptCard');if(!c)return;
+      var swap=function(sel,src,css){
+       var el=c.querySelector(sel);if(!el)return;
+       var cv=doc.createElement('canvas');cv.width=src.width;cv.height=src.height;
+       cv.getContext('2d').drawImage(src,0,0);cv.style.cssText=css;
+       if(el.parentNode)el.parentNode.replaceChild(cv,el);
+      };
+      swap('.uvrc-swoosh',swooshCv,'position:absolute;top:0;right:0;width:140px;height:38px;display:block;pointer-events:none');
+      swap('.uvrc-wave',waveCv,'display:block;width:calc(100% + 44px);margin:5px -22px 0;height:'+waveH+'px;max-width:none');
+     };
+    }
+   }catch(e){onclone=null}
+   var opts={scale:scale,backgroundColor:'#ffffff',logging:false,useCORS:true};
+   if(onclone)opts.onclone=onclone;
+   window.html2canvas(card,opts).then(function(c){
     var fname='UV-Receipt-'+String(snapR.orderId||'order').replace(/\//g,'-')+'.png';
     c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);toast2('Receipt image download aachu')},'image/png');
    }).catch(function(e){console.error('UV receipt capture failed',e);downloadReceiptImageLegacy()});
