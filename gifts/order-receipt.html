@@ -552,25 +552,29 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
      back, category/detail back, occasion back, cart Close) are hidden and
      this one button takes over their job contextually. -->
 <style id="uvOneBackCss">
+/* Order Receipt Liquid Glass shell (2026-12-27): Order Summary shell
+   exact values. Receipt card (uvReceiptDesignCss + #receiptCard) untouched.
+   No old header/footer, blue leaf Back + small thin title, colour Share button,
+   leaf glass Save/Continue, 4 floating leaf bottom buttons. */
 html,body{overflow-x:clip!important}
-#uvOneBackBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + var(--uvNavH,72px) + 12px);z-index:64;display:flex}
-#uvOneBack{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:2px solid #f59e0b;color:#fbbf24;font-size:26px;line-height:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#7e22ce,#2a0640);box-shadow:0 0 16px rgba(245,158,11,.55);cursor:pointer;text-decoration:none}
-#uvOneBack:active{transform:scale(.95)}
-#uvOneBackTitle{display:none}
-/* older duplicate backs: hidden, the sticky one above replaces them */
-.v17backbar,.uv-backbar,.sz-back,.back-btn,.v17close{display:none!important}
-.view-topbar{margin-top:10px!important}
-#selfieView,.view,section[id]{scroll-margin-top:calc(var(--uvHdrH,61px) + 12px)}
-/* popup close fix 2026-12-20: main z-index:1 created a stacking context trapping
-   fixed popups (z90) under header/sticky back bar, hiding their close buttons */
+body{background:radial-gradient(700px 420px at 85% -5%,rgba(124,58,237,.55),transparent 60%),radial-gradient(600px 500px at -10% 40%,rgba(217,70,239,.28),transparent 60%),linear-gradient(160deg,#2a0a52,#16042e 55%,#0d021f)!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important}
+header,#topMenu,footer,#uvOneBackBar{display:none!important}
 main,footer{z-index:auto!important}
-
-
-/* Karthik 2026-12-20: desktop top sticky back, mobile bottom-center float apdiye */
-@media(min-width:1024px){
-#uvOneBackBar{position:sticky;top:var(--uvHdrH,61px);left:auto;right:auto;bottom:auto;transform:none;align-items:center;gap:12px;padding:10px 48px;background:linear-gradient(180deg,#2a0640,#17032b);border-bottom:1px solid rgba(245,158,11,.35);z-index:55}
-#uvOneBackTitle{display:block;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff}
-}
+.flow{max-width:560px!important;margin:0 auto!important;padding:14px 14px 104px!important;position:relative;z-index:1}
+.v17backbar{display:flex!important;align-items:center;gap:12px;padding:0 0 4px!important;max-width:none!important;margin:0!important;position:sticky;top:10px;z-index:40}
+.v17backbar .backbtn{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:32px 12px!important;border:1px solid rgba(255,255,255,.45)!important;background:linear-gradient(145deg,rgba(59,130,246,.95),rgba(37,99,235,.7))!important;color:#fff!important;font-size:26px!important;display:grid;place-items:center;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.35)!important}
+.v17backbar b{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;font-size:19px!important;font-weight:500!important;color:#fff}
+.flow h2{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;font-size:30px!important;font-weight:800;color:#fff;text-align:center;margin:18px 0 0!important}
+.flow h2 em{color:#fbbf24;font-style:italic}
+.flow .sub{color:#e9d5ff!important;font-size:15px;line-height:1.55;margin:10px 0 18px!important;text-align:center}
+.flow>.cta{display:block;width:100%;padding:17px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:32px 12px!important;background:linear-gradient(120deg,#fbbf24 0%,#f97316 45%,#db2777 100%)!important;color:#fff!important;font-size:17px!important;font-weight:800;letter-spacing:.3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 12px 30px rgba(249,115,22,.45)!important;text-shadow:0 1px 2px rgba(0,0,0,.25);cursor:pointer}
+.flow>.ghost{display:block;width:100%;box-sizing:border-box;margin-top:11px;padding:15px!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:32px 12px!important;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 34px rgba(0,0,0,.32)!important;color:#fff!important;font-size:15px!important;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+nav{position:fixed!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:none!important;width:auto!important;max-width:560px!important;margin:0 auto;display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;background:none!important;border:0!important;z-index:65!important}
+nav a{height:46px;display:flex!important;align-items:center;justify-content:center;gap:5px;padding:0 2px!important;border:1px solid rgba(255,255,255,.42);border-radius:32px 12px;background:linear-gradient(145deg,rgba(124,58,237,.78),rgba(76,29,149,.62));color:#fff!important;font-size:11px!important;white-space:nowrap;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px rgba(0,0,0,.35)}
+nav a:nth-child(2){background:linear-gradient(145deg,rgba(59,130,246,.95),rgba(37,99,235,.78))!important;color:#fff!important}
+nav a b{display:inline-flex!important;margin:0!important}
+nav a b svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1024px){.flow{max-width:620px!important}nav{max-width:620px!important}}
 </style>
 <script id="uvOneBackJs">
 (function(){
