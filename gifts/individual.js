@@ -1068,6 +1068,8 @@ if(page=='order-receipt.html'){
        cv.getContext('2d').drawImage(src,0,0);cv.style.cssText=css;
        if(el.parentNode)el.parentNode.replaceChild(cv,el);
       };
+      var rib=c.querySelector('.uvrc-ribbonimg');
+      if(rib){var rw=rib.offsetWidth||160;rib.style.position='absolute';rib.style.top='-18px';rib.style.right='-18px';rib.style.width=(rw+18)+'px';rib.style.maxWidth='none';rib.style.margin='0';}
       swap('.uvrc-swoosh',swooshCv,'position:absolute;top:0;right:0;width:140px;height:38px;display:block;pointer-events:none');
       swap('.uvrc-wave',waveCv,'display:block;width:calc(100% + 44px);margin:5px -22px 0;height:'+waveH+'px;max-width:none');
      };
