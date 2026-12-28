@@ -18,6 +18,7 @@ var GIFT_VIDEOS={
  'acrylic-name-plate':['assets/gift-videos/acrylic-name-plate.mp4'],
  'artist-works-pencil-art-digital':['assets/gift-videos/art-drawings.mp4'],
  'bg-collage-cutout':['assets/gift-videos/bg-collage-cutout.mp4'],
+ 'brass-pen':['assets/gift-videos/brass-pen-pn009.mp4'],
  'wall-mounted-canvas-print':['assets/gift-videos/canvas-frame.mp4','assets/gift-videos/canvas-frame-2.mp4'],
  'heart-mug':['assets/gift-videos/ceramic-mug-heart-handle.mp4'],
  'certificate-plaque-saint':['assets/gift-videos/certificate-plaque-saint.mp4'],
