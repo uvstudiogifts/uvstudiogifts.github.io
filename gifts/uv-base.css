@@ -140,7 +140,7 @@ main{position:relative;z-index:1;padding-bottom:110px}
 .pagehero .txt{position:relative;z-index:2;width:48%;padding:26px 0 26px 22px;text-shadow:0 2px 10px #000}
 .pagehero h2{font-size:28px;font-weight:500;line-height:1.15}.pagehero h2 em{display:block;color:#fbbf24;font-style:italic;font-size:34px;text-shadow:0 0 16px rgba(245,158,11,.7)}
 .pagehero p{font-family:Arial,sans-serif;font-size:14px;line-height:1.5;margin-top:10px;color:#f3e8ff}
-.mob-banner{display:none}
+.mob-banner,.desk-banner{display:none}
 @media(max-width:767px){.pagehero.imgbanner{aspect-ratio:1080/665;min-height:0}.pagehero.imgbanner>img,.pagehero.imgbanner .txt{display:none}.pagehero.imgbanner .mob-banner{display:block;position:absolute;inset:0;background-size:cover;background-position:center}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 14px}
 .card{border-radius:18px;padding:16px 14px;background:linear-gradient(180deg,#3b0764,#20043a);border:1.5px solid rgba(217,70,239,.7);box-shadow:0 0 16px rgba(192,38,211,.5),inset 0 -16px 24px rgba(245,158,11,.25);font-family:Arial,sans-serif}
@@ -175,7 +175,7 @@ input[type=file]{width:100%;color:#e9d5ff;font-family:Arial,sans-serif;margin:10
 .textin{width:100%;padding:14px;border-radius:14px;border:1.5px solid #a855f7;background:#1e0433;color:#fff;font-size:16px;font-family:Arial,sans-serif}
 @media(min-width:1024px){
  main{max-width:1280px;margin:0 auto;padding:0 32px 120px}
- .pagehero{margin:28px 0 0;min-height:330px;border-radius:28px}.pagehero .txt{padding:56px 0 56px 64px}.pagehero h2{font-size:46px}.pagehero h2 em{font-size:60px}.pagehero p{font-size:19px}
+ .pagehero{margin:28px 0 0;min-height:330px;border-radius:28px}.pagehero .txt{padding:56px 0 56px 64px}.pagehero h2{font-size:46px}.pagehero h2 em{font-size:60px}.pagehero p{font-size:19px}.pagehero.imgbanner{aspect-ratio:2172/724;min-height:0}.pagehero.imgbanner>img,.pagehero.imgbanner .txt{display:none}.pagehero.imgbanner .desk-banner{display:block;position:absolute;inset:0;background-size:cover;background-position:center}
  .grid{grid-template-columns:repeat(4,1fr);gap:22px;padding:30px 0}.card img{height:170px}.wide{grid-column:span 2}
  .catgrid{grid-template-columns:repeat(6,1fr);gap:20px;padding:26px 0}.catgrid .cat img{height:140px}
  .panel{margin:26px 0;padding:34px}.searchbar{margin:28px 0 0}
