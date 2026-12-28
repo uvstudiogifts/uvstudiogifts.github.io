@@ -41,10 +41,8 @@ header .ic{font-size:19px;padding:6px}
 .row.me .bubble{background:#d9fdd3;border-top-right-radius:0}
 .nm{font-size:12.5px;font-weight:700}
 .nmRow{display:flex;align-items:center;gap:6px;margin-bottom:3px}
-.nmDp{width:22px;height:22px;border-radius:50%;background:#dfe5e7;color:#54656f;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none;overflow:hidden}
-.nmDp img{width:100%;height:100%;object-fit:cover}
 .bubble.media .nmRow{padding:2px 4px 0}
-.bubble.sticker .nmRow{background:#fff;border-radius:8px;padding:4px 8px 4px 4px;box-shadow:0 1px 1px rgba(0,0,0,.16);width:max-content;max-width:100%}
+.bubble.sticker .nmRow{background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 1px 1px rgba(0,0,0,.16);width:max-content;max-width:100%}
 #adminMenu{position:absolute;top:58px;right:10px;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:6px;z-index:70;display:none;min-width:190px}
 #adminMenu.show{display:block}
 #clearChatBtn{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 12px;font-size:14.5px;font-weight:600;color:#c62828;border-radius:8px;cursor:pointer;text-align:left}
@@ -358,7 +356,7 @@ function fmtTime(ts){if(!ts)return"";var d=ts.toDate?ts.toDate():new Date(ts);re
 function nearBottom(){var m=$("msgs");return m.scrollHeight-m.scrollTop-m.clientHeight<180}
 function scrollDown(){$("msgs").scrollTop=$("msgs").scrollHeight}
 function dpHtml(dp,name){return dp?'<img src="'+dp+'">':((name||"?").trim().charAt(0).toUpperCase())}
-function setDpUI(){var h=myDp?'<img src="'+myDp+'">':icon("user");$("dpImg").innerHTML=h;$("myDp").innerHTML=h;document.querySelectorAll(".row.me .av,.row.me .nmDp").forEach(function(el){el.innerHTML=dpHtml(myDp,myName)})}
+function setDpUI(){var h=myDp?'<img src="'+myDp+'">':icon("user");$("dpImg").innerHTML=h;$("myDp").innerHTML=h;document.querySelectorAll(".row.me .av").forEach(function(el){el.innerHTML=dpHtml(myDp,myName)})}
 function setAdminUI(){$("menuBtn").style.display=isAdmin?"block":"none";if(!isAdmin)$("adminMenu").classList.remove("show")}
 if(myName)$("nameInput").value=myName;
 setDpUI();
@@ -461,7 +459,6 @@ function renderMessage(id,m){
   var b=document.createElement("div");
   b.className="bubble"+(m.sticker?" sticker":"")+((m.kind&&m.kind!=="text")?" media":"");
   var nmRow=document.createElement("div");nmRow.className="nmRow";
-  var nmDp=document.createElement("div");nmDp.className="nmDp";nmDp.innerHTML=dpHtml(dp,m.name);nmRow.appendChild(nmDp);
   var nm=document.createElement("div");nm.className="nm";nm.style.color=nameColor(m.name);nm.textContent=m.name||"Guest";nmRow.appendChild(nm);
   b.appendChild(nmRow);
   if(m.kind==="text"){
