@@ -447,7 +447,7 @@ $("eye").onclick=function(){var p=$("passInput"),show=p.type==="password";p.type
 function wrongPass(){$("err").style.display="block";var c=$("gateCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
 function enterChat(n,admin){
   myName=n;localStorage.setItem("uvChatName",myName);
-  if(admin){isAdmin=true;try{localStorage.setItem("uvChatAdmin","1")}catch(e){}}
+  isAdmin=!!admin;try{if(isAdmin)localStorage.setItem("uvChatAdmin","1");else localStorage.removeItem("uvChatAdmin")}catch(e){}
   setAdminUI();
   $("err").style.display="none";$("gate").style.display="none";$("app").style.display="flex";
   entered=true;enteredAt=Date.now();startListening();$("textBox").focus();
@@ -569,11 +569,15 @@ $("viewerClose").onclick=function(){$("viewer").classList.remove("show");$("view
 $("viewerSave").onclick=function(){if(viewerId)saveMedia(viewerId)};
 $("viewer").addEventListener("click",function(e){if(e.target===$("viewerImg"))$("viewerClose").click()});
 var sheetId=null;
-function canDeleteForEveryone(meta){return !!(meta&&(meta.mine||isAdmin))}
+function canDelete(){return !!isAdmin}
 function openSheet(id){
-  sheetId=id;var meta=msgMeta.get(id)||{};
-  $("sheetSave").style.display=(meta.kind&&meta.kind!=="text")?"flex":"none";
-  $("sheetDelAll").style.display=canDeleteForEveryone(meta)?"flex":"none";
+  var meta=msgMeta.get(id)||{};
+  var hasSave=!!(meta.kind&&meta.kind!=="text");
+  if(!isAdmin&&!hasSave)return; /* normal user-ku text/emoji/sticker-la options-e illa */
+  sheetId=id;
+  $("sheetSave").style.display=hasSave?"flex":"none";
+  $("sheetDelMe").style.display=canDelete()?"flex":"none";
+  $("sheetDelAll").style.display=canDelete()?"flex":"none";
   $("sheet").classList.add("show");
 }
 function closeSheet(){$("sheet").classList.remove("show");sheetId=null}
@@ -587,12 +591,12 @@ function removeRow(id){
 }
 $("sheetSave").onclick=function(){var id=sheetId;closeSheet();if(id)saveMedia(id)};
 $("sheetDelMe").onclick=function(){
-  var id=sheetId;closeSheet();if(!id)return;
+  var id=sheetId;closeSheet();if(!id||!isAdmin)return;
   deletedForMe.add(id);saveDeletedForMe();removeRow(id);
   toast("Ungaluku mattum delete aachu dude");
 };
 $("sheetDelAll").onclick=async function(){
-  var id=sheetId;closeSheet();if(!id)return;
+  var id=sheetId;closeSheet();if(!id||!isAdmin)return;
   if(!confirm("Ellarukum delete aagidum dude. Confirm-a?"))return;
   toast("Delete pandren…");
   try{
@@ -633,10 +637,12 @@ function renderMessage(id,m){
   b.className="bubble"+(m.sticker?" sticker":"")+((m.kind&&m.kind!=="text")?" media":"");
   var nmRow=document.createElement("div");nmRow.className="nmRow";
   var nm=document.createElement("div");nm.className="nm";nm.style.color=nameColor(m.name);nm.textContent=m.name||"Guest";nmRow.appendChild(nm);
-  var menuBtn=document.createElement("button");menuBtn.type="button";menuBtn.className="msgMenu";menuBtn.title="Options";
-  menuBtn.innerHTML=icon("chev");
-  menuBtn.onclick=function(e){e.stopPropagation();openSheet(id)};
-  nmRow.appendChild(menuBtn);
+  if(isAdmin||(m.kind&&m.kind!=="text")){
+    var menuBtn=document.createElement("button");menuBtn.type="button";menuBtn.className="msgMenu";menuBtn.title="Options";
+    menuBtn.innerHTML=icon("chev");
+    menuBtn.onclick=function(e){e.stopPropagation();openSheet(id)};
+    nmRow.appendChild(menuBtn);
+  }
   b.appendChild(nmRow);
   if(m.kind==="text"){
     if(m.gif){var g=document.createElement("span");g.className="gifBig";g.textContent=m.text||"";b.appendChild(g);
