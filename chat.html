@@ -9,11 +9,10 @@ html,body{height:100%}body{font-family:'Segoe UI',system-ui,-apple-system,Roboto
 #gate .top{background:#008069;color:#fff;padding:16px 18px 26px}
 #gate .top b{font-size:20px}#gate .top p{font-size:13px;opacity:.85;margin-top:3px}
 #gate .card{flex:1;background:#fff;border-radius:22px 22px 0 0;margin-top:-14px;padding:22px 24px;overflow:auto}
-#dpWrap{width:104px;height:104px;margin:2px auto 6px;position:relative;cursor:pointer}
+#dpWrap{width:104px;height:104px;margin:2px auto 18px;position:relative;cursor:pointer}
 #dpImg{width:104px;height:104px;border-radius:50%;background:#dfe5e7;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;border:3px solid #25d366}
 #dpImg img{width:100%;height:100%;object-fit:cover}
 #dpCam{position:absolute;right:0;bottom:2px;width:34px;height:34px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;border:2px solid #fff}
-.dpHint{text-align:center;font-size:12.5px;color:#667781;margin-bottom:16px}
 .fld{margin-bottom:16px}.fld label{font-size:12.5px;color:#008069;font-weight:600}
 .fld .in{display:flex;align-items:center;gap:8px;border-bottom:2px solid #25d366;padding:8px 2px}
 .fld input{flex:1;border:none;outline:none;font-size:16.5px;background:none;min-width:0}
@@ -22,15 +21,12 @@ html,body{height:100%}body{font-family:'Segoe UI',system-ui,-apple-system,Roboto
 #joinBtn{width:100%;padding:14px;border:none;border-radius:999px;background:#00a884;color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,168,132,.35)}
 #joinBtn:active{transform:scale(.98)}
 .shake{animation:sh .4s}@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.note{text-align:center;font-size:12px;color:#8696a0;margin-top:14px;line-height:1.6}
 #app{display:none;flex-direction:column;height:100dvh;background:#ece5dd}
 header{display:flex;align-items:center;gap:9px;padding:8px 10px;background:#008069;color:#fff;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:5}
-header .back{font-size:20px}
-#grpDp{width:40px;height:40px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;overflow:hidden}
 header .t{flex:1;min-width:0}header .t b{font-size:16.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .t span{font-size:12px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header .ic{font-size:19px;padding:6px}
-#myDp{width:36px;height:36px;border-radius:50%;background:#dfe5e7;display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden;flex:none;cursor:pointer;border:2px solid rgba(255,255,255,.6)}
+#myDp{width:40px;height:40px;border-radius:50%;background:#dfe5e7;display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden;flex:none;cursor:pointer;border:2px solid rgba(255,255,255,.6)}
 #myDp img{width:100%;height:100%;object-fit:cover}
 #msgs{flex:1;overflow-y:auto;padding:12px 10px 6px;background-color:#ece5dd;background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1.4px);background-size:22px 22px;display:flex;flex-direction:column}
 .day{align-self:center;background:#fff;color:#54656f;font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.13);margin:4px 0 10px}
@@ -124,11 +120,9 @@ header{padding-top:calc(8px + env(safe-area-inset-top))}
 /* chinna phone */
 @media (max-width:400px){
   header{gap:6px;padding-left:7px;padding-right:7px}
-  header .back{display:none}
-  #grpDp{width:34px;height:34px;font-size:17px}
   header .t b{font-size:15px}header .t span{font-size:11px}
   header .ic{font-size:17px;padding:4px 3px}
-  #myDp{width:31px;height:31px;font-size:16px}
+  #myDp{width:34px;height:34px;font-size:17px}
   #bar{gap:5px;padding-left:5px;padding-right:5px}
   #inputWrap{padding:3px 2px 3px 2px;border-radius:23px}
   #emojiBtn,#attachBtn{font-size:21px;padding:6px 3px}
@@ -159,7 +153,7 @@ header{padding-top:calc(8px + env(safe-area-inset-top))}
 /* landscape / height kammi */
 @media (max-height:500px){
   #dpWrap,#dpImg{width:64px;height:64px}#dpImg{font-size:32px}
-  .dpHint{margin-bottom:8px}.fld{margin-bottom:10px}
+  .fld{margin-bottom:10px}
   #panel{max-height:52dvh}
   #callAvatar .big{width:72px;height:72px;font-size:36px}
   #callAvatar b{font-size:19px}
@@ -172,7 +166,6 @@ svg.icn{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 #dpImg{color:#8696a0}#dpImg svg{width:52px;height:52px}#dpCam svg{width:18px;height:18px}
 #eye{color:#54656f;padding:4px;display:flex}#eye svg{width:22px;height:22px}
 #joinBtn{display:flex;align-items:center;justify-content:center;gap:9px}#joinBtn svg{width:20px;height:20px}
-header .back{display:flex;color:#fff}#grpDp{color:#fff}#grpDp svg{width:22px;height:22px}
 header .ic{display:flex}header .ic svg{width:24px;height:24px}
 #myDp{color:#8696a0}#myDp svg{width:20px;height:20px}
 .enc svg{width:14px;height:14px;display:inline-block;vertical-align:-2px}
@@ -213,7 +206,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 #incoming .acts svg{width:30px;height:30px}
 #acceptBtn{background:#00a884}#declineBtn{background:#ea0038}#declineBtn svg{transform:rotate(135deg)}
 @media (max-width:400px){
- #grpDp svg{width:19px;height:19px}header .ic svg{width:21px;height:21px}
+ header .ic svg{width:21px;height:21px}
  #myDp svg{width:17px;height:17px}
  #emojiBtn svg,#attachBtn svg,#camBtn svg,#micBtn svg{width:21px;height:21px}
  #dpImg svg{width:44px;height:44px}
@@ -228,7 +221,6 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2L9 4.8h6L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6 5.5 12 5.5 21.2 12 21.2 12 18 18.5 12 18.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
 <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.2 6 9.2 6a17.6 17.6 0 0 1-3 3.7M6 8.2A16.9 16.9 0 0 0 2.8 12S6 18 12 18c1.2 0 2.3-.3 3.3-.7"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M10.5 6L4.5 12l6 6"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.8a8.5 8.5 0 0 1-12.4 7.5L3.5 21l1.8-4.9A8.5 8.5 0 1 1 21 11.8z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></symbol>
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.8" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.3 10.8l6-3.6v9.6l-6-3.6"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.2 3.8h3.4l1.7 4.6-2.2 1.7a13.5 13.5 0 0 0 5.8 5.8l1.7-2.2 4.6 1.7v3.4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3.2 6a2 2 0 0 1 2-2.2z"/></symbol>
@@ -247,30 +239,27 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 </defs></svg>
 
 <div id="gate">
-  <div class="top"><b><svg class="icn"><use href="#i-lock"/></svg>UV Chat</b><p>Password pota dhaan chat open aagum</p></div>
+  <div class="top"><b><svg class="icn"><use href="#i-lock"/></svg>UV Chat</b><p>Password protected</p></div>
   <div class="card" id="gateCard">
-    <div id="dpWrap" title="DP vekka tap pannunga"><div id="dpImg"><svg class="icn"><use href="#i-user"/></svg></div><div id="dpCam"><svg class="icn"><use href="#i-camera"/></svg></div></div>
-    <div class="dpHint">DP vekka photo tap pannunga (optional)</div>
-    <div class="fld"><label>Your name</label><div class="in"><input id="nameInput" placeholder="Name podunga" maxlength="30" autocomplete="off"></div></div>
-    <div class="fld"><label>Chat password</label><div class="in"><input id="passInput" type="password" placeholder="Password podunga" autocomplete="off"><button id="eye" type="button"><svg class="icn"><use href="#i-eye"/></svg></button></div></div>
-    <div id="err">Wrong password dude — correct password podunga</div>
+    <div id="dpWrap" title="DP"><div id="dpImg"><svg class="icn"><use href="#i-user"/></svg></div><div id="dpCam"><svg class="icn"><use href="#i-camera"/></svg></div></div>
+    <div class="fld"><label>Your name</label><div class="in"><input id="nameInput" placeholder="Name" maxlength="30" autocomplete="off"></div></div>
+    <div class="fld"><label>Chat password</label><div class="in"><input id="passInput" type="password" placeholder="Password" autocomplete="off"><button id="eye" type="button"><svg class="icn"><use href="#i-eye"/></svg></button></div></div>
+    <div id="err">Wrong password</div>
     <button id="joinBtn" type="button"><svg class="icn"><use href="#i-chat"/></svg>Open Chat</button>
-    <div class="note">Link yaarukitta irundhalum, password illama<br>ulla vara mudiyaadhu</div>
     <input id="dpInput" type="file" accept="image/*" hidden>
   </div>
 </div>
 <div id="app">
   <header>
-    <span class="back"><svg class="icn"><use href="#i-back"/></svg></span><div id="grpDp"><svg class="icn"><use href="#i-chat"/></svg></div>
-    <div class="t"><b>UV Chat</b><span id="members">Password room · online irukavanga call attend pannalam</span></div>
+    <div id="myDp" title="DP"><svg class="icn"><use href="#i-user"/></svg></div>
+    <div class="t"><b>UV Chat</b><span id="members">Password protected</span></div>
     <button class="ic" id="videoBtn" type="button" title="Video call"><svg class="icn"><use href="#i-video"/></svg></button><button class="ic" id="voiceBtn" type="button" title="Voice call"><svg class="icn"><use href="#i-phone"/></svg></button>
-    <div id="myDp" title="En DP — tap panni maathalam"><svg class="icn"><use href="#i-user"/></svg></div>
     <button class="ic" id="menuBtn" type="button" title="More options"><svg class="icn"><use href="#i-dots"/></svg></button>
     <div id="adminMenu"><button id="clearChatBtn" type="button"><svg class="icn"><use href="#i-trash"/></svg>Clear chat</button></div>
   </header>
   <div id="msgs">
     <div class="day">TODAY</div>
-    <div class="enc"><svg class="icn"><use href="#i-lock"/></svg> Password protected chat — password therinjavanga mattum dhaan ulla varalam<br><svg class="icn"><use href="#i-video"/></svg> Video call panna, indha room-la <b>online-la irukavanga ellarukum</b> ring pogum — accept pandravanga call-la join aavanga. Page open-la irundha dhaan ring varum.</div>
+    <div class="enc"><svg class="icn"><use href="#i-lock"/></svg> Password protected</div>
     <div id="emptyMsg">Loading chat…</div>
   </div>
   <div id="panel">
@@ -286,7 +275,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
   <div id="bar">
     <div id="inputWrap">
       <button id="emojiBtn" type="button" title="Emoji / Sticker / GIF"><svg class="icn"><use href="#i-smile"/></svg></button>
-      <textarea id="textBox" rows="1" placeholder="Message · photo/GIF paste pannalam"></textarea>
+      <textarea id="textBox" rows="1" placeholder="Message"></textarea>
       <button id="attachBtn" type="button" title="Photo / Video / GIF"><svg class="icn"><use href="#i-clip"/></svg></button>
       <button id="camBtn" type="button" title="Camera"><svg class="icn"><use href="#i-camera"/></svg></button><button id="micBtn" type="button" title="Voice note"><svg class="icn"><use href="#i-mic"/></svg></button>
     </div>
