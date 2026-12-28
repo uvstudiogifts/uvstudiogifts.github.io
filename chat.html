@@ -233,6 +233,34 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 #recTime{font-size:13px;font-weight:700;color:#c62828;font-variant-numeric:tabular-nums;flex:none}
 #recStop{width:38px;height:38px;border-radius:50%;border:none;background:#ea0038;color:#fff;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #recStop svg{width:17px;height:17px}
+/* ===== manual save + delete options ===== */
+.msgMenu{margin-left:auto;background:none;border:none;color:#8696a0;cursor:pointer;padding:2px 0 2px 8px;display:flex;flex:none}
+.msgMenu svg{width:18px;height:18px}
+.bubble.sticker .msgMenu{color:#54656f}
+.mediaWrap{position:relative}
+.saveBtn{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:5px;border:none;cursor:pointer;background:rgba(11,20,26,.72);color:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;font-family:inherit}
+.saveBtn svg{width:16px;height:16px}
+.saveBtn:active{transform:scale(.95)}
+.mediaWrap.isVideo .saveBtn{bottom:48px}
+.bubble.media img{cursor:pointer}
+#sheet{position:fixed;inset:0;z-index:96;background:rgba(11,20,26,.45);display:none;align-items:flex-end;justify-content:center}
+#sheet.show{display:flex}
+#sheetCard{background:#fff;width:min(520px,100%);border-radius:18px 18px 0 0;padding:10px 10px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+#sheetCard .grab{width:44px;height:5px;border-radius:99px;background:#d1d7db;margin:2px auto 10px}
+.sheetBtn{display:flex;align-items:center;gap:13px;width:100%;border:none;background:none;padding:14px 12px;font-size:15.5px;font-weight:600;color:#111b21;border-radius:12px;cursor:pointer;text-align:left;font-family:inherit}
+.sheetBtn:active{background:#f0f2f5}
+.sheetBtn svg{width:22px;height:22px;flex:none;color:#54656f}
+.sheetBtn.danger{color:#c62828}.sheetBtn.danger svg{color:#c62828}
+.sheetBtn.cancel{justify-content:center;color:#54656f;border-top:1px solid #e9edef;margin-top:6px;border-radius:0 0 12px 12px}
+#viewer{position:fixed;inset:0;z-index:97;background:rgba(11,20,26,.97);display:none;flex-direction:column}
+#viewer.show{display:flex}
+#viewerTop{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff;flex:none}
+#viewerTop b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewerClose,#viewerSave{border:none;cursor:pointer;color:#fff;display:flex;align-items:center;gap:6px;font-family:inherit;font-weight:700}
+#viewerClose{background:none;padding:6px}#viewerClose svg{width:26px;height:26px}
+#viewerSave{background:#00a884;border-radius:999px;padding:9px 16px;font-size:14px}
+#viewerSave svg{width:18px;height:18px}
+#viewerImg{flex:1;min-height:0;width:100%;object-fit:contain}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.4"/></symbol>
@@ -257,6 +285,9 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V7M6.5 7l.9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7M10 11v6M14 11v6"/></symbol>
 <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7 10.5l5 5 5-5"/><path d="M4 19.5h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
 <symbol id="i-tick" viewBox="0 0 24 16"><path d="M1.5 9.5L6 13.5 14.5 3M9.5 12.8l1.6 1.4L20 3.5"/></symbol>
 </defs></svg>
 
@@ -330,6 +361,13 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     <div><button class="callBtn" id="endBtn" type="button"><svg class="icn"><use href="#i-phone"/></svg></button><div class="callLbl">End</div></div>
   </div>
 </div>
+<div id="sheet"><div id="sheetCard"><div class="grab"></div>
+<button class="sheetBtn" id="sheetSave" type="button"><svg class="icn"><use href="#i-download"/></svg>Save / Download</button>
+<button class="sheetBtn danger" id="sheetDelMe" type="button"><svg class="icn"><use href="#i-trash"/></svg>Delete for me</button>
+<button class="sheetBtn danger" id="sheetDelAll" type="button"><svg class="icn"><use href="#i-trash"/></svg>Delete for everyone</button>
+<button class="sheetBtn cancel" id="sheetCancel" type="button">Cancel</button>
+</div></div>
+<div id="viewer"><div id="viewerTop"><button id="viewerClose" type="button" title="Close"><svg class="icn"><use href="#i-x"/></svg></button><b id="viewerName">Photo</b><button id="viewerSave" type="button"><svg class="icn"><use href="#i-download"/></svg>Save</button></div><img id="viewerImg" alt="shared photo"></div>
 <div id="toast"></div>
 <script>
 var FB_CONFIG={apiKey:"AIzaSyAImvsJ1C6b3QKL544QnwqFHArk6TsKtHg",authDomain:"uv-studio-gifts.firebaseapp.com",projectId:"uv-studio-gifts",messagingSenderId:"267887543173",appId:"1:267887543173:web:ec429ddc7cb66cda75faec",measurementId:"G-LJETQ24XY4"};
@@ -347,7 +385,8 @@ var isAdmin=localStorage.getItem("uvChatAdmin")==="1";
 var $=function(id){return document.getElementById(id)};
 var myName=localStorage.getItem("uvChatName")||localStorage.getItem("uvOpenChatName")||"";
 var myDp=localStorage.getItem("uvChatDp")||"";
-var myUid="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+var myUid=localStorage.getItem("uvChatUid")||"";
+if(!myUid){myUid="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{localStorage.setItem("uvChatUid",myUid)}catch(e){}}
 var entered=false,enteredAt=0;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
 function icon(n){return '<svg class="icn"><use href="#i-'+n+'"/></svg>'}
@@ -385,7 +424,10 @@ $("joinBtn").onclick=join;
 $("passInput").addEventListener("keydown",function(e){if(e.key==="Enter")join()});
 $("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("passInput").focus()});
 /* ---------- messages ---------- */
-var mediaParts=new Map(),mediaState=new Map(),rendered=new Set();
+var mediaParts=new Map(),mediaState=new Map(),rendered=new Set(),msgMeta=new Map();
+var deletedForMe=new Set();
+try{JSON.parse(localStorage.getItem("uvChatDeletedForMe")||"[]").forEach(function(x){deletedForMe.add(x)})}catch(e){}
+function saveDeletedForMe(){try{localStorage.setItem("uvChatDeletedForMe",JSON.stringify(Array.from(deletedForMe).slice(-1000)))}catch(e){}}
 function b64ToBlobUrl(b64,mime){var bin=atob(b64),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:mime||"application/octet-stream"}))}
 function tryAssemble(id){var st=mediaState.get(id);if(!st||st.url)return;var parts=mediaParts.get(id);if(!parts||parts.size<st.total)return;
   var b64="";for(var i=0;i<st.total;i++)b64+=parts.get(i);
@@ -443,15 +485,85 @@ function buildVoiceNote(slot,st){
     paint();
   }).catch(function(){/* decode fail-na placeholder bars + native duration */});
 }
+function mediaExt(mime){var map={"image/jpeg":"jpg","image/png":"png","image/gif":"gif","image/webp":"webp","video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","audio/webm":"webm","audio/mp4":"m4a","audio/ogg":"ogg","audio/mpeg":"mp3"};return map[(mime||"").split(";")[0]]||"bin"}
+/* Manual save mattum dhaan: Save tap pannina dhaan download aagum, auto-save illa */
+function saveMedia(id){
+  var st=mediaState.get(id);
+  if(!st||!st.url){toast("Media innum load aagala dude — konjam wait pannunga");return}
+  var meta=msgMeta.get(id)||{},kind=meta.kind||"media";
+  var d=new Date(),pad=function(n){return ("0"+n).slice(-2)};
+  var fname="UV-Chat-"+kind+"-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"."+mediaExt(st.mime);
+  var a=document.createElement("a");a.href=st.url;a.download=fname;
+  document.body.appendChild(a);a.click();a.remove();
+  toast("Save aagudhu dude — downloads-la paarunga");
+}
+var viewerId=null;
+function openViewer(id){
+  var st=mediaState.get(id);if(!st||!st.url)return;
+  viewerId=id;$("viewerImg").src=st.url;
+  var meta=msgMeta.get(id)||{};$("viewerName").textContent=meta.name||"Photo";
+  $("viewer").classList.add("show");
+}
+$("viewerClose").onclick=function(){$("viewer").classList.remove("show");$("viewerImg").removeAttribute("src");viewerId=null};
+$("viewerSave").onclick=function(){if(viewerId)saveMedia(viewerId)};
+$("viewer").addEventListener("click",function(e){if(e.target===$("viewerImg"))$("viewerClose").click()});
+var sheetId=null;
+function canDeleteForEveryone(meta){return !!(meta&&(meta.mine||isAdmin))}
+function openSheet(id){
+  sheetId=id;var meta=msgMeta.get(id)||{};
+  $("sheetSave").style.display=(meta.kind&&meta.kind!=="text")?"flex":"none";
+  $("sheetDelAll").style.display=canDeleteForEveryone(meta)?"flex":"none";
+  $("sheet").classList.add("show");
+}
+function closeSheet(){$("sheet").classList.remove("show");sheetId=null}
+$("sheetCancel").onclick=closeSheet;
+$("sheet").addEventListener("click",function(e){if(e.target===$("sheet"))closeSheet()});
+function removeRow(id){
+  var rr=document.querySelector('[data-mid="'+id+'"]');if(rr)rr.remove();
+  rendered.delete(id);msgMeta.delete(id);mediaParts.delete(id);
+  var st=mediaState.get(id);if(st&&st.url)URL.revokeObjectURL(st.url);
+  mediaState.delete(id);
+}
+$("sheetSave").onclick=function(){var id=sheetId;closeSheet();if(id)saveMedia(id)};
+$("sheetDelMe").onclick=function(){
+  var id=sheetId;closeSheet();if(!id)return;
+  deletedForMe.add(id);saveDeletedForMe();removeRow(id);
+  toast("Ungaluku mattum delete aachu dude");
+};
+$("sheetDelAll").onclick=async function(){
+  var id=sheetId;closeSheet();if(!id)return;
+  if(!confirm("Ellarukum delete aagidum dude. Confirm-a?"))return;
+  toast("Delete pandren…");
+  try{
+    await ensureDb();
+    var parts=await FB.getDocs(FB.query(msgsCol,FB.where("partOf","==",id)));
+    var batch=FB.writeBatch(db);
+    parts.docs.forEach(function(d){batch.delete(d.ref)});
+    batch.delete(FB.doc(msgsCol,id));
+    await batch.commit();
+    deletedForMe.add(id);saveDeletedForMe();removeRow(id);
+    toast("Ellarukum delete aachu dude");
+  }catch(e){toast("Delete aagala — check internet and try again.")}
+};
 function fillMedia(slot,st){slot.innerHTML="";var el;
   if((st.mime||"").indexOf("video")===0){el=document.createElement("video");el.controls=true;el.playsInline=true;el.preload="metadata"}
   else if((st.mime||"").indexOf("audio")===0){buildVoiceNote(slot,st);return}
   else{el=document.createElement("img");el.alt="shared image";el.loading="lazy"}
-  el.src=st.url;slot.appendChild(el)}
+  el.src=st.url;
+  var wrap=document.createElement("div");wrap.className="mediaWrap"+(el.tagName==="VIDEO"?" isVideo":"");
+  wrap.appendChild(el);
+  var mid=slot.dataset.media;
+  if(el.tagName==="IMG")el.onclick=function(){openViewer(mid)};
+  var sb=document.createElement("button");sb.type="button";sb.className="saveBtn";sb.title="Save";
+  sb.innerHTML=icon("download")+"Save";
+  sb.onclick=function(e){e.stopPropagation();saveMedia(mid)};
+  wrap.appendChild(sb);slot.appendChild(wrap)}
 function renderMessage(id,m){
+  if(deletedForMe.has(id))return;
   if(rendered.has(id))return;rendered.add(id);
   var empty=$("emptyMsg");if(empty)empty.remove();
-  var mine=m.uid?m.uid===myUid:m.name===myName;
+  var mine=m.uid?(m.uid===myUid||m.name===myName):m.name===myName;
+  msgMeta.set(id,{kind:m.kind||"text",mime:m.mime||"",name:m.name||"",mine:mine});
   var row=document.createElement("div");row.className="row "+(mine?"me":"other");row.dataset.mid=id;
   var av=document.createElement("div");av.className="av";
   var dp=mine?myDp:m.dp;
@@ -460,6 +572,10 @@ function renderMessage(id,m){
   b.className="bubble"+(m.sticker?" sticker":"")+((m.kind&&m.kind!=="text")?" media":"");
   var nmRow=document.createElement("div");nmRow.className="nmRow";
   var nm=document.createElement("div");nm.className="nm";nm.style.color=nameColor(m.name);nm.textContent=m.name||"Guest";nmRow.appendChild(nm);
+  var menuBtn=document.createElement("button");menuBtn.type="button";menuBtn.className="msgMenu";menuBtn.title="Options";
+  menuBtn.innerHTML=icon("chev");
+  menuBtn.onclick=function(e){e.stopPropagation();openSheet(id)};
+  nmRow.appendChild(menuBtn);
   b.appendChild(nmRow);
   if(m.kind==="text"){
     if(m.gif){var g=document.createElement("span");g.className="gifBig";g.textContent=m.text||"";b.appendChild(g);
@@ -476,6 +592,19 @@ function renderMessage(id,m){
   var meta=document.createElement("span");meta.className="meta";
   meta.innerHTML=fmtTime(m.ts)+(mine?' <span class="tick">'+icon("tick")+"</span>":"");
   b.appendChild(meta);row.appendChild(av);row.appendChild(b);
+  b.addEventListener("contextmenu",function(e){e.preventDefault();openSheet(id)});
+  var pressTimer=0,pressX=0,pressY=0;
+  b.addEventListener("touchstart",function(e){
+    if(e.target.closest("button,video,.vnWave"))return;
+    var t=e.touches[0];pressX=t.clientX;pressY=t.clientY;
+    pressTimer=setTimeout(function(){openSheet(id)},550);
+  },{passive:true});
+  b.addEventListener("touchmove",function(e){
+    var t=e.touches[0];
+    if(Math.abs(t.clientX-pressX)>10||Math.abs(t.clientY-pressY)>10)clearTimeout(pressTimer);
+  },{passive:true});
+  b.addEventListener("touchend",function(){clearTimeout(pressTimer)});
+  b.addEventListener("touchcancel",function(){clearTimeout(pressTimer)});
   var stick=nearBottom();$("msgs").appendChild(row);if(stick||mine)scrollDown();
 }
 function sysMsg(t,icn){var d=document.createElement("div");d.className="sys";d.innerHTML=icon(icn||"video")+"<span></span>";d.lastChild.textContent=t;$("msgs").appendChild(d);scrollDown()}
@@ -486,7 +615,7 @@ async function startListening(){
   var q=FB.query(msgsCol,FB.orderBy("ts"),FB.limitToLast(300));
   FB.onSnapshot(q,function(snap){
     snap.docChanges().forEach(function(ch){
-      if(ch.type==="removed"){var rr=document.querySelector('[data-mid="'+ch.doc.id+'"]');if(rr)rr.remove();rendered.delete(ch.doc.id);return}
+      if(ch.type==="removed"){removeRow(ch.doc.id);return}
       if(ch.type!=="added")return;
       var m=ch.doc.data();
       if(m.kind==="chat-clear"){applyClear(ch.doc.id);return}
@@ -511,7 +640,7 @@ var clearSeen=new Set();
 function applyClear(markerId){
   if(clearSeen.has(markerId))return;clearSeen.add(markerId);
   document.querySelectorAll("#msgs .row,#msgs .sys").forEach(function(el){el.remove()});
-  rendered.clear();mediaParts.clear();mediaState.clear();
+  rendered.clear();mediaParts.clear();mediaState.clear();msgMeta.clear();
   var em=$("emptyMsg");if(!em){em=document.createElement("div");em.id="emptyMsg";$("msgs").appendChild(em)}
   em.textContent="Chat cleared — pudhu message anupunga!";
 }
