@@ -554,14 +554,38 @@ $("micBtn").onclick=function(){
   }).catch(function(){toast("Mic permission kudutha dhaan voice note varum dude")});
 };
 /* ---------- free group call (WebRTC mesh, Firestore signaling in same room) ---------- */
+/* Fix v4: STUN mattum irundha mobile data / vera network-la media connect aagama
+   "Connecting…" laye nikkum. Adhukku free TURN relay (OpenRelay + FreeSTUN)
+   add panniyachu. Koodave signaling order race (ICE offer-ku munna vandha
+   drop aagardhu), duplicate join, ICE restart, join retry ellame fix. */
+var ICE_SERVERS=[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"},
+  {urls:"stun:stun2.l.google.com:19302"},
+  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:80?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
+  {urls:"turn:freestun.net:3478",username:"free",credential:"free"},
+  {urls:"turn:freestun.net:3478?transport=tcp",username:"free",credential:"free"}
+];
 var callStream=null,callTimer=null,callSecs=0,callIsVideo=true,facing="user";
 var callId=null,peers={},peerNames={},pendingInvite=null,ringTimer=null,ringCtx=null;
+var joinRetryTimer=null,joinTries=0,orphanIce={},sigChain=Promise.resolve();
 function fmtT(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
 async function signal(to,type,data){
+  var cid=callId;if(!cid)return;
   try{await ensureDb()}catch(e){return}
-  var o={kind:"call-signal",callId:callId,from:myUid,to:to,type:type,name:myName,ts:FB.serverTimestamp()};
+  var o={kind:"call-signal",callId:cid,from:myUid,to:to,type:type,name:myName,ts:FB.serverTimestamp()};
   if(data)for(var k in data)o[k]=data[k];
   return FB.addDoc(msgsCol,o).catch(function(){});
+}
+function anyConnected(){
+  return Object.keys(peers).some(function(uid){
+    var pc=peers[uid];
+    return pc&&(pc.connectionState==="connected"||pc.iceConnectionState==="connected"||pc.iceConnectionState==="completed");
+  });
 }
 function callStatusUpdate(){
   var n=Object.keys(peers).length;
@@ -572,45 +596,120 @@ function callStatusUpdate(){
 function startTimer(){if(callTimer)return;callTimer=setInterval(function(){callSecs++;
   if(!Object.keys(peers).length)callStatusUpdate();
   else $("callStatus").textContent=(callIsVideo?"Video call":"Voice call")+" · "+fmtT(callSecs)},1000)}
+function tileStatus(uid,text){
+  var t=$("tile-"+uid);if(!t)return;
+  var s=t.querySelector(".tstat");if(s)s.textContent=text;
+}
 function makeTile(uid,name){
+  var old=$("tile-"+uid);if(old)return old;
   var t=document.createElement("div");t.className="tile";t.id="tile-"+uid;
-  t.innerHTML='<div class="tav"><div class="circ"></div><div>Connecting…</div></div><div class="tnm"></div>';
+  t.innerHTML='<div class="tav"><div class="circ"></div><div class="tstat">Connecting…</div></div><div class="tnm"></div>';
   t.querySelector(".circ").textContent=(name||"?").trim().charAt(0).toUpperCase();
   t.querySelector(".tnm").textContent=name||"Guest";
   $("remoteGrid").appendChild(t);return t;
 }
-function createPeer(uid,name){
+function flushIce(pc){
+  if(!pc||!pc._iceQ||!pc._iceQ.length)return;
+  var q=pc._iceQ;pc._iceQ=[];
+  q.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
+}
+function markConnected(uid){
+  var tile=$("tile-"+uid);
+  tileStatus(uid,"Connected");
+  if(tile&&callIsVideo){var tav=tile.querySelector(".tav");if(tav)tav.style.display="none"}
+  if(joinRetryTimer){clearInterval(joinRetryTimer);joinRetryTimer=null}
+  startTimer();callStatusUpdate();
+}
+function restartPeer(uid){
+  var pc=peers[uid];
+  if(!pc||!callId||pc._restarting)return;
+  if((pc._restarts||0)>=3){tileStatus(uid,"Connect aagala — network check pannunga");return}
+  pc._restarting=true;pc._restarts=(pc._restarts||0)+1;
+  tileStatus(uid,"Reconnecting…");
+  var tile=$("tile-"+uid);
+  if(tile){var tav=tile.querySelector(".tav");if(tav)tav.style.display="flex"}
+  setTimeout(function(){if(peers[uid]===pc)pc._restarting=false},7000);
+  if(pc._isOfferer)doOffer(uid,true).catch(function(){});
+  else signal(uid,"restart",{});
+}
+function createPeer(uid,name,isOfferer){
   if(peers[uid])return peers[uid];
-  var pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
+  var pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:4,bundlePolicy:"max-bundle",rtcpMuxPolicy:"require"});
   peers[uid]=pc;peerNames[uid]=name||"Guest";
+  pc._isOfferer=!!isOfferer;pc._iceQ=orphanIce[uid]||[];delete orphanIce[uid];
+  pc._restarts=0;pc._restarting=false;pc._offered=false;
   makeTile(uid,name);
   if(callStream)callStream.getTracks().forEach(function(tr){pc.addTrack(tr,callStream)});
   pc.onicecandidate=function(e){if(e.candidate)signal(uid,"ice",{candidate:JSON.stringify(e.candidate)})};
   pc.ontrack=function(e){
     var tile=$("tile-"+uid);if(!tile)return;
     var v=tile.querySelector("video");
-    if(!v){v=document.createElement("video");v.autoplay=true;v.playsInline=true;tile.insertBefore(v,tile.firstChild)}
-    v.srcObject=e.streams[0];
-    var tav=tile.querySelector(".tav");if(tav)tav.style.display=callIsVideo?"none":"flex";
+    if(!v){v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");tile.insertBefore(v,tile.firstChild)}
+    if(e.streams&&e.streams[0])v.srcObject=e.streams[0];
+    else{var ms=v.srcObject||new MediaStream();ms.addTrack(e.track);v.srcObject=ms}
+    v.muted=false;
+    var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(function(){v.play().catch(function(){})},600)});
+    if(callIsVideo){var tav=tile.querySelector(".tav");if(tav)tav.style.display="none"}
+    else tileStatus(uid,"Connected");
     startTimer();callStatusUpdate();
   };
+  pc.oniceconnectionstatechange=function(){
+    var st=pc.iceConnectionState;
+    if(st==="connected"||st==="completed")markConnected(uid);
+    else if(st==="disconnected"){
+      tileStatus(uid,"Reconnecting…");
+      setTimeout(function(){
+        if(peers[uid]===pc&&(pc.iceConnectionState==="disconnected"||pc.iceConnectionState==="failed"))restartPeer(uid);
+      },4000);
+    }
+    else if(st==="failed")restartPeer(uid);
+  };
   pc.onconnectionstatechange=function(){
-    if(["failed","disconnected","closed"].indexOf(pc.connectionState)>-1)removePeer(uid);
+    var st=pc.connectionState;
+    if(st==="connected")markConnected(uid);
+    else if(st==="failed")restartPeer(uid);
+    else if(st==="closed")removePeer(uid);
+    /* "disconnected" transient — udane peer-a remove panna koodadhu */
   };
   callStatusUpdate();
   return pc;
 }
 function removePeer(uid){
   if(peers[uid]){try{peers[uid].close()}catch(e){}delete peers[uid]}
+  delete orphanIce[uid];
   var t=$("tile-"+uid);if(t)t.remove();
   if(callId)callStatusUpdate();
 }
-async function offerTo(uid,name){
-  var pc=createPeer(uid,name);
-  var off=await pc.createOffer();await pc.setLocalDescription(off);
-  signal(uid,"offer",{sdp:JSON.stringify(pc.localDescription)});
+async function doOffer(uid,restart){
+  var pc=peers[uid];if(!pc)return;
+  if(pc.signalingState!=="stable"&&!restart&&pc.localDescription){
+    /* offer already anupiyachu, answer varala — adhe offer-a marupadiyum anupu */
+    signal(uid,"offer",{sdp:JSON.stringify(pc.localDescription)});
+    return;
+  }
+  var off=await pc.createOffer(restart?{iceRestart:true}:undefined);
+  await pc.setLocalDescription(off);
+  pc._offered=true;
+  signal(uid,"offer",{sdp:JSON.stringify(pc.localDescription),restart:restart?1:0});
 }
-async function handleSignal(m){
+async function offerTo(uid,name){
+  var pc=peers[uid];
+  if(pc){
+    if(pc.connectionState==="connected"||pc.iceConnectionState==="connected"||pc.iceConnectionState==="completed")return;
+    if(pc.iceConnectionState==="failed"||pc.iceConnectionState==="disconnected"){restartPeer(uid);return}
+    if(pc._offered&&!pc.remoteDescription){await doOffer(uid,false);return}
+    if(pc.remoteDescription)return;
+  }else{
+    pc=createPeer(uid,name,true);
+  }
+  await doOffer(uid,false);
+}
+function handleSignal(m){
+  /* Signals onnu pinna onnu process pannanum — illana ICE/offer order maari drop aagidum */
+  sigChain=sigChain.then(function(){return handleSignalInner(m)}).catch(function(){});
+  return sigChain;
+}
+async function handleSignalInner(m){
   if(!entered||m.from===myUid)return;
   if(m.type==="leave"){
     if(callId&&m.callId===callId)removePeer(m.from);
@@ -621,21 +720,40 @@ async function handleSignal(m){
   try{
     if(m.type==="join"){
       await offerTo(m.from,m.name);
+    }else if(m.type==="restart"&&m.to===myUid){
+      var pcr=peers[m.from];
+      if(pcr&&pcr._isOfferer)restartPeer(m.from);
+      else if(!pcr)await offerTo(m.from,m.name);
     }else if(m.type==="offer"&&m.to===myUid){
-      var pc=createPeer(m.from,m.name);
+      var pc=peers[m.from];
+      if(pc&&pc.signalingState==="have-local-offer"){
+        /* rendu perum ore nerathula offer panna glare — chinna uid rollback pannum */
+        if(myUid>m.from)return;
+        try{await pc.setLocalDescription({type:"rollback"})}catch(e){}
+        pc._offered=false;pc._isOfferer=false;
+      }
+      if(!pc)pc=createPeer(m.from,m.name,false);
       await pc.setRemoteDescription(JSON.parse(m.sdp));
+      flushIce(pc);
       var ans=await pc.createAnswer();await pc.setLocalDescription(ans);
       signal(m.from,"answer",{sdp:JSON.stringify(pc.localDescription)});
-      if(pc._iceQ){for(var i=0;i<pc._iceQ.length;i++)await pc.addIceCandidate(pc._iceQ[i]).catch(function(){});pc._iceQ=[]}
+      flushIce(pc);
     }else if(m.type==="answer"&&m.to===myUid){
       var pc2=peers[m.from];if(!pc2)return;
+      if(pc2.signalingState!=="have-local-offer")return;
       await pc2.setRemoteDescription(JSON.parse(m.sdp));
-      if(pc2._iceQ){for(var j=0;j<pc2._iceQ.length;j++)await pc2.addIceCandidate(pc2._iceQ[j]).catch(function(){});pc2._iceQ=[]}
+      flushIce(pc2);
     }else if(m.type==="ice"&&m.to===myUid){
-      var pc3=peers[m.from];if(!pc3)return;
       var cand=JSON.parse(m.candidate);
+      var pc3=peers[m.from];
+      if(!pc3){
+        /* offer innum varala — candidate-a drop pannama queue-la vei */
+        (orphanIce[m.from]=orphanIce[m.from]||[]).push(cand);
+        if(orphanIce[m.from].length>60)orphanIce[m.from].shift();
+        return;
+      }
       if(pc3.remoteDescription)await pc3.addIceCandidate(cand).catch(function(){});
-      else{(pc3._iceQ=pc3._iceQ||[]).push(cand)}
+      else pc3._iceQ.push(cand);
     }
   }catch(e){}
 }
@@ -644,6 +762,7 @@ function ring(on){
   if(!on)return;
   var beep=function(){try{
     ringCtx=ringCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ringCtx.state==="suspended")ringCtx.resume();
     var o=ringCtx.createOscillator(),g=ringCtx.createGain();
     o.frequency.value=880;g.gain.value=0.06;o.connect(g);g.connect(ringCtx.destination);
     o.start();o.stop(ringCtx.currentTime+0.35);
@@ -674,15 +793,28 @@ async function openCallUI(isVideo){
   $("muteBtn").classList.remove("off");$("muteBtn").innerHTML=icon("mic");
   $("vidToggleBtn").classList.remove("off");
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("no-media");
-  callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:isVideo?{facingMode:facing}:false});
-  if(isVideo)$("localVideo").srcObject=callStream;
+  try{
+    callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:isVideo?{facingMode:{ideal:facing}}:false});
+  }catch(e){
+    if(!isVideo)throw e;
+    /* Desktop-la camera illa / vera app use pandra — voice mattumachu connect aaganum */
+    callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    callIsVideo=false;
+    $("localVideo").style.display="none";
+    $("vidToggleBtn").style.opacity=".35";
+    toast("Camera varala dude — voice call-a connect pandren");
+  }
+  if(callIsVideo){
+    $("localVideo").srcObject=callStream;
+    var p=$("localVideo").play();if(p&&p.catch)p.catch(function(){});
+  }
 }
 async function startCall(isVideo){
   if(callId)return;
   callId="c"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
   try{
     await openCallUI(isVideo);
-    await postDoc({kind:"call-invite",callId:callId,video:isVideo});
+    await postDoc({kind:"call-invite",callId:callId,video:callIsVideo});
     callStatusUpdate();
   }catch(e){
     $("callStatus").textContent="Camera/mic permission kudutha dhaan call varum dude";
@@ -699,6 +831,14 @@ async function acceptCall(){
     await openCallUI(!!inv.video);
     await signal("all","join",{});
     callStatusUpdate();
+    /* Join signal miss aana / offer varalana marupadiyum join anupu */
+    joinTries=1;
+    if(joinRetryTimer)clearInterval(joinRetryTimer);
+    joinRetryTimer=setInterval(function(){
+      if(!callId||anyConnected()||Object.keys(peers).length){clearInterval(joinRetryTimer);joinRetryTimer=null;return}
+      if(joinTries>=4){clearInterval(joinRetryTimer);joinRetryTimer=null;return}
+      joinTries++;signal("all","join",{});
+    },4000);
   }catch(e){
     $("callStatus").textContent="Camera/mic permission kudutha dhaan call varum dude";
     setTimeout(function(){endCall(true)},1600);
@@ -707,6 +847,8 @@ async function acceptCall(){
 function endCall(silent){
   var was=callSecs,wasVideo=callIsVideo,had=!!callId;
   if(callId)signal("all","leave",{});
+  if(joinRetryTimer){clearInterval(joinRetryTimer);joinRetryTimer=null}
+  orphanIce={};
   Object.keys(peers).forEach(removePeer);peers={};
   $("remoteGrid").innerHTML="";
   if(callTimer)clearInterval(callTimer);callTimer=null;
@@ -726,7 +868,7 @@ $("vidToggleBtn").onclick=function(){if(!callStream||!callIsVideo)return;var t=c
   t.enabled=!t.enabled;this.classList.toggle("off",!t.enabled);$("localVideo").style.display=t.enabled?"block":"none"};
 $("flipBtn").onclick=function(){if(!callStream||!callIsVideo)return;
   facing=facing==="user"?"environment":"user";
-  navigator.mediaDevices.getUserMedia({video:{facingMode:facing}}).then(function(st){
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}}}).then(function(st){
     var nt=st.getVideoTracks()[0],ot=callStream.getVideoTracks()[0];
     if(ot){callStream.removeTrack(ot);ot.stop()}callStream.addTrack(nt);
     $("localVideo").srcObject=callStream;$("localVideo").style.transform=facing==="user"?"scaleX(-1)":"none";
