@@ -266,6 +266,36 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 .saveBtn svg{width:16px;height:16px}
 .saveBtn:active{transform:scale(.95)}
 .mediaWrap.isVideo .saveBtn{bottom:48px}
+/* GIF providers v14 */
+#gifBox{display:none}
+#gifSearchRow{display:flex;gap:8px;margin-bottom:8px}
+#gifSearch{flex:1;min-width:0;border:1px solid #d1d7db;border-radius:999px;padding:10px 14px;font-size:15px;font-family:inherit;outline:none;background:#fff}
+#gifSearch:focus{border-color:#00a884}
+#gifGoBtn{border:none;border-radius:999px;background:#00a884;color:#fff;font-weight:700;font-size:14px;padding:0 18px;cursor:pointer;font-family:inherit;flex:none}
+#gifChips{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+#gifChips button{border:1px solid #d1d7db;background:#fff;color:#54656f;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+#gifChips button.on{background:#008069;border-color:#008069;color:#fff}
+#gifStatus{font-size:12.5px;color:#54656f;line-height:1.55;margin:2px 2px 8px}
+#gifStatus b{color:#008069}
+#gridGifResults{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+@media(min-width:768px){#gridGifResults{grid-template-columns:repeat(4,1fr)}}
+.gifRes{position:relative;border:none;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#dfe5e7;aspect-ratio:1/1;font-family:inherit}
+.gifRes img{width:100%;height:100%;object-fit:cover;display:block}
+.gifRes .prov{position:absolute;left:5px;bottom:5px;background:rgba(11,20,26,.75);color:#fff;font-size:10px;font-weight:800;letter-spacing:.4px;padding:3px 8px;border-radius:999px}
+.gifRes:active{transform:scale(.97)}
+#gifQuickTitle{font-size:12.5px;font-weight:700;color:#54656f;margin:12px 2px 8px}
+#gifPanel{position:fixed;inset:0;z-index:96;background:rgba(11,20,26,.5);display:none;align-items:flex-end;justify-content:center}
+#gifPanel.show{display:flex}
+#gifCard{background:#fff;width:min(520px,100%);max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+#gifCard h3{font-size:17px;display:flex;align-items:center;gap:9px;margin-bottom:8px}
+#gifCard h3 svg{width:22px;height:22px;color:#008069}
+#gifCard h3 button{margin-left:auto;background:none;border:none;cursor:pointer;color:#54656f;display:flex;padding:4px}
+#gifCard h3 button svg{width:24px;height:24px;color:#54656f}
+#gifCard p{font-size:13px;color:#54656f;line-height:1.6;margin-bottom:12px}
+#gifCard p a{color:#008069;font-weight:700}
+#gifCard .fld{margin-bottom:12px}
+#saveGifKeysBtn{width:100%;padding:13px;border:none;border-radius:999px;background:#00a884;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;margin:6px 0 4px}
+#saveGifKeysBtn:disabled{opacity:.5}
 .bubble.media img{cursor:pointer}
 #sheet{position:fixed;inset:0;z-index:96;background:rgba(11,20,26,.45);display:none;align-items:flex-end;justify-content:center}
 #sheet.show{display:flex}
@@ -333,7 +363,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     <div class="t"><b>UV Chat</b><span id="members">Password protected</span></div>
     <button class="ic" id="videoBtn" type="button" title="Video call"><svg class="icn"><use href="#i-video"/></svg></button><button class="ic" id="voiceBtn" type="button" title="Voice call"><svg class="icn"><use href="#i-phone"/></svg></button>
     <button class="ic" id="menuBtn" type="button" title="More options"><svg class="icn"><use href="#i-dots"/></svg></button>
-    <div id="adminMenu"><button id="createUserMenuBtn" type="button"><svg class="icn"><use href="#i-userplus"/></svg>Create user</button><button id="clearChatBtn" type="button"><svg class="icn"><use href="#i-trash"/></svg>Clear chat</button></div>
+    <div id="adminMenu"><button id="createUserMenuBtn" type="button"><svg class="icn"><use href="#i-userplus"/></svg>Create user</button><button id="gifKeysMenuBtn" type="button"><svg class="icn"><use href="#i-film"/></svg>GIF API keys</button><button id="clearChatBtn" type="button"><svg class="icn"><use href="#i-trash"/></svg>Clear chat</button></div>
   </header>
   <div id="msgs">
     <div class="day">TODAY</div>
@@ -348,7 +378,19 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     </div>
     <div class="grid" id="gridEmoji"></div>
     <div class="grid stick" id="gridSticker" style="display:none"></div>
-    <div class="grid gif" id="gridGif" style="display:none"></div>
+    <div id="gifBox">
+      <div id="gifSearchRow"><input id="gifSearch" placeholder="Search GIFs — GIPHY · Tenor · KLIPY" autocomplete="off" maxlength="50"><button id="gifGoBtn" type="button">Search</button></div>
+      <div id="gifChips">
+        <button type="button" data-prov="all" class="on">All</button>
+        <button type="button" data-prov="giphy">GIPHY</button>
+        <button type="button" data-prov="tenor">Tenor</button>
+        <button type="button" data-prov="klipy">KLIPY</button>
+      </div>
+      <div id="gifStatus"></div>
+      <div id="gridGifResults"></div>
+      <div id="gifQuickTitle">Quick GIFs</div>
+      <div class="grid gif" id="gridGif"></div>
+    </div>
   </div>
   <div id="recBar"><div id="recDot"></div><canvas id="recCanvas"></canvas><div id="recTime">0:00</div><button id="recStop" type="button" title="Stop and send"><svg class="icn"><use href="#i-stop"/></svg></button></div>
   <div id="bar">
@@ -395,6 +437,14 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 <div id="userListTitle">USERS</div>
 <div id="userList"><div id="userEmpty">Loading…</div></div>
 </div></div>
+<div id="gifPanel"><div id="gifCard">
+<h3><svg class="icn"><use href="#i-film"/></svg>GIF API keys<button id="gifPanelClose" type="button" title="Close"><svg class="icn"><use href="#i-x"/></svg></button></h3>
+<p>Search checks <b>GIPHY, Tenor and KLIPY</b> together, with the content filter off (least censored setting each provider allows). GIPHY and KLIPY need a free API key — get one from <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">developers.giphy.com</a> and <a href="https://partner.klipy.com/api-keys" target="_blank" rel="noopener">partner.klipy.com</a>, then paste the keys here. Keys are saved for the whole chat room, so every user gets GIF search. Note: Google shut down the Tenor API on 30 June 2026, so Tenor returns no results even with a key — it is kept here in case it ever comes back.</p>
+<div class="fld"><label>GIPHY API key</label><div class="in"><input id="gifKeyGiphy" placeholder="GIPHY key" autocomplete="off"></div></div>
+<div class="fld"><label>KLIPY API key</label><div class="in"><input id="gifKeyKlipy" placeholder="KLIPY key" autocomplete="off"></div></div>
+<div class="fld"><label>Tenor API key (API discontinued)</label><div class="in"><input id="gifKeyTenor" placeholder="Tenor key" autocomplete="off"></div></div>
+<button id="saveGifKeysBtn" type="button">Save keys</button>
+</div></div>
 <div id="sheet"><div id="sheetCard"><div class="grab"></div>
 <button class="sheetBtn" id="sheetSave" type="button"><svg class="icn"><use href="#i-download"/></svg>Save / Download</button>
 <button class="sheetBtn danger" id="sheetDelMe" type="button"><svg class="icn"><use href="#i-trash"/></svg>Delete for me</button>
@@ -435,7 +485,8 @@ function setAdminUI(){
   $("adminMenu").style.display=isAdmin?"":"none";
   $("createUserMenuBtn").style.display=isAdmin?"flex":"none";
   $("clearChatBtn").style.display=isAdmin?"flex":"none";
-  if(!isAdmin){$("adminMenu").classList.remove("show");$("userPanel").classList.remove("show")}
+  $("gifKeysMenuBtn").style.display=isAdmin?"flex":"none";
+  if(!isAdmin){$("adminMenu").classList.remove("show");$("userPanel").classList.remove("show");$("gifPanel").classList.remove("show")}
 }
 if(myName)$("nameInput").value=myName;
 setDpUI();setAdminUI();
@@ -560,6 +611,14 @@ function saveMedia(id){
   var meta=msgMeta.get(id)||{},kind=meta.kind||"media";
   var d=new Date(),pad=function(n){return ("0"+n).slice(-2)};
   var fname="UV-Chat-"+kind+"-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"."+mediaExt(st.mime);
+  if(/^https?:/.test(st.url)){
+    toast("Saving — check your downloads");
+    fetch(st.url).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(bl){
+      var u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=fname;
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+    }).catch(function(){window.open(st.url,"_blank")});
+    return;
+  }
   var a=document.createElement("a");a.href=st.url;a.download=fname;
   document.body.appendChild(a);a.click();a.remove();
   toast("Saving — check your downloads");
@@ -634,7 +693,7 @@ function renderMessage(id,m){
   if(rendered.has(id))return;rendered.add(id);
   var empty=$("emptyMsg");if(empty)empty.remove();
   var mine=m.uid?(m.uid===myUid||m.name===myName):m.name===myName;
-  msgMeta.set(id,{kind:m.kind||"text",mime:m.mime||"",name:m.name||"",mine:mine});
+  msgMeta.set(id,{kind:m.kind==="gif-url"?"gif":(m.kind||"text"),mime:m.mime||(m.kind==="gif-url"?"image/gif":""),name:m.name||"",mine:mine});
   var row=document.createElement("div");row.className="row "+(mine?"me":"other");row.dataset.mid=id;
   var av=document.createElement("div");av.className="av";
   var dp=mine?myDp:m.dp;
@@ -656,11 +715,17 @@ function renderMessage(id,m){
     else{var s=document.createElement("span");s.textContent=m.text||"";b.appendChild(s)}
   }else{
     var slot=document.createElement("div");slot.dataset.media=id;
-    slot.innerHTML='<div class="waiting"><div class="spin"></div>Loading media…</div>';
     b.appendChild(slot);
-    mediaState.set(id,{total:m.chunks||1,mime:m.mime||"",url:null});
-    if(!mediaParts.has(id))mediaParts.set(id,new Map());
-    tryAssemble(id);
+    if(m.kind==="gif-url"&&m.url){
+      mediaState.set(id,{total:1,mime:"image/gif",url:m.url});
+      fillMedia(slot,mediaState.get(id));
+      if(m.provider){var pl=document.createElement("span");pl.className="gifLbl";pl.textContent="GIF · "+m.provider;b.appendChild(pl)}
+    }else{
+      slot.innerHTML='<div class="waiting"><div class="spin"></div>Loading media…</div>';
+      mediaState.set(id,{total:m.chunks||1,mime:m.mime||"",url:null});
+      if(!mediaParts.has(id))mediaParts.set(id,new Map());
+      tryAssemble(id);
+    }
   }
   var meta=document.createElement("span");meta.className="meta";
   meta.innerHTML=fmtTime(m.ts)+(mine?' <span class="tick">'+icon("tick")+"</span>":"");
@@ -692,6 +757,7 @@ async function startListening(){
       if(ch.type!=="added")return;
       var m=ch.doc.data();
       if(m.kind==="user-account"){return}
+      if(m.kind==="gif-config"){applyGifKeys(m.keys);return}
       if(m.kind==="chat-clear"){applyClear(ch.doc.id);return}
       if(m.kind==="part"){
         if(!mediaParts.has(m.partOf))mediaParts.set(m.partOf,new Map());
@@ -730,7 +796,7 @@ $("clearChatBtn").onclick=async function(){
     var marker=await postDoc({kind:"chat-clear"});
     applyClear(marker.id);
     try{
-      var snap=await FB.getDocs(msgsCol),docs=snap.docs.filter(function(d){return d.id!==marker.id&&d.data().kind!=="user-account"});
+      var snap=await FB.getDocs(msgsCol),docs=snap.docs.filter(function(d){return d.id!==marker.id&&d.data().kind!=="user-account"&&d.data().kind!=="gif-config"});
       for(var i=0;i<docs.length;i+=400){
         var batch=FB.writeBatch(db);
         docs.slice(i,i+400).forEach(function(d){batch.delete(d.ref)});
@@ -813,7 +879,152 @@ document.querySelectorAll("#panel .tabs button").forEach(function(btn){btn.oncli
   document.querySelectorAll("#panel .tabs button").forEach(function(x){x.classList.remove("on")});btn.classList.add("on");
   $("gridEmoji").style.display=btn.dataset.tab==="emoji"?"grid":"none";
   $("gridSticker").style.display=btn.dataset.tab==="sticker"?"grid":"none";
-  $("gridGif").style.display=btn.dataset.tab==="gif"?"grid":"none";}});
+  $("gifBox").style.display=btn.dataset.tab==="gif"?"block":"none";
+  if(btn.dataset.tab==="gif")gifTabOpened();}});
+
+/* ---------- GIF providers: GIPHY + Tenor + KLIPY, one search ---------- */
+var gifKeys={giphy:"",tenor:"",klipy:""};
+try{var _gk=JSON.parse(localStorage.getItem("uvChatGifKeys")||"{}");if(_gk)gifKeys={giphy:_gk.giphy||"",tenor:_gk.tenor||"",klipy:_gk.klipy||""}}catch(e){}
+var gifProvFilter="all",gifResults=[],gifSearched=false,gifSearching=false;
+function applyGifKeys(keys){
+  if(!keys)return;
+  gifKeys={giphy:keys.giphy||"",tenor:keys.tenor||"",klipy:keys.klipy||""};
+  try{localStorage.setItem("uvChatGifKeys",JSON.stringify(gifKeys))}catch(e){}
+  gifStatus();
+}
+function gifStatus(msg){
+  var el=$("gifStatus");if(!el)return;
+  if(msg){el.innerHTML=msg;return}
+  var ready=[];
+  if(gifKeys.giphy)ready.push("GIPHY");
+  if(gifKeys.klipy)ready.push("KLIPY");
+  if(gifKeys.tenor)ready.push("Tenor");
+  if(!ready.length){
+    el.innerHTML="GIF search needs a free <b>GIPHY</b> or <b>KLIPY</b> API key. Admin: open the <b>⋮ menu → GIF API keys</b> and paste a key — then search here checks every provider together, content filter off. (Google shut down the Tenor API on 30 June 2026, so Tenor gives no results.)";
+  }else if(!gifSearched){
+    el.innerHTML="Search checks <b>"+ready.join(" + ")+"</b> together — content filter off. Tap a GIF to send it.";
+  }
+}
+function gifTabOpened(){gifStatus();if(!gifSearched&&(gifKeys.giphy||gifKeys.klipy))searchGifs("")}
+async function gifFetchJson(url){
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var t=ctl?setTimeout(function(){ctl.abort()},12000):0;
+  try{
+    var r=await fetch(url,ctl?{signal:ctl.signal}:{});
+    var j=await r.json().catch(function(){return null});
+    if(!r.ok)throw new Error((j&&j.meta&&j.meta.msg)||(j&&j.error&&j.error.message)||("HTTP "+r.status));
+    return j;
+  }finally{if(t)clearTimeout(t)}
+}
+function tenorShape(j,provider){
+  return ((j&&j.results)||[]).map(function(x){
+    var mf=x.media_formats||{};
+    var full=(mf.gif&&mf.gif.url)||(mf.mediumgif&&mf.mediumgif.url)||"";
+    var prev=(mf.tinygif&&mf.tinygif.url)||full;
+    return full?{provider:provider,url:full,preview:prev,title:x.content_description||x.title||""}:null;
+  }).filter(Boolean);
+}
+async function searchGiphy(q){
+  if(!gifKeys.giphy)return[];
+  var base=q?"https://api.giphy.com/v1/gifs/search":"https://api.giphy.com/v1/gifs/trending";
+  var u=base+"?api_key="+encodeURIComponent(gifKeys.giphy)+"&limit=24&rating=r&lang=en"+(q?"&q="+encodeURIComponent(q):"");
+  var j=await gifFetchJson(u);
+  return ((j&&j.data)||[]).map(function(x){
+    var im=x.images||{};
+    var full=(im.downsized_medium&&im.downsized_medium.url)||(im.original&&im.original.url)||"";
+    var prev=(im.fixed_height&&im.fixed_height.url)||full;
+    return full?{provider:"GIPHY",url:full,preview:prev,title:x.title||""}:null;
+  }).filter(Boolean);
+}
+async function searchKlipy(q){
+  if(!gifKeys.klipy)return[];
+  var u="https://api.klipy.com/v2/"+(q?"search":"featured")+"?key="+encodeURIComponent(gifKeys.klipy)+"&client_key=uv_chat&limit=24&contentfilter=off&media_filter=gif,tinygif"+(q?"&q="+encodeURIComponent(q):"");
+  return tenorShape(await gifFetchJson(u),"KLIPY");
+}
+async function searchTenor(q){
+  if(!gifKeys.tenor)return[];
+  var u="https://tenor.googleapis.com/v2/"+(q?"search":"featured")+"?key="+encodeURIComponent(gifKeys.tenor)+"&client_key=uv_chat&limit=24&contentfilter=off&media_filter=gif,tinygif"+(q?"&q="+encodeURIComponent(q):"");
+  return tenorShape(await gifFetchJson(u),"Tenor");
+}
+function renderGifResults(){
+  var grid=$("gridGifResults");grid.innerHTML="";
+  var list=gifResults.filter(function(g){return gifProvFilter==="all"||g.provider.toLowerCase()===gifProvFilter});
+  list.forEach(function(g){
+    var b=document.createElement("button");b.type="button";b.className="gifRes";b.title=g.title||g.provider;
+    var img=document.createElement("img");img.loading="lazy";img.alt=g.title||"GIF";img.src=g.preview;
+    var tag=document.createElement("span");tag.className="prov";tag.textContent=g.provider;
+    b.appendChild(img);b.appendChild(tag);
+    b.onclick=function(){sendGifUrl(g)};
+    grid.appendChild(b);
+  });
+  if(gifSearched&&!list.length&&!gifSearching)
+    gifStatus("No GIFs found"+(gifProvFilter!=="all"?" on this provider":"")+" — try another word.");
+}
+async function searchGifs(q){
+  q=(q||"").trim();
+  if(!gifKeys.giphy&&!gifKeys.klipy&&!gifKeys.tenor){gifStatus();return}
+  if(gifSearching)return;gifSearching=true;gifSearched=true;
+  gifStatus("Searching <b>GIPHY · Tenor · KLIPY</b>…");
+  var jobs=[["GIPHY",searchGiphy(q)],["KLIPY",searchKlipy(q)],["Tenor",searchTenor(q)]];
+  var settled=await Promise.allSettled(jobs.map(function(j){return j[1]}));
+  gifSearching=false;
+  var all=[],notes=[];
+  settled.forEach(function(r,i){
+    if(r.status==="fulfilled")all=all.concat(r.value);
+    else if(gifKeys[jobs[i][0].toLowerCase()])
+      notes.push(jobs[i][0]+": "+(jobs[i][0]==="Tenor"?"API discontinued by Google":String(r.reason&&r.reason.message||"failed")));
+  });
+  /* interleave providers so All view mixes them */
+  var byProv={};all.forEach(function(g){(byProv[g.provider]=byProv[g.provider]||[]).push(g)});
+  var mixed=[],more=true;
+  while(more){more=false;["GIPHY","KLIPY","Tenor"].forEach(function(p){
+    if(byProv[p]&&byProv[p].length){mixed.push(byProv[p].shift());more=true}})}
+  gifResults=mixed;
+  renderGifResults();
+  if(mixed.length)gifStatus("<b>"+mixed.length+" GIFs</b>"+(q?" for “"+q.replace(/</g,"&lt;")+"”":" trending")+" — tap one to send."+(notes.length?" ("+notes.join(" · ")+")":""));
+  else if(notes.length)gifStatus("Search failed — "+notes.join(" · ")+". Check the API keys in ⋮ → GIF API keys.");
+}
+async function sendGifUrl(g){
+  toast("Sending GIF…");
+  try{
+    await postDoc({kind:"gif-url",url:g.url,preview:g.preview,provider:g.provider,title:g.title||""});
+    $("panel").style.display="none";scrollDown();
+  }catch(e){toast("Send failed — check your internet connection and try again.")}
+}
+var gifDebounce=0;
+$("gifSearch").addEventListener("input",function(){
+  clearTimeout(gifDebounce);
+  var q=this.value;
+  gifDebounce=setTimeout(function(){searchGifs(q)},650);
+});
+$("gifSearch").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();clearTimeout(gifDebounce);searchGifs(this.value)}});
+$("gifGoBtn").onclick=function(){clearTimeout(gifDebounce);searchGifs($("gifSearch").value)};
+document.querySelectorAll("#gifChips button").forEach(function(btn){btn.onclick=function(){
+  document.querySelectorAll("#gifChips button").forEach(function(x){x.classList.remove("on")});
+  btn.classList.add("on");gifProvFilter=btn.dataset.prov;renderGifResults();
+}});
+$("gifKeysMenuBtn").onclick=function(){
+  $("adminMenu").classList.remove("show");
+  if(!isAdmin)return;
+  $("gifKeyGiphy").value=gifKeys.giphy;$("gifKeyKlipy").value=gifKeys.klipy;$("gifKeyTenor").value=gifKeys.tenor;
+  $("gifPanel").classList.add("show");
+};
+$("gifPanelClose").onclick=function(){$("gifPanel").classList.remove("show")};
+$("gifPanel").addEventListener("click",function(e){if(e.target===$("gifPanel"))$("gifPanel").classList.remove("show")});
+$("saveGifKeysBtn").onclick=async function(){
+  if(!isAdmin)return;
+  var keys={giphy:$("gifKeyGiphy").value.trim(),klipy:$("gifKeyKlipy").value.trim(),tenor:$("gifKeyTenor").value.trim()};
+  var btn=$("saveGifKeysBtn");btn.disabled=true;
+  try{
+    await postDoc({kind:"gif-config",keys:keys});
+    applyGifKeys(keys);
+    $("gifPanel").classList.remove("show");
+    toast("GIF API keys saved");
+    gifSearched=false;searchGifs($("gifSearch").value);
+  }catch(e){toast("Could not save the keys — check your internet connection and try again.")}
+  finally{btn.disabled=false}
+};
+gifStatus();
 /* ---------- media send (existing room chunk method) ---------- */
 var CHUNK=600000,MAX_VIDEO=12*1024*1024,MAX_GIF=10*1024*1024,sending=false;
 function fileToB64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(file)})}
