@@ -48,6 +48,30 @@ header .ic{font-size:19px;padding:6px}
 #clearChatBtn{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 12px;font-size:14.5px;font-weight:600;color:#c62828;border-radius:8px;cursor:pointer;text-align:left}
 #clearChatBtn:active{background:#fdecea}
 #clearChatBtn svg{width:20px;height:20px;flex:none}
+#adminMenu button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:11px 12px;font-size:14.5px;font-weight:600;color:#111b21;border-radius:8px;cursor:pointer;text-align:left;font-family:inherit}
+#adminMenu button:active{background:#f0f2f5}
+#adminMenu button svg{width:20px;height:20px;flex:none;color:#54656f}
+#adminMenu #clearChatBtn{color:#c62828}#adminMenu #clearChatBtn svg{color:#c62828}
+#userPanel{position:fixed;inset:0;z-index:96;background:rgba(11,20,26,.5);display:none;align-items:flex-end;justify-content:center}
+#userPanel.show{display:flex}
+#userCard{background:#fff;width:min(520px,100%);max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.3)}
+#userCard h3{font-size:17px;display:flex;align-items:center;gap:9px;margin-bottom:14px}
+#userCard h3 svg{width:22px;height:22px;color:#008069}
+#userCard h3 button{margin-left:auto;background:none;border:none;cursor:pointer;color:#54656f;display:flex;padding:4px}
+#userCard h3 button svg{width:24px;height:24px;color:#54656f}
+#userCard .fld{margin-bottom:12px}
+#adminChk{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;padding:8px 2px;cursor:pointer}
+#adminChk input{width:20px;height:20px;accent-color:#00a884}
+#createUserBtn{width:100%;padding:13px;border:none;border-radius:999px;background:#00a884;color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;margin:6px 0 16px}
+#createUserBtn:disabled{opacity:.5}
+#userListTitle{font-size:13px;font-weight:700;color:#54656f;margin-bottom:8px}
+.userRow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid #e9edef}
+.userRow .uav{width:36px;height:36px;border-radius:50%;background:#dfe5e7;color:#008069;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.userRow b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.adminBadge{background:#008069;color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.4px}
+.userRow .delUser{background:none;border:none;cursor:pointer;color:#c62828;display:flex;padding:6px}
+.userRow .delUser svg{width:20px;height:20px}
+#userEmpty{color:#667781;font-size:13.5px;padding:8px 2px}
 header{position:relative}
 #menuBtn{display:none}
 .meta{float:right;font-size:11px;color:#667781;margin:8px 0 0 10px;white-space:nowrap}
@@ -285,6 +309,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V7M6.5 7l.9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7M10 11v6M14 11v6"/></symbol>
 <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
+<symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20.5c1.2-3.4 3.8-5.1 7-5.1 1.5 0 2.9.4 4 1.1M18.5 15v6M15.5 18h6"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7 10.5l5 5 5-5"/><path d="M4 19.5h16"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
@@ -308,7 +333,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     <div class="t"><b>UV Chat</b><span id="members">Password protected</span></div>
     <button class="ic" id="videoBtn" type="button" title="Video call"><svg class="icn"><use href="#i-video"/></svg></button><button class="ic" id="voiceBtn" type="button" title="Voice call"><svg class="icn"><use href="#i-phone"/></svg></button>
     <button class="ic" id="menuBtn" type="button" title="More options"><svg class="icn"><use href="#i-dots"/></svg></button>
-    <div id="adminMenu"><button id="clearChatBtn" type="button"><svg class="icn"><use href="#i-trash"/></svg>Clear chat</button></div>
+    <div id="adminMenu"><button id="createUserMenuBtn" type="button"><svg class="icn"><use href="#i-userplus"/></svg>Create user</button><button id="clearChatBtn" type="button"><svg class="icn"><use href="#i-trash"/></svg>Clear chat</button></div>
   </header>
   <div id="msgs">
     <div class="day">TODAY</div>
@@ -361,6 +386,15 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     <div><button class="callBtn" id="endBtn" type="button"><svg class="icn"><use href="#i-phone"/></svg></button><div class="callLbl">End</div></div>
   </div>
 </div>
+<div id="userPanel"><div id="userCard">
+<h3><svg class="icn"><use href="#i-userplus"/></svg>Create user<button id="userPanelClose" type="button" title="Close"><svg class="icn"><use href="#i-x"/></svg></button></h3>
+<div class="fld"><label>User name</label><div class="in"><input id="newUserName" placeholder="Name" maxlength="30" autocomplete="off"></div></div>
+<div class="fld"><label>User password</label><div class="in"><input id="newUserPass" type="text" placeholder="Password" autocomplete="off"></div></div>
+<label id="adminChk"><input id="newUserAdmin" type="checkbox">Admin user</label>
+<button id="createUserBtn" type="button">Create user</button>
+<div id="userListTitle">USERS</div>
+<div id="userList"><div id="userEmpty">Loading…</div></div>
+</div></div>
 <div id="sheet"><div id="sheetCard"><div class="grab"></div>
 <button class="sheetBtn" id="sheetSave" type="button"><svg class="icn"><use href="#i-download"/></svg>Save / Download</button>
 <button class="sheetBtn danger" id="sheetDelMe" type="button"><svg class="icn"><use href="#i-trash"/></svg>Delete for me</button>
@@ -410,15 +444,42 @@ $("dpInput").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!
     setDpUI();toast("DP set aachu")};
   img.src=url};
 $("eye").onclick=function(){var p=$("passInput"),show=p.type==="password";p.type=show?"text":"password";$("eye").innerHTML=icon(show?"eyeoff":"eye")};
-function join(){
-  var n=$("nameInput").value.trim(),p=$("passInput").value;
-  if(!n){toast("Name podunga dude");$("nameInput").focus();return}
-  if(p!==CHAT_PASS&&p!==ADMIN_PASS){$("err").style.display="block";var c=$("gateCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");return}
+function wrongPass(){$("err").style.display="block";var c=$("gateCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
+function enterChat(n,admin){
   myName=n;localStorage.setItem("uvChatName",myName);
-  if(p===ADMIN_PASS){isAdmin=true;try{localStorage.setItem("uvChatAdmin","1")}catch(e){}}
+  if(admin){isAdmin=true;try{localStorage.setItem("uvChatAdmin","1")}catch(e){}}
   setAdminUI();
   $("err").style.display="none";$("gate").style.display="none";$("app").style.display="flex";
   entered=true;enteredAt=Date.now();startListening();$("textBox").focus();
+}
+async function hashPass(nameLower,pass){
+  var raw="uvchat:"+nameLower+":"+pass;
+  if(window.crypto&&crypto.subtle){
+    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));
+    return Array.from(new Uint8Array(buf)).map(function(b){return ("0"+b.toString(16)).slice(-2)}).join("");
+  }
+  var h1=0x811c9dc5,h2=0x01000193;
+  for(var r=0;r<2000;r++)for(var i=0;i<raw.length;i++){h1=Math.imul(h1^raw.charCodeAt(i),0x01000193);h2=Math.imul(h2+raw.charCodeAt(i)+r,0x85ebca6b)}
+  return "fnv"+(h1>>>0).toString(16)+(h2>>>0).toString(16);
+}
+async function fetchUsers(){
+  await ensureDb();
+  var snap=await FB.getDocs(FB.query(msgsCol,FB.where("kind","==","user-account")));
+  return snap.docs.map(function(d){var u=d.data();u.id=d.id;return u});
+}
+async function join(){
+  var n=$("nameInput").value.trim(),p=$("passInput").value;
+  if(!n){toast("Name podunga dude");$("nameInput").focus();return}
+  if(p===ADMIN_PASS){enterChat(n,true);return}
+  if(p===CHAT_PASS){enterChat(n,false);return}
+  var btn=$("joinBtn");btn.disabled=true;
+  try{
+    var users=await fetchUsers(),nl=n.toLowerCase();
+    var u=users.find(function(x){return x.nameLower===nl});
+    if(u&&u.passHash===await hashPass(nl,p)){enterChat(u.userName||n,!!u.isAdmin);return}
+    wrongPass();
+  }catch(e){wrongPass();toast("Check internet and try again.")}
+  finally{btn.disabled=false}
 }
 $("joinBtn").onclick=join;
 $("passInput").addEventListener("keydown",function(e){if(e.key==="Enter")join()});
@@ -618,6 +679,7 @@ async function startListening(){
       if(ch.type==="removed"){removeRow(ch.doc.id);return}
       if(ch.type!=="added")return;
       var m=ch.doc.data();
+      if(m.kind==="user-account"){return}
       if(m.kind==="chat-clear"){applyClear(ch.doc.id);return}
       if(m.kind==="part"){
         if(!mediaParts.has(m.partOf))mediaParts.set(m.partOf,new Map());
@@ -656,7 +718,7 @@ $("clearChatBtn").onclick=async function(){
     var marker=await postDoc({kind:"chat-clear"});
     applyClear(marker.id);
     try{
-      var snap=await FB.getDocs(msgsCol),docs=snap.docs.filter(function(d){return d.id!==marker.id});
+      var snap=await FB.getDocs(msgsCol),docs=snap.docs.filter(function(d){return d.id!==marker.id&&d.data().kind!=="user-account"});
       for(var i=0;i<docs.length;i+=400){
         var batch=FB.writeBatch(db);
         docs.slice(i,i+400).forEach(function(d){batch.delete(d.ref)});
@@ -666,6 +728,56 @@ $("clearChatBtn").onclick=async function(){
     toast("Chat clear aachu dude");
   }catch(e){toast("Clear aagala — check internet and try again.")}
   btn.disabled=false;
+};
+/* ---------- admin: create users ---------- */
+async function loadUserList(){
+  var list=$("userList");list.innerHTML='<div id="userEmpty">Loading…</div>';
+  try{
+    var users=await fetchUsers();
+    users.sort(function(a,b){return (a.userName||"").localeCompare(b.userName||"")});
+    if(!users.length){list.innerHTML='<div id="userEmpty">No users yet</div>';return}
+    list.innerHTML="";
+    users.forEach(function(u){
+      var row=document.createElement("div");row.className="userRow";
+      var av=document.createElement("div");av.className="uav";av.textContent=(u.userName||"?").trim().charAt(0).toUpperCase();
+      var b=document.createElement("b");b.textContent=u.userName||"";
+      row.appendChild(av);row.appendChild(b);
+      if(u.isAdmin){var badge=document.createElement("span");badge.className="adminBadge";badge.textContent="ADMIN";row.appendChild(badge)}
+      var del=document.createElement("button");del.type="button";del.className="delUser";del.title="Delete user";
+      del.innerHTML=icon("trash");
+      del.onclick=async function(){
+        if(!confirm((u.userName||"User")+" delete pannidava dude? Apram avanga login panna mudiyaadhu."))return;
+        try{await ensureDb();await FB.deleteDoc(FB.doc(msgsCol,u.id));toast("User delete aachu dude");loadUserList()}
+        catch(e){toast("Delete aagala — check internet and try again.")}
+      };
+      row.appendChild(del);list.appendChild(row);
+    });
+  }catch(e){list.innerHTML='<div id="userEmpty">Could not load users. Check internet.</div>'}
+}
+$("createUserMenuBtn").onclick=function(){
+  $("adminMenu").classList.remove("show");
+  if(!isAdmin)return;
+  $("userPanel").classList.add("show");loadUserList();
+  setTimeout(function(){$("newUserName").focus()},60);
+};
+$("userPanelClose").onclick=function(){$("userPanel").classList.remove("show")};
+$("userPanel").addEventListener("click",function(e){if(e.target===$("userPanel"))$("userPanel").classList.remove("show")});
+$("createUserBtn").onclick=async function(){
+  if(!isAdmin)return;
+  var name=$("newUserName").value.trim(),pass=$("newUserPass").value,admin=$("newUserAdmin").checked;
+  if(name.length<2){toast("User name podunga dude");$("newUserName").focus();return}
+  if(pass.length<4){toast("Password minimum 4 characters dude");$("newUserPass").focus();return}
+  var btn=$("createUserBtn");btn.disabled=true;
+  try{
+    var nl=name.toLowerCase(),users=await fetchUsers();
+    if(users.some(function(u){return u.nameLower===nl})){toast("Indha name-la already user iruku dude");return}
+    await FB.addDoc(msgsCol,{kind:"user-account",userName:name,nameLower:nl,
+      passHash:await hashPass(nl,pass),isAdmin:admin,createdBy:myName,ts:FB.serverTimestamp()});
+    $("newUserName").value="";$("newUserPass").value="";$("newUserAdmin").checked=false;
+    toast((admin?"Admin user ":"User ")+name+" create aachu dude");
+    loadUserList();
+  }catch(e){toast("User create aagala — check internet and try again.")}
+  finally{btn.disabled=false}
 };
 async function postDoc(obj){await ensureDb();obj.name=myName;obj.uid=myUid;if(myDp)obj.dp=myDp;obj.ts=FB.serverTimestamp();return FB.addDoc(msgsCol,obj)}
 async function sendTextMsg(text,extra){
