@@ -415,7 +415,7 @@ async function ensureDb(){
 }
 var CHAT_PASS="uv1234";
 var ADMIN_PASS="uvadmin1234";
-var isAdmin=localStorage.getItem("uvChatAdmin")==="1";
+var isAdmin=false; /* set only by login: admin password or admin user */
 var $=function(id){return document.getElementById(id)};
 var myName=localStorage.getItem("uvChatName")||localStorage.getItem("uvOpenChatName")||"";
 var myDp=localStorage.getItem("uvChatDp")||"";
@@ -430,9 +430,15 @@ function nearBottom(){var m=$("msgs");return m.scrollHeight-m.scrollTop-m.client
 function scrollDown(){$("msgs").scrollTop=$("msgs").scrollHeight}
 function dpHtml(dp,name){return dp?'<img src="'+dp+'">':((name||"?").trim().charAt(0).toUpperCase())}
 function setDpUI(){var h=myDp?'<img src="'+myDp+'">':icon("user");$("dpImg").innerHTML=h;$("myDp").innerHTML=h;document.querySelectorAll(".row.me .av").forEach(function(el){el.innerHTML=dpHtml(myDp,myName)})}
-function setAdminUI(){$("menuBtn").style.display=isAdmin?"block":"none";if(!isAdmin)$("adminMenu").classList.remove("show")}
+function setAdminUI(){
+  $("menuBtn").style.display=isAdmin?"block":"none";
+  $("adminMenu").style.display=isAdmin?"":"none";
+  $("createUserMenuBtn").style.display=isAdmin?"flex":"none";
+  $("clearChatBtn").style.display=isAdmin?"flex":"none";
+  if(!isAdmin){$("adminMenu").classList.remove("show");$("userPanel").classList.remove("show")}
+}
 if(myName)$("nameInput").value=myName;
-setDpUI();
+setDpUI();setAdminUI();
 $("dpWrap").onclick=function(){$("dpInput").click()};
 $("myDp").onclick=function(){$("dpInput").click()};
 $("dpInput").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f)return;
@@ -712,7 +718,7 @@ function applyClear(markerId){
   var em=$("emptyMsg");if(!em){em=document.createElement("div");em.id="emptyMsg";$("msgs").appendChild(em)}
   em.textContent="Chat cleared — send a new message!";
 }
-$("menuBtn").onclick=function(e){e.stopPropagation();$("adminMenu").classList.toggle("show")};
+$("menuBtn").onclick=function(e){e.stopPropagation();if(!isAdmin)return;$("adminMenu").classList.toggle("show")};
 document.addEventListener("click",function(e){if(!$("adminMenu").contains(e.target))$("adminMenu").classList.remove("show")});
 $("clearChatBtn").onclick=async function(){
   $("adminMenu").classList.remove("show");
