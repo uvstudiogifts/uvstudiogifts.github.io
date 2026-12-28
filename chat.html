@@ -189,7 +189,9 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 #sendBtn:disabled{opacity:.45}
 #remoteGrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(46%,1fr));gap:4px;padding:4px}
 .tile{position:relative;border-radius:12px;overflow:hidden;background:#1f2c34;min-height:0}
-.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.tile audio{position:absolute;width:0;height:0;opacity:0;pointer-events:none}
+#soundWrap{display:none}
 .tile .tav{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#aebac1}
 .tile .tav .circ{width:84px;height:84px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}
 .tile .tnm{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);padding:3px 10px;border-radius:999px;font-size:12px}
@@ -235,6 +237,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V7M6.5 7l.9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7M10 11v6M14 11v6"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
 <symbol id="i-tick" viewBox="0 0 24 16"><path d="M1.5 9.5L6 13.5 14.5 3M9.5 12.8l1.6 1.4L20 3.5"/></symbol>
 </defs></svg>
 
@@ -300,6 +303,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     <video id="localVideo" autoplay playsinline muted></video>
   </div>
   <div id="callBar">
+    <div id="soundWrap"><button class="callBtn" id="soundBtn" type="button"><svg class="icn"><use href="#i-speaker"/></svg></button><div class="callLbl">Sound</div></div>
     <div><button class="callBtn" id="muteBtn" type="button"><svg class="icn"><use href="#i-mic"/></svg></button><div class="callLbl">Mute</div></div>
     <div><button class="callBtn" id="vidToggleBtn" type="button"><svg class="icn"><use href="#i-video"/></svg></button><div class="callLbl">Video</div></div>
     <div><button class="callBtn" id="flipBtn" type="button"><svg class="icn"><use href="#i-flip"/></svg></button><div class="callLbl">Flip</div></div>
@@ -614,9 +618,8 @@ function flushIce(pc){
   q.forEach(function(c){pc.addIceCandidate(c).catch(function(){})});
 }
 function markConnected(uid){
-  var tile=$("tile-"+uid);
   tileStatus(uid,"Connected");
-  if(tile&&callIsVideo){var tav=tile.querySelector(".tav");if(tav)tav.style.display="none"}
+  if(peers[uid])watchMedia(uid,peers[uid]);
   if(joinRetryTimer){clearInterval(joinRetryTimer);joinRetryTimer=null}
   startTimer();callStatusUpdate();
 }
@@ -632,6 +635,56 @@ function restartPeer(uid){
   if(pc._isOfferer)doOffer(uid,true).catch(function(){});
   else signal(uid,"restart",{});
 }
+/* Remote media playback:
+   Munna audio+video rendu-me ore UNMUTED video element-la play aachu.
+   Browser autoplay block pannina (illa play() interrupt aana) voice-um
+   video-vum rendu-me varama ninnudum, retry-um illa. Ippo:
+   - video element MUTED (autoplay eppavum allow, video theriyum)
+   - audio separate <audio> element-la (sound adhu vazhiya varum)
+   - audio play block aana "Sound" button theriyum, call screen-la
+     enga tap pannalum ella remote media-vum resume aagum
+   - srcObject marupadiyum assign panna maatom (adhu play-a interrupt pannum) */
+function showSoundBtn(on){var w=$("soundWrap");if(w)w.style.display=on?"block":"none"}
+function tryPlay(el){
+  if(!el)return;
+  try{el.volume=1}catch(e){}
+  var p;
+  try{p=el.play()}catch(e){p=null}
+  if(p&&p.then)p.then(function(){if(el.tagName==="AUDIO")showSoundBtn(false)}).catch(function(){
+    if(el.tagName==="AUDIO")showSoundBtn(true);
+    setTimeout(function(){var q;try{q=el.play()}catch(e){}if(q&&q.catch)q.catch(function(){})},700);
+  });
+  else if(el.tagName==="AUDIO")showSoundBtn(false);
+}
+function resumeRemoteMedia(){
+  if(ringCtx&&ringCtx.state==="suspended")ringCtx.resume().catch(function(){});
+  document.querySelectorAll("#remoteGrid audio").forEach(function(a){a.muted=false;tryPlay(a)});
+  document.querySelectorAll("#remoteGrid video").forEach(function(v){v.muted=true;tryPlay(v)});
+  setTimeout(function(){
+    var anyPaused=false;
+    document.querySelectorAll("#remoteGrid audio").forEach(function(a){if(a.paused)anyPaused=true});
+    showSoundBtn(anyPaused);
+  },400);
+}
+function watchMedia(uid,pc){
+  /* ICE connected aanaalum media bytes varalana oru thadava reconnect */
+  if(!pc||pc._watching||pc._mediaRestarted)return;
+  pc._watching=true;
+  setTimeout(function(){
+    pc._watching=false;
+    if(!callId||peers[uid]!==pc)return;
+    if(!pc.getStats)return;
+    pc.getStats().then(function(stats){
+      var bytes=0;
+      stats.forEach(function(r){if(r.type==="inbound-rtp"&&r.bytesReceived)bytes+=r.bytesReceived});
+      if(bytes>0)return;
+      if(peers[uid]!==pc||!callId)return;
+      pc._mediaRestarted=true;
+      tileStatus(uid,"Media varala — reconnect pandren…");
+      restartPeer(uid);
+    }).catch(function(){});
+  },7000);
+}
 function createPeer(uid,name,isOfferer){
   if(peers[uid])return peers[uid];
   var pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:4,bundlePolicy:"max-bundle",rtcpMuxPolicy:"require"});
@@ -639,18 +692,42 @@ function createPeer(uid,name,isOfferer){
   pc._isOfferer=!!isOfferer;pc._iceQ=orphanIce[uid]||[];delete orphanIce[uid];
   pc._restarts=0;pc._restarting=false;pc._offered=false;
   makeTile(uid,name);
-  if(callStream)callStream.getTracks().forEach(function(tr){pc.addTrack(tr,callStream)});
+  if(callStream)callStream.getTracks().forEach(function(tr){
+    if(tr.kind==="audio"&&$("muteBtn").classList.contains("off"))tr.enabled=false;
+    else if(tr.kind==="video"&&$("vidToggleBtn").classList.contains("off"))tr.enabled=false;
+    else tr.enabled=true;
+    pc.addTrack(tr,callStream);
+  });
+  try{pc.getTransceivers().forEach(function(t){t.direction="sendrecv"})}catch(e){}
   pc.onicecandidate=function(e){if(e.candidate)signal(uid,"ice",{candidate:JSON.stringify(e.candidate)})};
   pc.ontrack=function(e){
-    var tile=$("tile-"+uid);if(!tile)return;
-    var v=tile.querySelector("video");
-    if(!v){v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");tile.insertBefore(v,tile.firstChild)}
-    if(e.streams&&e.streams[0])v.srcObject=e.streams[0];
-    else{var ms=v.srcObject||new MediaStream();ms.addTrack(e.track);v.srcObject=ms}
-    v.muted=false;
-    var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(function(){v.play().catch(function(){})},600)});
-    if(callIsVideo){var tav=tile.querySelector(".tav");if(tav)tav.style.display="none"}
-    else tileStatus(uid,"Connected");
+    var tile=$("tile-"+uid)||makeTile(uid,peerNames[uid]);
+    e.track.enabled=true;
+    if(e.track.kind==="audio"){
+      var a=tile.querySelector("audio");
+      if(!a){a=document.createElement("audio");a.autoplay=true;a.setAttribute("playsinline","");tile.appendChild(a)}
+      if(!a.srcObject)a.srcObject=new MediaStream();
+      if(a.srcObject.getTracks().indexOf(e.track)<0)a.srcObject.addTrack(e.track);
+      a.muted=false;a.volume=1;
+      tryPlay(a);
+      e.track.onunmute=function(){tryPlay(a)};
+      a.oncanplay=function(){tryPlay(a)};
+    }else if(e.track.kind==="video"){
+      var v=tile.querySelector("video");
+      if(!v){v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");tile.insertBefore(v,tile.firstChild)}
+      v.muted=true; /* sound separate audio element-la varum; muted video autoplay block aagadhu */
+      if(!v.srcObject)v.srcObject=new MediaStream();
+      if(v.srcObject.getTracks().indexOf(e.track)<0)v.srcObject.addTrack(e.track);
+      var showVideo=function(){
+        var tav=tile.querySelector(".tav");if(tav)tav.style.display="none";
+        tryPlay(v);
+      };
+      v.onloadedmetadata=showVideo;v.oncanplay=showVideo;
+      e.track.onunmute=showVideo;
+      if(!e.track.muted)showVideo();else tryPlay(v);
+    }
+    tileStatus(uid,"Connected");
+    watchMedia(uid,pc);
     startTimer();callStatusUpdate();
   };
   pc.oniceconnectionstatechange=function(){
@@ -791,20 +868,22 @@ async function openCallUI(isVideo){
   $("localVideo").style.display=isVideo?"block":"none";
   $("vidToggleBtn").style.opacity=isVideo?"1":".35";
   $("muteBtn").classList.remove("off");$("muteBtn").innerHTML=icon("mic");
-  $("vidToggleBtn").classList.remove("off");
+  $("vidToggleBtn").classList.remove("off");showSoundBtn(false);
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("no-media");
   try{
-    callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:isVideo?{facingMode:{ideal:facing}}:false});
+    callStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:isVideo?{facingMode:{ideal:facing}}:false});
   }catch(e){
     if(!isVideo)throw e;
     /* Desktop-la camera illa / vera app use pandra — voice mattumachu connect aaganum */
-    callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    callStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
     callIsVideo=false;
     $("localVideo").style.display="none";
     $("vidToggleBtn").style.opacity=".35";
     toast("Camera varala dude — voice call-a connect pandren");
   }
+  callStream.getTracks().forEach(function(t){t.enabled=true});
   if(callIsVideo){
+    $("localVideo").muted=true;
     $("localVideo").srcObject=callStream;
     var p=$("localVideo").play();if(p&&p.catch)p.catch(function(){});
   }
@@ -853,10 +932,13 @@ function endCall(silent){
   $("remoteGrid").innerHTML="";
   if(callTimer)clearInterval(callTimer);callTimer=null;
   if(callStream)callStream.getTracks().forEach(function(t){t.stop()});callStream=null;
+  showSoundBtn(false);
   $("localVideo").srcObject=null;$("call").classList.remove("show");
   callId=null;callSecs=0;
   if(had&&!silent)sysMsg((wasVideo?"Video call":"Voice call")+(was>0?" · "+fmtT(was):" ended"),wasVideo?"video":"phone");
 }
+$("soundBtn").onclick=function(){resumeRemoteMedia();toast("Sound on panniten dude")};
+$("call").addEventListener("click",function(){if(callId)resumeRemoteMedia()});
 $("videoBtn").onclick=function(){startCall(true)};
 $("voiceBtn").onclick=function(){startCall(false)};
 $("acceptBtn").onclick=acceptCall;
