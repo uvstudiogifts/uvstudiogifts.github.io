@@ -216,6 +216,25 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 @media (min-width:768px){#incoming{left:50%;right:auto;transform:translateX(-50%);width:min(860px,100%)}}
 @media (min-width:1200px){#incoming{width:min(920px,100%)}}
 @media (max-height:500px){#dpImg svg{width:32px;height:32px}#incoming .big{width:72px;height:72px}#incoming .big svg{width:34px;height:34px}}
+/* ===== voice note visualizer ===== */
+.vn{display:flex;align-items:center;gap:8px;width:min(248px,64vw);padding:5px 4px 3px}
+.vnPlay{width:38px;height:38px;border-radius:50%;border:none;background:#00a884;color:#fff;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.vnPlay svg{width:19px;height:19px}
+.vnPlay:active{transform:scale(.94)}
+.vnWave{flex:1;display:flex;align-items:center;gap:2px;height:34px;cursor:pointer;min-width:0}
+.vnWave i{flex:1;background:#b9c4c9;border-radius:99px;min-height:3px;transition:background .15s}
+.vnWave i.on{background:#008069}
+.row.me .vnWave i{background:#9fc7a8}
+.row.me .vnWave i.on{background:#008069}
+.vnTime{font-size:11px;color:#667781;flex:none;min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.vn audio{display:none}
+#recBar{display:none;align-items:center;gap:10px;margin:0 8px;padding:9px 14px;background:#fff;border-radius:26px;box-shadow:0 1px 3px rgba(0,0,0,.2);flex:none}
+#recBar.show{display:flex}
+#recDot{width:11px;height:11px;border-radius:50%;background:#ea0038;flex:none;animation:pulse 1s infinite}
+#recCanvas{flex:1;height:34px;min-width:0}
+#recTime{font-size:13px;font-weight:700;color:#c62828;font-variant-numeric:tabular-nums;flex:none}
+#recStop{width:38px;height:38px;border-radius:50%;border:none;background:#ea0038;color:#fff;flex:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#recStop svg{width:17px;height:17px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.5" r="1.4"/></symbol>
@@ -235,6 +254,8 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.6-2.1-.3-1 .4-2 1.6-2H17a4.5 4.5 0 0 0 4.5-4.4C21.3 7.2 17.1 3.5 12 3.5z"/><circle cx="7.8" cy="10.5" r=".7" fill="currentColor"/><circle cx="11" cy="7.4" r=".7" fill="currentColor"/><circle cx="15.2" cy="8.6" r=".7" fill="currentColor"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 4.5v15M16 4.5v15M3.5 9.5H8M3.5 14.5H8M16 9.5h4.5M16 14.5h4.5"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13" stroke-width="3.4"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V7M6.5 7l.9 12.2A1.8 1.8 0 0 0 9.2 21h5.6a1.8 1.8 0 0 0 1.8-1.8L17.5 7M10 11v6M14 11v6"/></symbol>
 <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></symbol>
@@ -275,6 +296,7 @@ header .ic{display:flex}header .ic svg{width:24px;height:24px}
     <div class="grid stick" id="gridSticker" style="display:none"></div>
     <div class="grid gif" id="gridGif" style="display:none"></div>
   </div>
+  <div id="recBar"><div id="recDot"></div><canvas id="recCanvas"></canvas><div id="recTime">0:00</div><button id="recStop" type="button" title="Stop and send"><svg class="icn"><use href="#i-stop"/></svg></button></div>
   <div id="bar">
     <div id="inputWrap">
       <button id="emojiBtn" type="button" title="Emoji / Sticker / GIF"><svg class="icn"><use href="#i-smile"/></svg></button>
@@ -371,9 +393,61 @@ function tryAssemble(id){var st=mediaState.get(id);if(!st||st.url)return;var par
   var b64="";for(var i=0;i<st.total;i++)b64+=parts.get(i);
   st.url=b64ToBlobUrl(b64,st.mime);
   var slot=document.querySelector('[data-media="'+id+'"]');if(slot)fillMedia(slot,st)}
+function fmtDur(sec){if(!isFinite(sec)||sec<0)sec=0;sec=Math.round(sec);return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2)}
+var vnCtx=null;
+function buildVoiceNote(slot,st){
+  slot.innerHTML="";
+  var wrap=document.createElement("div");wrap.className="vn";
+  var btn=document.createElement("button");btn.type="button";btn.className="vnPlay";btn.title="Play voice note";btn.innerHTML=icon("play");
+  var wave=document.createElement("div");wave.className="vnWave";
+  var bars=[];
+  for(var i=0;i<36;i++){var b=document.createElement("i");b.style.height=(5+Math.abs(Math.sin(i*1.7))*13)+"px";wave.appendChild(b);bars.push(b)}
+  var time=document.createElement("span");time.className="vnTime";time.textContent="0:00";
+  var au=document.createElement("audio");au.preload="metadata";au.src=st.url;
+  wrap.appendChild(btn);wrap.appendChild(wave);wrap.appendChild(time);wrap.appendChild(au);
+  slot.appendChild(wrap);
+  var dur=0;
+  function paint(){
+    var ratio=dur>0?Math.min(1,au.currentTime/dur):0;
+    bars.forEach(function(b,i){b.classList.toggle("on",(i+0.5)/bars.length<=ratio)});
+    time.textContent=fmtDur(au.paused&&au.currentTime===0?dur:au.currentTime);
+  }
+  au.addEventListener("loadedmetadata",function(){if(isFinite(au.duration)&&au.duration>0){dur=au.duration;paint()}});
+  au.addEventListener("timeupdate",paint);
+  au.addEventListener("play",function(){btn.innerHTML=icon("pause")});
+  au.addEventListener("pause",function(){btn.innerHTML=icon("play");paint()});
+  au.addEventListener("ended",function(){btn.innerHTML=icon("play");au.currentTime=0;paint()});
+  btn.onclick=function(){
+    if(au.paused){
+      document.querySelectorAll(".vn audio").forEach(function(x){if(x!==au)x.pause()});
+      var pr=au.play();if(pr&&pr.catch)pr.catch(function(){toast("Voice note play aagala dude")});
+    }else au.pause();
+  };
+  wave.onclick=function(e){
+    if(!dur)return;
+    var r=wave.getBoundingClientRect();
+    au.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dur;
+    paint();
+  };
+  /* real waveform peaks decode panni bars height set pannu */
+  fetch(st.url).then(function(r){return r.arrayBuffer()}).then(function(buf){
+    vnCtx=vnCtx||new (window.AudioContext||window.webkitAudioContext)();
+    return vnCtx.decodeAudioData(buf);
+  }).then(function(audioBuf){
+    dur=audioBuf.duration;
+    var data=audioBuf.getChannelData(0),per=Math.floor(data.length/bars.length),peaks=[],max=0.001;
+    for(var i=0;i<bars.length;i++){
+      var peak=0,start=i*per;
+      for(var j=0;j<per;j+=Math.max(1,Math.floor(per/120))){var v=Math.abs(data[start+j]||0);if(v>peak)peak=v}
+      peaks.push(peak);if(peak>max)max=peak;
+    }
+    peaks.forEach(function(peak,i){bars[i].style.height=(4+Math.pow(peak/max,0.7)*26)+"px"});
+    paint();
+  }).catch(function(){/* decode fail-na placeholder bars + native duration */});
+}
 function fillMedia(slot,st){slot.innerHTML="";var el;
   if((st.mime||"").indexOf("video")===0){el=document.createElement("video");el.controls=true;el.playsInline=true;el.preload="metadata"}
-  else if((st.mime||"").indexOf("audio")===0){el=document.createElement("audio");el.controls=true}
+  else if((st.mime||"").indexOf("audio")===0){buildVoiceNote(slot,st);return}
   else{el=document.createElement("img");el.alt="shared image";el.loading="lazy"}
   el.src=st.url;slot.appendChild(el)}
 function renderMessage(id,m){
@@ -540,6 +614,53 @@ document.addEventListener("paste",function(e){
 });
 /* ---------- voice note ---------- */
 var rec=null,recChunks=[];
+var recViz={ctx:null,src:null,an:null,raf:0,timer:0,levels:[],started:0};
+function startRecViz(stream){
+  stopRecViz();
+  recViz.levels=[];recViz.started=Date.now();
+  $("recBar").classList.add("show");$("recTime").textContent="0:00";scrollDown();
+  try{
+    recViz.ctx=new (window.AudioContext||window.webkitAudioContext)();
+    recViz.src=recViz.ctx.createMediaStreamSource(stream);
+    recViz.an=recViz.ctx.createAnalyser();recViz.an.fftSize=512;
+    recViz.src.connect(recViz.an);
+  }catch(e){recViz.an=null}
+  var canvas=$("recCanvas"),g=canvas.getContext("2d"),data=new Uint8Array(256),last=0;
+  function draw(now){
+    recViz.raf=requestAnimationFrame(draw);
+    if(now-last<75)return;last=now;
+    var level=0.08;
+    if(recViz.an){
+      recViz.an.getByteTimeDomainData(data);
+      var sum=0;for(var i=0;i<data.length;i++){var v=(data[i]-128)/128;sum+=v*v}
+      level=Math.min(1,Math.sqrt(sum/data.length)*3.2);
+    }
+    recViz.levels.push(level);
+    if(recViz.levels.length>52)recViz.levels.shift();
+    var w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+    if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr}
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    var bw=3,gap=2,total=recViz.levels.length*(bw+gap),x=Math.max(0,w-total);
+    recViz.levels.forEach(function(lv,i){
+      var bh=Math.max(3,lv*(h-4));
+      g.fillStyle=i===recViz.levels.length-1?"#ea0038":"#00a884";
+      g.beginPath();
+      if(g.roundRect)g.roundRect(x+i*(bw+gap),(h-bh)/2,bw,bh,2);else g.rect(x+i*(bw+gap),(h-bh)/2,bw,bh);
+      g.fill();
+    });
+  }
+  recViz.raf=requestAnimationFrame(draw);
+  recViz.timer=setInterval(function(){$("recTime").textContent=fmtDur((Date.now()-recViz.started)/1000)},250);
+}
+function stopRecViz(){
+  if(recViz.raf)cancelAnimationFrame(recViz.raf);recViz.raf=0;
+  if(recViz.timer)clearInterval(recViz.timer);recViz.timer=0;
+  if(recViz.src){try{recViz.src.disconnect()}catch(e){}recViz.src=null}
+  if(recViz.ctx){try{recViz.ctx.close()}catch(e){}recViz.ctx=null}
+  recViz.an=null;
+  var bar=$("recBar");if(bar)bar.classList.remove("show");
+}
+$("recStop").onclick=function(){if(rec&&rec.state==="recording")rec.stop()};
 $("micBtn").onclick=function(){
   if(rec&&rec.state==="recording"){rec.stop();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){toast("Indha browser-la voice note support illa dude");return}
@@ -547,6 +668,7 @@ $("micBtn").onclick=function(){
     recChunks=[];rec=new MediaRecorder(st);
     rec.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
     rec.onstop=async function(){
+      stopRecViz();
       var blob=new Blob(recChunks,{type:rec.mimeType||"audio/webm"});
       st.getTracks().forEach(function(t){t.stop()});
       $("micBtn").classList.remove("rec");$("micBtn").innerHTML=icon("mic");
@@ -554,7 +676,7 @@ $("micBtn").onclick=function(){
       try{await sendMediaB64("audio",blob.type,await blobToB64(blob));toast("Voice note anupiten")}
       catch(e){toast("Voice note send aagala dude")}
     };
-    rec.start();$("micBtn").classList.add("rec");$("micBtn").innerHTML=icon("stop");toast("Recording… mudikka stop tap pannunga");
+    rec.start();startRecViz(st);$("micBtn").classList.add("rec");$("micBtn").innerHTML=icon("stop");
   }).catch(function(){toast("Mic permission kudutha dhaan voice note varum dude")});
 };
 /* ---------- free group call (WebRTC mesh, Firestore signaling in same room) ---------- */
@@ -562,18 +684,39 @@ $("micBtn").onclick=function(){
    "Connecting…" laye nikkum. Adhukku free TURN relay (OpenRelay + FreeSTUN)
    add panniyachu. Koodave signaling order race (ICE offer-ku munna vandha
    drop aagardhu), duplicate join, ICE restart, join retry ellame fix. */
+/* Fix v6: pazhaya TURN rendu-me dead aagiduchu —
+   openrelay.metered.ca static password (openrelayproject) discontinued,
+   ippo signup/API-key illa static-auth secret method dhaan;
+   freestun.net domain-um poachu. Adhaan ring pogum, "connect" kaatum,
+   aana vera network / mobile data-la relay illaama voice/video varala.
+   Ippo Metered documented static-auth endpoint use pandrom:
+   username = expiry, credential = base64(HMAC-SHA1(secret, username))
+   (coturn use-auth-secret method, secret public documented dhaan). */
 var ICE_SERVERS=[
   {urls:"stun:stun.l.google.com:19302"},
   {urls:"stun:stun1.l.google.com:19302"},
-  {urls:"stun:stun2.l.google.com:19302"},
-  {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:80?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
-  {urls:"turn:freestun.net:3478",username:"free",credential:"free"},
-  {urls:"turn:freestun.net:3478?transport=tcp",username:"free",credential:"free"}
+  {urls:"stun:stun.cloudflare.com:3478"}
 ];
+var iceReady=null;
+function prepareIce(){
+  if(iceReady)return iceReady;
+  iceReady=(async function(){
+    try{
+      if(!window.crypto||!crypto.subtle)return;
+      var username=(Math.floor(Date.now()/1000)+86400)+":uvchat";
+      var key=await crypto.subtle.importKey("raw",new TextEncoder().encode("openrelayprojectsecret"),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+      var sig=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(username));
+      var credential=btoa(String.fromCharCode.apply(null,new Uint8Array(sig)));
+      ["turn:staticauth.openrelay.metered.ca:80",
+       "turn:staticauth.openrelay.metered.ca:443",
+       "turn:staticauth.openrelay.metered.ca:80?transport=tcp",
+       "turn:staticauth.openrelay.metered.ca:443?transport=tcp",
+       "turns:staticauth.openrelay.metered.ca:443?transport=tcp"
+      ].forEach(function(u){ICE_SERVERS.push({urls:u,username:username,credential:credential})});
+    }catch(e){/* STUN mattum irukum, direct connect try aagum */}
+  })();
+  return iceReady;
+}
 var callStream=null,callTimer=null,callSecs=0,callIsVideo=true,facing="user";
 var callId=null,peers={},peerNames={},pendingInvite=null,ringTimer=null,ringCtx=null;
 var joinRetryTimer=null,joinTries=0,orphanIce={},sigChain=Promise.resolve();
@@ -619,6 +762,19 @@ function flushIce(pc){
 }
 function markConnected(uid){
   tileStatus(uid,"Connected");
+  var pc0=peers[uid];
+  if(pc0&&pc0.getStats)setTimeout(function(){
+    if(peers[uid]!==pc0)return;
+    pc0.getStats().then(function(stats){
+      var pair=null,local={};
+      stats.forEach(function(r){
+        if(r.type==="local-candidate")local[r.id]=r.candidateType;
+        if(r.type==="candidate-pair"&&(r.nominated||r.selected)&&(r.state==="succeeded"||r.state==="in-progress"))pair=r;
+      });
+      if(pair&&local[pair.localCandidateId])
+        tileStatus(uid,"Connected · "+(local[pair.localCandidateId]==="relay"?"relay":"direct"));
+    }).catch(function(){});
+  },1200);
   if(peers[uid])watchMedia(uid,peers[uid]);
   if(joinRetryTimer){clearInterval(joinRetryTimer);joinRetryTimer=null}
   startTimer();callStatusUpdate();
@@ -682,6 +838,13 @@ function watchMedia(uid,pc){
       pc._mediaRestarted=true;
       tileStatus(uid,"Media varala — reconnect pandren…");
       restartPeer(uid);
+      setTimeout(function(){
+        if(!callId||peers[uid]!==pc||!pc.getStats)return;
+        pc.getStats().then(function(stats){
+          var b=0;stats.forEach(function(r){if(r.type==="inbound-rtp"&&r.bytesReceived)b+=r.bytesReceived});
+          if(b===0)tileStatus(uid,"Media varala — rendu perum hard refresh panni, same WiFi-la try pannunga");
+        }).catch(function(){});
+      },9000);
     }).catch(function(){});
   },7000);
 }
@@ -726,12 +889,15 @@ function createPeer(uid,name,isOfferer){
       e.track.onunmute=showVideo;
       if(!e.track.muted)showVideo();else tryPlay(v);
     }
-    tileStatus(uid,"Connected");
+    if(pc.iceConnectionState==="connected"||pc.iceConnectionState==="completed")markConnected(uid);
+    else tileStatus(uid,"Media varudhu…");
     watchMedia(uid,pc);
     startTimer();callStatusUpdate();
   };
+  pc.onicecandidateerror=function(e){pc._iceErrs=(pc._iceErrs||0)+1};
   pc.oniceconnectionstatechange=function(){
     var st=pc.iceConnectionState;
+    if(st==="checking")tileStatus(uid,"Connecting…");
     if(st==="connected"||st==="completed")markConnected(uid);
     else if(st==="disconnected"){
       tileStatus(uid,"Reconnecting…");
@@ -768,6 +934,12 @@ async function doOffer(uid,restart){
   await pc.setLocalDescription(off);
   pc._offered=true;
   signal(uid,"offer",{sdp:JSON.stringify(pc.localDescription),restart:restart?1:0});
+  if(!restart&&(pc._offerResends||0)<3){
+    pc._offerResends=(pc._offerResends||0)+1;
+    setTimeout(function(){
+      if(callId&&peers[uid]===pc&&!pc.remoteDescription)doOffer(uid,false).catch(function(){});
+    },6000);
+  }
 }
 async function offerTo(uid,name){
   var pc=peers[uid];
@@ -861,6 +1033,7 @@ function handleInvite(docId,m){
   setTimeout(function(){if(pendingInvite===m){pendingInvite=null;$("incoming").classList.remove("show");ring(false)}},45000);
 }
 async function openCallUI(isVideo){
+  await prepareIce();
   callIsVideo=isVideo;callSecs=0;
   $("call").classList.add("show");
   $("callAvatar").style.display="flex";
