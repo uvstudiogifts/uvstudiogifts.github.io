@@ -441,7 +441,7 @@ $("dpInput").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!
     c.getContext("2d").drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,160,160);
     myDp=c.toDataURL("image/jpeg",0.8);URL.revokeObjectURL(url);
     try{localStorage.setItem("uvChatDp",myDp)}catch(err){}
-    setDpUI();toast("DP set aachu")};
+    setDpUI();toast("Profile photo updated")};
   img.src=url};
 $("eye").onclick=function(){var p=$("passInput"),show=p.type==="password";p.type=show?"text":"password";$("eye").innerHTML=icon(show?"eyeoff":"eye")};
 function wrongPass(){$("err").style.display="block";var c=$("gateCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
@@ -469,7 +469,7 @@ async function fetchUsers(){
 }
 async function join(){
   var n=$("nameInput").value.trim(),p=$("passInput").value;
-  if(!n){toast("Name podunga dude");$("nameInput").focus();return}
+  if(!n){toast("Please enter your name");$("nameInput").focus();return}
   if(p===ADMIN_PASS){enterChat(n,true);return}
   if(p===CHAT_PASS){enterChat(n,false);return}
   var btn=$("joinBtn");btn.disabled=true;
@@ -478,7 +478,7 @@ async function join(){
     var u=users.find(function(x){return x.nameLower===nl});
     if(u&&u.passHash===await hashPass(nl,p)){enterChat(u.userName||n,!!u.isAdmin);return}
     wrongPass();
-  }catch(e){wrongPass();toast("Check internet and try again.")}
+  }catch(e){wrongPass();toast("Check your internet connection and try again.")}
   finally{btn.disabled=false}
 }
 $("joinBtn").onclick=join;
@@ -521,7 +521,7 @@ function buildVoiceNote(slot,st){
   btn.onclick=function(){
     if(au.paused){
       document.querySelectorAll(".vn audio").forEach(function(x){if(x!==au)x.pause()});
-      var pr=au.play();if(pr&&pr.catch)pr.catch(function(){toast("Voice note play aagala dude")});
+      var pr=au.play();if(pr&&pr.catch)pr.catch(function(){toast("Could not play the voice note")});
     }else au.pause();
   };
   wave.onclick=function(e){
@@ -550,13 +550,13 @@ function mediaExt(mime){var map={"image/jpeg":"jpg","image/png":"png","image/gif
 /* Manual save mattum dhaan: Save tap pannina dhaan download aagum, auto-save illa */
 function saveMedia(id){
   var st=mediaState.get(id);
-  if(!st||!st.url){toast("Media innum load aagala dude — konjam wait pannunga");return}
+  if(!st||!st.url){toast("Media is still loading — please wait a moment");return}
   var meta=msgMeta.get(id)||{},kind=meta.kind||"media";
   var d=new Date(),pad=function(n){return ("0"+n).slice(-2)};
   var fname="UV-Chat-"+kind+"-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"."+mediaExt(st.mime);
   var a=document.createElement("a");a.href=st.url;a.download=fname;
   document.body.appendChild(a);a.click();a.remove();
-  toast("Save aagudhu dude — downloads-la paarunga");
+  toast("Saving — check your downloads");
 }
 var viewerId=null;
 function openViewer(id){
@@ -593,12 +593,12 @@ $("sheetSave").onclick=function(){var id=sheetId;closeSheet();if(id)saveMedia(id
 $("sheetDelMe").onclick=function(){
   var id=sheetId;closeSheet();if(!id||!isAdmin)return;
   deletedForMe.add(id);saveDeletedForMe();removeRow(id);
-  toast("Ungaluku mattum delete aachu dude");
+  toast("Deleted for you only");
 };
 $("sheetDelAll").onclick=async function(){
   var id=sheetId;closeSheet();if(!id||!isAdmin)return;
-  if(!confirm("Ellarukum delete aagidum dude. Confirm-a?"))return;
-  toast("Delete pandren…");
+  if(!confirm("This will delete the message for everyone. Continue?"))return;
+  toast("Deleting…");
   try{
     await ensureDb();
     var parts=await FB.getDocs(FB.query(msgsCol,FB.where("partOf","==",id)));
@@ -607,8 +607,8 @@ $("sheetDelAll").onclick=async function(){
     batch.delete(FB.doc(msgsCol,id));
     await batch.commit();
     deletedForMe.add(id);saveDeletedForMe();removeRow(id);
-    toast("Ellarukum delete aachu dude");
-  }catch(e){toast("Delete aagala — check internet and try again.")}
+    toast("Deleted for everyone");
+  }catch(e){toast("Delete failed — check your internet connection and try again.")}
 };
 function fillMedia(slot,st){slot.innerHTML="";var el;
   if((st.mime||"").indexOf("video")===0){el=document.createElement("video");el.controls=true;el.playsInline=true;el.preload="metadata"}
@@ -678,7 +678,7 @@ function sysMsg(t,icn){var d=document.createElement("div");d.className="sys";d.i
 var listening=false,seenInvites=new Set();
 async function startListening(){
   if(listening)return;listening=true;
-  try{await ensureDb()}catch(e){listening=false;var em=$("emptyMsg");if(em)em.textContent="Could not connect. Check internet and refresh.";return}
+  try{await ensureDb()}catch(e){listening=false;var em=$("emptyMsg");if(em)em.textContent="Could not connect. Check your internet connection and refresh.";return}
   var q=FB.query(msgsCol,FB.orderBy("ts"),FB.limitToLast(300));
   FB.onSnapshot(q,function(snap){
     snap.docChanges().forEach(function(ch){
@@ -701,7 +701,7 @@ async function startListening(){
     var empty=$("emptyMsg");
     if(empty&&!rendered.size)empty.textContent="No messages yet — say hello!";
   },function(){
-    var empty=$("emptyMsg");if(empty)empty.textContent="Could not connect. Check internet and try again.";
+    var empty=$("emptyMsg");if(empty)empty.textContent="Could not connect. Check your internet connection and try again.";
   });
 }
 var clearSeen=new Set();
@@ -710,15 +710,15 @@ function applyClear(markerId){
   document.querySelectorAll("#msgs .row,#msgs .sys").forEach(function(el){el.remove()});
   rendered.clear();mediaParts.clear();mediaState.clear();msgMeta.clear();
   var em=$("emptyMsg");if(!em){em=document.createElement("div");em.id="emptyMsg";$("msgs").appendChild(em)}
-  em.textContent="Chat cleared — pudhu message anupunga!";
+  em.textContent="Chat cleared — send a new message!";
 }
 $("menuBtn").onclick=function(e){e.stopPropagation();$("adminMenu").classList.toggle("show")};
 document.addEventListener("click",function(e){if(!$("adminMenu").contains(e.target))$("adminMenu").classList.remove("show")});
 $("clearChatBtn").onclick=async function(){
   $("adminMenu").classList.remove("show");
   if(!isAdmin)return;
-  if(!confirm("Ellarukum chat clear aagidum dude. Confirm-a?"))return;
-  var btn=$("clearChatBtn");btn.disabled=true;toast("Chat clear pandren…");
+  if(!confirm("This will clear the chat for everyone. Continue?"))return;
+  var btn=$("clearChatBtn");btn.disabled=true;toast("Clearing chat…");
   try{
     await ensureDb();
     var marker=await postDoc({kind:"chat-clear"});
@@ -731,8 +731,8 @@ $("clearChatBtn").onclick=async function(){
         await batch.commit();
       }
     }catch(delErr){/* marker already cleared the chat on every phone */}
-    toast("Chat clear aachu dude");
-  }catch(e){toast("Clear aagala — check internet and try again.")}
+    toast("Chat cleared");
+  }catch(e){toast("Clear failed — check your internet connection and try again.")}
   btn.disabled=false;
 };
 /* ---------- admin: create users ---------- */
@@ -752,13 +752,13 @@ async function loadUserList(){
       var del=document.createElement("button");del.type="button";del.className="delUser";del.title="Delete user";
       del.innerHTML=icon("trash");
       del.onclick=async function(){
-        if(!confirm((u.userName||"User")+" delete pannidava dude? Apram avanga login panna mudiyaadhu."))return;
-        try{await ensureDb();await FB.deleteDoc(FB.doc(msgsCol,u.id));toast("User delete aachu dude");loadUserList()}
-        catch(e){toast("Delete aagala — check internet and try again.")}
+        if(!confirm("Delete user "+(u.userName||"User")+"? They will no longer be able to log in."))return;
+        try{await ensureDb();await FB.deleteDoc(FB.doc(msgsCol,u.id));toast("User deleted");loadUserList()}
+        catch(e){toast("Delete failed — check your internet connection and try again.")}
       };
       row.appendChild(del);list.appendChild(row);
     });
-  }catch(e){list.innerHTML='<div id="userEmpty">Could not load users. Check internet.</div>'}
+  }catch(e){list.innerHTML='<div id="userEmpty">Could not load users. Check your internet connection.</div>'}
 }
 $("createUserMenuBtn").onclick=function(){
   $("adminMenu").classList.remove("show");
@@ -771,24 +771,24 @@ $("userPanel").addEventListener("click",function(e){if(e.target===$("userPanel")
 $("createUserBtn").onclick=async function(){
   if(!isAdmin)return;
   var name=$("newUserName").value.trim(),pass=$("newUserPass").value,admin=$("newUserAdmin").checked;
-  if(name.length<2){toast("User name podunga dude");$("newUserName").focus();return}
-  if(pass.length<4){toast("Password minimum 4 characters dude");$("newUserPass").focus();return}
+  if(name.length<2){toast("Please enter a user name");$("newUserName").focus();return}
+  if(pass.length<4){toast("Password must be at least 4 characters");$("newUserPass").focus();return}
   var btn=$("createUserBtn");btn.disabled=true;
   try{
     var nl=name.toLowerCase(),users=await fetchUsers();
-    if(users.some(function(u){return u.nameLower===nl})){toast("Indha name-la already user iruku dude");return}
+    if(users.some(function(u){return u.nameLower===nl})){toast("A user with this name already exists");return}
     await FB.addDoc(msgsCol,{kind:"user-account",userName:name,nameLower:nl,
       passHash:await hashPass(nl,pass),isAdmin:admin,createdBy:myName,ts:FB.serverTimestamp()});
     $("newUserName").value="";$("newUserPass").value="";$("newUserAdmin").checked=false;
-    toast((admin?"Admin user ":"User ")+name+" create aachu dude");
+    toast((admin?"Admin user ":"User ")+name+" created");
     loadUserList();
-  }catch(e){toast("User create aagala — check internet and try again.")}
+  }catch(e){toast("Could not create the user — check your internet connection and try again.")}
   finally{btn.disabled=false}
 };
 async function postDoc(obj){await ensureDb();obj.name=myName;obj.uid=myUid;if(myDp)obj.dp=myDp;obj.ts=FB.serverTimestamp();return FB.addDoc(msgsCol,obj)}
 async function sendTextMsg(text,extra){
   var o={kind:"text",text:text};if(extra)for(var k in extra)o[k]=extra[k];
-  try{await postDoc(o)}catch(e){toast("Send failed — check internet and try again.");throw e}
+  try{await postDoc(o)}catch(e){toast("Send failed — check your internet connection and try again.");throw e}
 }
 function sendText(){var t=$("textBox").value.trim();if(!t)return;$("textBox").value="";$("textBox").style.height="auto";
   sendTextMsg(t).catch(function(){$("textBox").value=t})}
@@ -836,8 +836,8 @@ async function handleFile(file){
 }
 async function handleFiles(files){
   if(sending||!files.length)return;sending=true;$("sendBtn").disabled=true;
-  try{for(var i=0;i<files.length;i++)await handleFile(files[i]);toast("Anupiten")}
-  catch(e){toast("Send failed — check internet and try again.")}
+  try{for(var i=0;i<files.length;i++)await handleFile(files[i]);toast("Sent")}
+  catch(e){toast("Send failed — check your internet connection and try again.")}
   sending=false;$("sendBtn").disabled=false;
 }
 $("attachBtn").onclick=function(){$("fileInput").click()};
@@ -853,7 +853,7 @@ document.addEventListener("paste",function(e){
   files=files.filter(function(f){var t=f.type||"";return t.indexOf("image")===0||t.indexOf("video")===0||/\.gif$/i.test(f.name||"")});
   if(!files.length)return;
   e.preventDefault();
-  toast(files.some(function(f){return (f.type||"")==="image/gif"||/\.gif$/i.test(f.name||"")})?"GIF paste aachu — anupuren…":"Photo paste aachu — anupuren…");
+  toast(files.some(function(f){return (f.type||"")==="image/gif"||/\.gif$/i.test(f.name||"")})?"GIF pasted — sending…":"Photo pasted — sending…");
   handleFiles(files);
 });
 /* ---------- voice note ---------- */
@@ -907,7 +907,7 @@ function stopRecViz(){
 $("recStop").onclick=function(){if(rec&&rec.state==="recording")rec.stop()};
 $("micBtn").onclick=function(){
   if(rec&&rec.state==="recording"){rec.stop();return}
-  if(!navigator.mediaDevices||!window.MediaRecorder){toast("Indha browser-la voice note support illa dude");return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast("Voice notes are not supported in this browser");return}
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
     recChunks=[];rec=new MediaRecorder(st);
     rec.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
@@ -916,12 +916,12 @@ $("micBtn").onclick=function(){
       var blob=new Blob(recChunks,{type:rec.mimeType||"audio/webm"});
       st.getTracks().forEach(function(t){t.stop()});
       $("micBtn").classList.remove("rec");$("micBtn").innerHTML=icon("mic");
-      toast("Voice note anupuren…");
-      try{await sendMediaB64("audio",blob.type,await blobToB64(blob));toast("Voice note anupiten")}
-      catch(e){toast("Voice note send aagala dude")}
+      toast("Sending voice note…");
+      try{await sendMediaB64("audio",blob.type,await blobToB64(blob));toast("Voice note sent")}
+      catch(e){toast("Could not send the voice note")}
     };
     rec.start();startRecViz(st);$("micBtn").classList.add("rec");$("micBtn").innerHTML=icon("stop");
-  }).catch(function(){toast("Mic permission kudutha dhaan voice note varum dude")});
+  }).catch(function(){toast("Please allow microphone permission to send a voice note")});
 };
 /* ---------- free group call (WebRTC mesh, Firestore signaling in same room) ---------- */
 /* Fix v4: STUN mattum irundha mobile data / vera network-la media connect aagama
@@ -982,7 +982,7 @@ function callStatusUpdate(){
   var n=Object.keys(peers).length;
   if(n>0)$("callAvatar").style.display="none";
   else{$("callAvatar").style.display="flex";
-    $("callStatus").textContent=callSecs>0?((callIsVideo?"Video call":"Voice call")+" · "+fmtT(callSecs)):"Room-la online irukavangaluku ring pogudhu…";}
+    $("callStatus").textContent=callSecs>0?((callIsVideo?"Video call":"Voice call")+" · "+fmtT(callSecs)):"Ringing everyone online in the room…";}
 }
 function startTimer(){if(callTimer)return;callTimer=setInterval(function(){callSecs++;
   if(!Object.keys(peers).length)callStatusUpdate();
@@ -1026,7 +1026,7 @@ function markConnected(uid){
 function restartPeer(uid){
   var pc=peers[uid];
   if(!pc||!callId||pc._restarting)return;
-  if((pc._restarts||0)>=3){tileStatus(uid,"Connect aagala — network check pannunga");return}
+  if((pc._restarts||0)>=3){tileStatus(uid,"Could not connect — please check your network");return}
   pc._restarting=true;pc._restarts=(pc._restarts||0)+1;
   tileStatus(uid,"Reconnecting…");
   var tile=$("tile-"+uid);
@@ -1080,13 +1080,13 @@ function watchMedia(uid,pc){
       if(bytes>0)return;
       if(peers[uid]!==pc||!callId)return;
       pc._mediaRestarted=true;
-      tileStatus(uid,"Media varala — reconnect pandren…");
+      tileStatus(uid,"No media yet — reconnecting…");
       restartPeer(uid);
       setTimeout(function(){
         if(!callId||peers[uid]!==pc||!pc.getStats)return;
         pc.getStats().then(function(stats){
           var b=0;stats.forEach(function(r){if(r.type==="inbound-rtp"&&r.bytesReceived)b+=r.bytesReceived});
-          if(b===0)tileStatus(uid,"Media varala — rendu perum hard refresh panni, same WiFi-la try pannunga");
+          if(b===0)tileStatus(uid,"No media received — both of you please hard refresh and try on the same WiFi");
         }).catch(function(){});
       },9000);
     }).catch(function(){});
@@ -1134,7 +1134,7 @@ function createPeer(uid,name,isOfferer){
       if(!e.track.muted)showVideo();else tryPlay(v);
     }
     if(pc.iceConnectionState==="connected"||pc.iceConnectionState==="completed")markConnected(uid);
-    else tileStatus(uid,"Media varudhu…");
+    else tileStatus(uid,"Receiving media…");
     watchMedia(uid,pc);
     startTimer();callStatusUpdate();
   };
@@ -1271,7 +1271,7 @@ function handleInvite(docId,m){
   if(callId)return;
   pendingInvite=m;
   $("incName").textContent=m.name||"UV Chat";
-  $("incText").textContent=(m.video?"Video call":"Voice call")+" varudhu — accept pannunga";
+  $("incText").textContent=(m.video?"Video call":"Voice call")+" incoming — please accept";
   $("acceptBtn").innerHTML=icon(m.video?"video":"phone");
   $("incoming").classList.add("show");ring(true);
   setTimeout(function(){if(pendingInvite===m){pendingInvite=null;$("incoming").classList.remove("show");ring(false)}},45000);
@@ -1296,7 +1296,7 @@ async function openCallUI(isVideo){
     callIsVideo=false;
     $("localVideo").style.display="none";
     $("vidToggleBtn").style.opacity=".35";
-    toast("Camera varala dude — voice call-a connect pandren");
+    toast("Camera not available — connecting as a voice call");
   }
   callStream.getTracks().forEach(function(t){t.enabled=true});
   if(callIsVideo){
@@ -1313,8 +1313,8 @@ async function startCall(isVideo){
     await postDoc({kind:"call-invite",callId:callId,video:callIsVideo});
     callStatusUpdate();
   }catch(e){
-    $("callStatus").textContent="Camera/mic permission kudutha dhaan call varum dude";
-    toast("Permission Allow pannunga dude");
+    $("callStatus").textContent="Please allow camera/microphone permission to join the call";
+    toast("Please tap Allow for permission");
     setTimeout(function(){endCall(true)},1600);
   }
 }
@@ -1336,7 +1336,7 @@ async function acceptCall(){
       joinTries++;signal("all","join",{});
     },4000);
   }catch(e){
-    $("callStatus").textContent="Camera/mic permission kudutha dhaan call varum dude";
+    $("callStatus").textContent="Please allow camera/microphone permission to join the call";
     setTimeout(function(){endCall(true)},1600);
   }
 }
@@ -1354,7 +1354,7 @@ function endCall(silent){
   callId=null;callSecs=0;
   if(had&&!silent)sysMsg((wasVideo?"Video call":"Voice call")+(was>0?" · "+fmtT(was):" ended"),wasVideo?"video":"phone");
 }
-$("soundBtn").onclick=function(){resumeRemoteMedia();toast("Sound on panniten dude")};
+$("soundBtn").onclick=function(){resumeRemoteMedia();toast("Sound turned on")};
 $("call").addEventListener("click",function(){if(callId)resumeRemoteMedia()});
 $("videoBtn").onclick=function(){startCall(true)};
 $("voiceBtn").onclick=function(){startCall(false)};
@@ -1375,7 +1375,7 @@ $("flipBtn").onclick=function(){if(!callStream||!callIsVideo)return;
       var sender=peers[uid].getSenders().find(function(s){return s.track&&s.track.kind==="video"});
       if(sender)sender.replaceTrack(nt);
     });
-  }).catch(function(){toast("Flip camera indha device-la varala dude")})};
+  }).catch(function(){toast("Camera flip is not available on this device")})};
 window.addEventListener("beforeunload",function(){if(callId)signal("all","leave",{})});
 /* keyboard vandhalum bar keela marayaama iruka */
 function fitH(){var h=(window.visualViewport?window.visualViewport.height:window.innerHeight);
