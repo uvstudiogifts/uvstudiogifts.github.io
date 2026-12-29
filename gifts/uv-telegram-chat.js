@@ -1,11 +1,12 @@
 /* UV Studio Gift Store — Telegram Live Chat (Gift Store only)
    Customer message -> Apps Script backend -> Karthik Telegram.
    Karthik replies in Telegram (reply to the bot message) -> shows here.
-   Backend: order-status-apps-script v19 (action=helpChatSend / helpChatPoll).
-   Until v19 is deployed, config check shows WhatsApp fallback instead of fake-send. */
+   Backend: THANI uv-help-chat Apps Script project (order script illa).
+   HELP_CHAT_URL-la andha project-oda Web app URL set panna varaikkum
+   WhatsApp fallback dhaan kaatum, fake-send aagadhu. */
 (function(){
 'use strict';
-var ENDPOINT=window.UV_ORDER_ALERT_URL||'https://script.google.com/macros/s/AKfycbzJW9amuxEKKcpqt694dcvu5KIXCPzCVrX6A9ZHbHggwa_0ck8fz4lb6TCwsCItNn29/exec';
+var HELP_CHAT_URL='';/* thani UV Help Chat Apps Script Web app URL inga set pannunga */
 var WA='https://wa.me/917010744548?text=From%20Gift%20Store%20%3A%20Hi%20UV%20Studio!%20Live%20Chat-la%20pesanum.';
 var LS_S='uvHelpChatSessionV1',LS_N='uvHelpChatNameV1',LS_M='uvHelpChatMsgsV1';
 
@@ -41,7 +42,7 @@ function jsonp(params,timeoutMs){
   }
   window[cb]=function(v){finish(null,v)};
   s.onerror=function(){finish(new Error('network'))};
-  s.src=ENDPOINT+(ENDPOINT.indexOf('?')>-1?'&':'?')+qs+'&callback='+cb;
+  s.src=HELP_CHAT_URL+(HELP_CHAT_URL.indexOf('?')>-1?'&':'?')+qs+'&callback='+cb;
   document.head.appendChild(s);
  });
 }
@@ -143,6 +144,7 @@ function mount(container){
   return changed;
  }
  function checkReady(){
+  if(!HELP_CHAT_URL){ready=false;sendBtn.disabled=true;setStatus('Live Chat is being set up — please use WhatsApp for now',true);return Promise.resolve(false)}
   if(checking)return Promise.resolve(ready);
   checking=true;
   return jsonp({action:'config'},15000).then(function(r){
