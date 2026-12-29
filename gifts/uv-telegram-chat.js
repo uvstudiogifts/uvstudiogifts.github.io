@@ -243,10 +243,11 @@ function mount(container){
   if(sheet&&!sheet.classList.contains('on'))return;
   if(!ready){checkReady().then(function(ok){if(ok)poll()});return}
   poll();
- },6000);
+ },4000);
  document.addEventListener('visibilitychange',function(){
   if(document.visibilityState==='visible'&&ready)poll();
  });
+ window.addEventListener('focus',function(){if(ready)poll()});
 
  var api={poll:poll,checkReady:checkReady,focus:function(){inputEl.focus()},timer:timer};
  mounted.push(api);
