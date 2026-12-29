@@ -27,7 +27,7 @@ function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" 
 function timeStr(ts){var d=new Date(ts||Date.now());var h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap}
 
 var cbSeq=0;
-function jsonp(params,timeoutMs){
+function jsonpOnce(params,timeoutMs){
  return new Promise(function(resolve,reject){
   var cb='uvHelpCb'+(++cbSeq)+'_'+Date.now();
   var qs=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
@@ -42,9 +42,22 @@ function jsonp(params,timeoutMs){
   }
   window[cb]=function(v){finish(null,v)};
   s.onerror=function(){finish(new Error('network'))};
-  s.src=HELP_CHAT_URL+(HELP_CHAT_URL.indexOf('?')>-1?'&':'?')+qs+'&callback='+cb;
-  document.head.appendChild(s);
+  s.async=true;
+  try{s.referrerPolicy='no-referrer'}catch(e){}
+  s.src=HELP_CHAT_URL+(HELP_CHAT_URL.indexOf('?')>-1?'&':'?')+qs+'&callback='+cb+'&_='+Date.now();
+  (document.head||document.documentElement).appendChild(s);
  });
+}
+function jsonp(params,timeoutMs,retries){
+ var left=(retries==null?2:retries);
+ function attempt(){
+  return jsonpOnce(params,timeoutMs).catch(function(err){
+   if(left<=0)throw err;
+   left--;
+   return new Promise(function(r){setTimeout(r,1200)}).then(attempt);
+  });
+ }
+ return attempt();
 }
 
 function injectCss(){
@@ -146,8 +159,8 @@ function mount(container){
  function checkReady(){
   if(!HELP_CHAT_URL){ready=false;sendBtn.disabled=false;setStatus('Live Chat is being set up — please use WhatsApp for now',true);return Promise.resolve(false)}
   if(checking)return Promise.resolve(ready);
-  checking=true;
-  return jsonp({action:'config'},15000).then(function(r){
+  checking=true;setStatus('Connecting…');
+  return jsonp({action:'config'},15000,2).then(function(r){
    ready=!!(r&&r.ok&&r.helpChat);
    if(ready)setStatus('Online · Studio Team will reply here');
    else setStatus('Live Chat is being set up — please use WhatsApp for now',true);
@@ -162,8 +175,8 @@ function mount(container){
  function poll(){
   if(polling)return;
   polling=true;
-  jsonp({action:'helpChatPoll',session:sid,since:lastSeq},15000)
-   .then(function(r){if(r&&r.ok)merge(r.messages)})
+  jsonp({action:'helpChatPoll',session:sid,since:lastSeq},15000,1)
+   .then(function(r){if(r&&r.ok){ready=true;setStatus('Online · Studio Team will reply here');merge(r.messages)}})
    .catch(function(){})
    .then(function(){polling=false});
  }
@@ -173,10 +186,21 @@ function mount(container){
   if(!ready){ready=true;checkReady()}
   sending=true;sendBtn.disabled=true;
   store(LS_N,nameEl.value.trim());
-  jsonp({
-   action:'helpChatSend',session:sid,name:nameEl.value.trim(),text:text,
-   site:'Gift Store',page:(location.pathname+location.search).slice(0,120)
-  },25000).then(function(r){
+  var seqBefore=lastSeq;
+  function trySend(){
+   return jsonp({
+    action:'helpChatSend',session:sid,name:nameEl.value.trim(),text:text,
+    site:'Gift Store',page:(location.pathname+location.search).slice(0,120)
+   },25000,0);
+  }
+  trySend().catch(function(){
+   return jsonp({action:'helpChatPoll',session:sid,since:seqBefore},15000,1)
+    .then(function(r){
+     var landed=r&&r.ok&&(r.messages||[]).some(function(m){return m.who!=='admin'&&m.text===text});
+     if(landed)return {ok:true,message:(r.messages||[]).filter(function(m){return m.who!=='admin'&&m.text===text})[0]};
+     return trySend();
+    });
+  }).then(function(r){
    if(r&&r.ok){
     inputEl.value='';
     if(r.message)merge([r.message]);
