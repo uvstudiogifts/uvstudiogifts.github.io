@@ -6,7 +6,7 @@
    WhatsApp fallback dhaan kaatum, fake-send aagadhu. */
 (function(){
 'use strict';
-var HELP_CHAT_URL='';/* thani UV Help Chat Apps Script Web app URL inga set pannunga */
+var HELP_CHAT_URL='https://script.google.com/macros/s/AKfycbyADmXQW9cERQju2wXRyXjAuSluLbG9f-QAK4PEiVfLHZkbdfRq-J0cUYLC15sP-nA3sg/exec';/* thani UV Help Chat Apps Script Web app URL inga set pannunga */
 var WA='https://wa.me/917010744548?text=From%20Gift%20Store%20%3A%20Hi%20UV%20Studio!%20Live%20Chat-la%20pesanum.';
 var LS_S='uvHelpChatSessionV1',LS_N='uvHelpChatNameV1',LS_M='uvHelpChatMsgsV1';
 
