@@ -169,10 +169,10 @@ function mount(container){
   incoming.forEach(function(m){
    if(!m||!m.seq||!m.text)return;
    if(m.seq>lastSeq)lastSeq=m.seq;
-   var exists=msgs.some(function(x){return x.seq===m.seq});
+   var exists=msgs.some(function(x){return x.seq===m.seq&&(x.who===(m.who==='admin'?'admin':'customer'))&&String(x.ts||'')===String(m.ts||'')});
    if(!exists){msgs.push({seq:m.seq,who:m.who==='admin'?'admin':'customer',text:String(m.text),ts:m.ts||Date.now()});changed=true}
   });
-  if(changed){msgs.sort(function(a,b){return a.seq-b.seq});saveMsgs();render()}
+  if(changed){msgs.sort(function(a,b){return (a.seq-b.seq)||((a.ts||0)-(b.ts||0))});saveMsgs();render()}
   return changed;
  }
  function checkReady(){
@@ -194,7 +194,7 @@ function mount(container){
  function poll(){
   if(polling)return;
   polling=true;
-  jsonp({action:'helpChatPoll',session:sid,since:lastSeq},15000,1)
+  jsonp({action:'helpChatPoll',session:sid,since:0},15000,1)
    .then(function(r){if(r&&r.ok){ready=true;setStatus('Online · Studio Team will reply here');merge(r.messages)}})
    .catch(function(){})
    .then(function(){polling=false});
@@ -240,8 +240,6 @@ function mount(container){
  checkReady().then(function(ok){if(ok)poll()});
  var timer=setInterval(function(){
   if(document.visibilityState!=='visible')return;
-  var sheet=document.getElementById('helpSheet');
-  if(sheet&&!sheet.classList.contains('on'))return;
   if(!ready){checkReady().then(function(ok){if(ok)poll()});return}
   poll();
  },4000);
@@ -249,6 +247,8 @@ function mount(container){
   if(document.visibilityState==='visible'&&ready)poll();
  });
  window.addEventListener('focus',function(){if(ready)poll()});
+ window.addEventListener('pageshow',function(){if(ready)poll()});
+ window.addEventListener('online',function(){if(ready)poll()});
 
  var api={poll:poll,checkReady:checkReady,focus:function(){inputEl.focus()},timer:timer};
  mounted.push(api);
