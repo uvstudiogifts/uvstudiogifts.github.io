@@ -92,30 +92,7 @@ window.__greetHelp=function(){
  starterChips();
 };
 })();
-/* Live Chat — Tawk.to LAZY: embed loads ONLY on Help Desk Live Chat click, so bubble never shows from start. hideWidget on load/minimize/end; maximize on open; WhatsApp fallback. */
-var Tawk_API=Tawk_API||{};
-Tawk_API.onLoad=function(){try{if(!window.__uvChatOpen)Tawk_API.hideWidget()}catch(e){}};
-Tawk_API.onChatMinimized=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidget()}catch(e){}};
-Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidget()}catch(e){}};
-(function(){
- var WA_FALLBACK='https://wa.me/917010744548?text=From%20Gift%20Store%20%3A%20Hi%20UV%20Studio!%20Live%20Chat-la%20pesanum.';
- var loaded=false;
- function tawkReady(){return !!(window.Tawk_API&&(typeof window.Tawk_API.maximize==='function'||typeof window.Tawk_API.toggle==='function'))}
- function loadTawk(){if(loaded)return;loaded=true;window.Tawk_LoadStart=new Date();var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b09e57c9c6dbb3cb9c8e836/default';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0)}
- function openTawk(){window.__uvChatOpen=true;try{if(window.Tawk_API.showWidget)window.Tawk_API.showWidget()}catch(e){}
-  try{if(typeof window.Tawk_API.maximize==='function'){window.Tawk_API.maximize();return true}
-      if(typeof window.Tawk_API.toggle==='function'){window.Tawk_API.toggle();return true}}catch(e){}
-  return false}
- function openLiveChat(){loadTawk();
-  if(tawkReady()&&openTawk())return;
-  var tries=0,timer=setInterval(function(){tries++;
-   if(tawkReady()){clearInterval(timer);openTawk()}
-   else if(tries>=20){clearInterval(timer);window.open(WA_FALLBACK,'_blank','noopener')}},250);
- }
- var b=document.getElementById('openLiveChat');if(b)b.addEventListener('click',openLiveChat);
- window.UVopenLiveChat=openLiveChat;
-})();
-
+/* Live Chat — Telegram (uv-telegram-chat.js), Gift Store only */
 /* ===== Help Desk submenu v2: Live Chat | Quick Answers (leaf tiles, full English buttons, Q&A unchanged) ===== */
 (function(){
  var sheet=document.getElementById('helpSheet'); if(!sheet||sheet.querySelector('.uv-help-submenu'))return;
@@ -144,13 +121,16 @@ Tawk_API.onChatEnded=function(){window.__uvChatOpen=false;try{Tawk_API.hideWidge
  menu.innerHTML="<button type='button' class='uv-help-tile' data-sec='live' role='tab' aria-selected='false'>"+icons.live+"<b><span class='uv-help-dot' aria-hidden='true'>●</span> Live Chat</b><small>Chat with our Studio Team</small></button>"
   +"<button type='button' class='uv-help-tile active' data-sec='quick' role='tab' aria-selected='true'>"+icons.quick+"<b>Quick Answers</b><small>Tap a question to see the answer</small></button>";
  var liveSec=document.createElement('section');liveSec.className='uv-help-sec';liveSec.id='uvHelpLiveSec';liveSec.hidden=true;
- liveSec.innerHTML="<h2><span class='uv-help-dot' aria-hidden='true'>●</span> Live Chat</h2><p>Chat with a real person — our Studio Team will reply to you.</p>";
+ liveSec.innerHTML="<h2><span class='uv-help-dot' aria-hidden='true'>●</span> Live Chat</h2><p>Chat with a real person — our Studio Team will reply to you here.</p><div id='uvTelegramChat'></div>";
  var quickSec=document.createElement('section');quickSec.className='uv-help-sec show';quickSec.id='uvHelpQuickSec';
  quickSec.innerHTML="<h2>Quick Answers</h2>";
  body.insertBefore(menu,body.firstChild);
  body.insertBefore(liveSec,menu.nextSibling);
  body.insertBefore(quickSec,liveSec.nextSibling);
- liveSec.appendChild(liveBtn);
+ liveBtn.style.display='none';
+ var tgBox=liveSec.querySelector('#uvTelegramChat');
+ var tgApi=(window.UVTelegramChat&&tgBox)?window.UVTelegramChat.mount(tgBox):null;
+ window.UVopenLiveChat=function(){show('live');if(tgApi){tgApi.checkReady();tgApi.poll();tgApi.focus()}};
  [chatHead,browse,log,chips,waFoot].forEach(function(el){if(el)quickSec.appendChild(el);});
  function show(name){
   menu.querySelectorAll('.uv-help-tile').forEach(function(t){
