@@ -27,10 +27,26 @@ function linkify(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" 
 function timeStr(ts){var d=new Date(ts||Date.now());var h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap}
 
 var cbSeq=0;
+function qsOf(params){return Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&')}
+function fetchOnce(params,timeoutMs){
+ return new Promise(function(resolve,reject){
+  if(!window.fetch){reject(new Error('no-fetch'));return}
+  var ctrl=null,timer=null;
+  try{ctrl=new AbortController()}catch(e){}
+  if(ctrl)timer=setTimeout(function(){try{ctrl.abort()}catch(e){}},timeoutMs||20000);
+  fetch(HELP_CHAT_URL+'?'+qsOf(params)+'&_='+Date.now(),{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){return r.text()})
+   .then(function(txt){
+    if(timer)clearTimeout(timer);
+    var v;try{v=JSON.parse(txt)}catch(e){reject(new Error('bad-json'));return}
+    resolve(v);
+   })
+   .catch(function(err){if(timer)clearTimeout(timer);reject(err)});
+ });
+}
 function jsonpOnce(params,timeoutMs){
  return new Promise(function(resolve,reject){
   var cb='uvHelpCb'+(++cbSeq)+'_'+Date.now();
-  var qs=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
   var s=document.createElement('script');
   var done=false;
   var timer=setTimeout(function(){finish(new Error('timeout'))},timeoutMs||20000);
@@ -44,14 +60,17 @@ function jsonpOnce(params,timeoutMs){
   s.onerror=function(){finish(new Error('network'))};
   s.async=true;
   try{s.referrerPolicy='no-referrer'}catch(e){}
-  s.src=HELP_CHAT_URL+(HELP_CHAT_URL.indexOf('?')>-1?'&':'?')+qs+'&callback='+cb+'&_='+Date.now();
+  s.src=HELP_CHAT_URL+'?'+qsOf(params)+'&callback='+cb+'&_='+Date.now();
   (document.head||document.documentElement).appendChild(s);
  });
+}
+function apiOnce(params,timeoutMs){
+ return fetchOnce(params,timeoutMs).catch(function(){return jsonpOnce(params,timeoutMs)});
 }
 function jsonp(params,timeoutMs,retries){
  var left=(retries==null?2:retries);
  function attempt(){
-  return jsonpOnce(params,timeoutMs).catch(function(err){
+  return apiOnce(params,timeoutMs).catch(function(err){
    if(left<=0)throw err;
    left--;
    return new Promise(function(r){setTimeout(r,1200)}).then(attempt);
