@@ -154,7 +154,10 @@ function mount(container){
    g.innerHTML='Vanakkam! UV Studio Help Desk. Enna help venum?<small>UV Studio</small>';
    logEl.appendChild(g);
   }
+  var prevShown=null;
   msgs.forEach(function(m){
+   if(prevShown&&prevShown.who===m.who&&prevShown.text===m.text&&Math.abs((m.ts||0)-(prevShown.ts||0))<120000)return;
+   prevShown=m;
    var d=document.createElement('div');
    d.className='uv-tg-msg '+(m.who==='admin'?'them':'me');
    d.innerHTML=linkify(m.text)+'<small>'+(m.who==='admin'?'UV Studio':'You')+' · '+timeStr(m.ts)+'</small>';
@@ -206,9 +209,10 @@ function mount(container){
   sending=true;sendBtn.disabled=true;
   store(LS_N,nameEl.value.trim());
   var seqBefore=lastSeq;
+  var clientMsgId='cm'+Date.now()+'_'+Math.floor(Math.random()*1e9);
   function trySend(){
    return jsonp({
-    action:'helpChatSend',session:sid,name:nameEl.value.trim(),text:text,
+    action:'helpChatSend',session:sid,clientMsgId:clientMsgId,name:nameEl.value.trim(),text:text,
     site:'Gift Store',page:(location.pathname+location.search).slice(0,120)
    },25000,0);
   }
