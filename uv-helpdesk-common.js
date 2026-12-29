@@ -147,6 +147,16 @@ function injectCss(){
  '.uvhd-q .a{font-size:14px!important;line-height:1.7!important;margin-top:12px!important;overflow-wrap:break-word}',
  '.uvhd-acts{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}',
  '.uvhd-acts a{min-width:0!important;border-radius:20px 8px!important;padding:12px 4px!important;font-size:12.5px!important;letter-spacing:-.2px;display:block;text-align:center;line-height:1.3;box-sizing:border-box;white-space:normal;overflow-wrap:normal;word-break:normal}',
+ '.uvhd-overlay button,.uvhd-overlay a,.uvhd-overlay input{transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}',
+ '.uvhd-overlay button:hover,.uvhd-overlay button:active,.uvhd-overlay button:focus,.uvhd-overlay a:hover,.uvhd-overlay a:active{transform:none!important;filter:none!important}',
+ '.uvhd-tab{background:rgba(255,255,255,.13)!important;border:1px solid rgba(167,139,250,.5)!important;color:#fff!important;box-shadow:none!important;padding:14px 6px!important;font-size:14.5px!important}',
+ '.uvhd-tab.on{background:linear-gradient(135deg,#7c3aed,#ec4899)!important;border-color:transparent!important;box-shadow:0 6px 18px rgba(236,72,153,.35)!important}',
+ '.uvhd-chip{background:rgba(255,255,255,.11)!important;border:1px solid rgba(167,139,250,.55)!important;color:#fff!important;box-shadow:none!important;padding:9px 16px!important;font-size:13.5px!important}',
+ '.uvhd-chip.on{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;border-color:transparent!important}',
+ '.uvhd-x{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important;box-shadow:none!important;padding:0!important}',
+ '.uvhd-start{background:linear-gradient(135deg,#7c3aed,#ec4899)!important;border:0!important;color:#fff!important;box-shadow:none!important;padding:15px!important}',
+ '.uvhd-send{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;border:0!important;color:#fff!important;padding:0!important}',
+ '.uvhd-gate input,.uvhd-input{background:#fff!important;color:#1c0b33!important;box-shadow:none!important}',
  '@media(min-width:640px){.uvhd-overlay{align-items:center}.uvhd-popup{border-radius:28px;border-bottom:1px solid rgba(167,139,250,.55);height:min(88dvh,840px)}}'
  ].join('\n');
  document.head.appendChild(st);
