@@ -106,7 +106,7 @@ function mount(container){
  var msgs=[];try{msgs=JSON.parse(store(LS_M)||'[]')}catch(e){msgs=[]}
  if(!Array.isArray(msgs))msgs=[];
  var lastSeq=0;msgs.forEach(function(m){if(m.seq>lastSeq)lastSeq=m.seq});
- var ready=false,checking=false,sending=false,polling=false;
+ var ready=!!HELP_CHAT_URL,checking=false,sending=false,polling=false;
 
  function setStatus(text,warn){
   statusTxt.textContent=text;
@@ -144,23 +144,23 @@ function mount(container){
   return changed;
  }
  function checkReady(){
-  if(!HELP_CHAT_URL){ready=false;sendBtn.disabled=true;setStatus('Live Chat is being set up — please use WhatsApp for now',true);return Promise.resolve(false)}
+  if(!HELP_CHAT_URL){ready=false;sendBtn.disabled=false;setStatus('Live Chat is being set up — please use WhatsApp for now',true);return Promise.resolve(false)}
   if(checking)return Promise.resolve(ready);
   checking=true;
   return jsonp({action:'config'},15000).then(function(r){
    ready=!!(r&&r.ok&&r.helpChat);
    if(ready)setStatus('Online · Studio Team will reply here');
    else setStatus('Live Chat is being set up — please use WhatsApp for now',true);
-   sendBtn.disabled=!ready;
+   sendBtn.disabled=false;
    return ready;
   }).catch(function(){
-   ready=false;sendBtn.disabled=true;
+   ready=false;sendBtn.disabled=false;
    setStatus('Connection problem — please use WhatsApp for now',true);
    return false;
   }).then(function(v){checking=false;return v});
  }
  function poll(){
-  if(polling||!ready)return;
+  if(polling)return;
   polling=true;
   jsonp({action:'helpChatPoll',session:sid,since:lastSeq},15000)
    .then(function(r){if(r&&r.ok)merge(r.messages)})
@@ -170,7 +170,7 @@ function mount(container){
  function send(){
   var text=inputEl.value.trim();
   if(!text||sending)return;
-  if(!ready){checkReady();return}
+  if(!ready){ready=true;checkReady()}
   sending=true;sendBtn.disabled=true;
   store(LS_N,nameEl.value.trim());
   jsonp({
@@ -187,7 +187,7 @@ function mount(container){
    }
   }).catch(function(){
    setStatus('Message could not be sent — please check connection or use WhatsApp',true);
-  }).then(function(){sending=false;sendBtn.disabled=!ready;inputEl.focus()});
+  }).then(function(){sending=false;sendBtn.disabled=false;inputEl.focus()});
  }
  sendBtn.addEventListener('click',send);
  inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}});
