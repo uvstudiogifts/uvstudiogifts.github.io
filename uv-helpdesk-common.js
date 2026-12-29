@@ -139,6 +139,14 @@ function injectCss(){
  '.uvhd-send svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}',
  '.uvhd-send:disabled{opacity:.5;cursor:default}',
  '.uvhd-wa{display:block;text-align:center;padding:0 0 12px;background:#1e1b3a;color:#7bf0a8;font-size:13px;font-weight:800;text-decoration:none;flex:none}',
+ /* Q&A layout fix: site global button pill (999px!important) must not oval the answer card */
+ '.uvhd-overlay button{border-radius:32px 12px!important;box-sizing:border-box!important}',
+ '.uvhd-overlay .uvhd-x,.uvhd-overlay .uvhd-send{border-radius:50%!important}',
+ '.uvhd-q{border-radius:24px 10px!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.2)!important;padding:16px!important;margin:10px 0!important;width:100%!important;box-shadow:none!important}',
+ '.uvhd-q.open{background:rgba(255,255,255,.12)!important;border-color:rgba(252,211,77,.45)!important}',
+ '.uvhd-q .a{font-size:14px!important;line-height:1.7!important;margin-top:12px!important;overflow-wrap:break-word}',
+ '.uvhd-acts{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}',
+ '.uvhd-acts a{min-width:0!important;border-radius:20px 8px!important;padding:12px 4px!important;font-size:12.5px!important;letter-spacing:-.2px;display:block;text-align:center;line-height:1.3;box-sizing:border-box;white-space:normal;overflow-wrap:normal;word-break:normal}',
  '@media(min-width:640px){.uvhd-overlay{align-items:center}.uvhd-popup{border-radius:28px;border-bottom:1px solid rgba(167,139,250,.55);height:min(88dvh,840px)}}'
  ].join('\n');
  document.head.appendChild(st);
