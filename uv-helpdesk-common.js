@@ -148,7 +148,7 @@ function injectCss(){
 var overlay=null,popup=null,statusEl=null,typingEl=null,msgsEl=null,inputEl=null,sendBtn=null,
     gateEl=null,chatWrapEl=null,tabQ=null,tabL=null,secQ=null,secL=null;
 var isOpen=false,tab='quick',ready=false,checking=false,sending=false,polling=false,
-    pollTimer=null,typingUntil=0,lastTypingPing=0,pushedState=false;
+    pollTimer=null,typingUntil=0,lastTypingPing=0,pushedState=false,errorUntil=0;
 var msgs=[];try{msgs=JSON.parse(store(LS_M)||'[]')}catch(e){msgs=[]}
 if(!Array.isArray(msgs))msgs=[];
 var lastSeq=0;msgs.forEach(function(m){if(m.seq>lastSeq)lastSeq=m.seq});
@@ -352,7 +352,7 @@ function poll(){
  if(polling||!isOpen)return;
  polling=true;
  api({action:'helpChatPoll',session:sid,since:0},15000,0)
-  .then(function(r){if(r&&r.ok){ready=true;if(Date.now()>typingUntil)setStatus('Online');merge(r.messages)}})
+  .then(function(r){if(r&&r.ok){ready=true;if(Date.now()>typingUntil&&Date.now()>errorUntil)setStatus('Online');merge(r.messages)}})
   .catch(function(){})
   .then(function(){polling=false});
 }
@@ -366,10 +366,8 @@ function send(){
  /* instant bubble */
  msgs.push({seq:-Date.now(),who:'customer',text:text,ts:Date.now()});
  renderMsgs();
- setStatus('typing...');
- typingEl.textContent='Diya is typing...';
- typingUntil=Date.now()+25000;
- setTimeout(function(){if(Date.now()>=typingUntil){setStatus('Online');typingEl.textContent=''}},25500);
+ errorUntil=0;
+ setStatus('Sending...');
  var clientMsgId='cm'+Date.now()+'_'+Math.floor(Math.random()*1e9);
  function trySend(){
   return api({action:'helpChatSend',session:sid,clientMsgId:clientMsgId,name:name,text:text,
@@ -382,13 +380,20 @@ function send(){
    return trySend();
   });
  }).then(function(r){
-  if(r&&r.ok){if(r.message)merge([r.message]);poll()}
-  else{
-   typingUntil=0;typingEl.textContent='';
+  if(r&&r.ok&&r.sent!==false){
+   if(r.message)merge([r.message]);
+   /* typing ONLY after Telegram confirm */
+   setStatus('typing...');
+   typingEl.textContent='Diya is typing...';
+   typingUntil=Date.now()+25000;
+   setTimeout(function(){if(Date.now()>=typingUntil&&Date.now()>errorUntil){setStatus('Online');typingEl.textContent=''}},25500);
+   poll();
+  }else{
+   typingUntil=0;typingEl.textContent='';errorUntil=Date.now()+30000;
    setStatus((r&&r.error)||'Message could not be sent — please use WhatsApp',true);
   }
  }).catch(function(){
-  typingUntil=0;typingEl.textContent='';
+  typingUntil=0;typingEl.textContent='';errorUntil=Date.now()+30000;
   setStatus('Message could not be sent — please check your connection',true);
  }).then(function(){sending=false;sendBtn.disabled=false;inputEl.focus()});
 }
