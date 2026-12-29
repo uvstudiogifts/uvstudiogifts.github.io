@@ -1,4 +1,4 @@
-/* UV Studio Gift Store — Telegram Live Chat (replaces Tawk.to, Gift Store only)
+/* UV Studio Gift Store — Telegram Live Chat (Gift Store only)
    Customer message -> Apps Script backend -> Karthik Telegram.
    Karthik replies in Telegram (reply to the bot message) -> shows here.
    Backend: order-status-apps-script v19 (action=helpChatSend / helpChatPoll).
