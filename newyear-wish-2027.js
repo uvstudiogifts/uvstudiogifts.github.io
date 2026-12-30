@@ -1,8 +1,10 @@
-/* UV Studio New Year wish popup — Jan 1 2027 (Asia/Kolkata) only, once per session, 3s auto close */
+/* UV Studio New Year wish popup — Jan 1 to Jan 10 2027 (Asia/Kolkata), once per session, 3s auto close */
 (function(){
   try{
-    var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    if(parts!=='2027-01-01')return;
+    var p={},arr=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    for(var i=0;i<arr.length;i++)p[arr[i].type]=arr[i].value;
+    var today=p.year+'-'+p.month+'-'+p.day;
+    if(today<'2027-01-01'||today>'2027-01-10')return;
     if(sessionStorage.getItem('uvNewYearWish2027'))return;
     var base=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/[^/]*$/,''):'';
     var img=new Image();
