@@ -1,16 +1,25 @@
-/* UV Studio New Year wish popup — Jan 1 to Jan 10 2027 (Asia/Kolkata), once per session, 3s auto close */
+/* UV Studio New Year wish popup — Jan 1 12:00 AM to Jan 10 2027 (Asia/Kolkata), once per session, 3s auto close */
 (function(){
   try{
-    var p={},arr=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-    for(var i=0;i<arr.length;i++)p[arr[i].type]=arr[i].value;
-    var today=p.year+'-'+p.month+'-'+p.day;
-    if(today<'2027-01-01'||today>'2027-01-10')return;
+    var start=new Date('2027-01-01T00:00:00+05:30').getTime();
+    var end=new Date('2027-01-11T00:00:00+05:30').getTime();
+    if(Date.now()>=end)return;
     if(sessionStorage.getItem('uvNewYearWish2027'))return;
     var base=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/[^/]*$/,''):'';
-    var img=new Image();
-    img.onload=function(){
+    var img=new Image(),ready=false,shown=false,timer=null,check=null;
+    function stopTimers(){
+      if(timer){clearTimeout(timer);timer=null;}
+      if(check){clearInterval(check);check=null;}
+    }
+    function show(){
       try{
-        if(sessionStorage.getItem('uvNewYearWish2027'))return;
+        if(shown||!ready)return;
+        var now=Date.now();
+        if(now>=end){stopTimers();return;}
+        if(now<start){arm();return;}
+        if(sessionStorage.getItem('uvNewYearWish2027')){stopTimers();return;}
+        shown=true;
+        stopTimers();
         sessionStorage.setItem('uvNewYearWish2027','1');
         var shade=document.createElement('div');
         shade.id='uvNewYearWishShade';
@@ -36,7 +45,19 @@
           setTimeout(function(){if(shade.parentNode)shade.parentNode.removeChild(shade);},350);
         },3000);
       }catch(e){}
-    };
+    }
+    img.onload=function(){ready=true;show();};
     img.src=base+'newyear-wish-2027.webp?v=20270101';
+    function arm(){
+      var wait=start-Date.now();
+      if(wait<=0)return;
+      if(timer)clearTimeout(timer);
+      timer=setTimeout(show,Math.min(wait+20,3600000));
+    }
+    if(Date.now()<start){
+      arm();
+      check=setInterval(show,15000);
+      document.addEventListener('visibilitychange',function(){if(!document.hidden)show();});
+    }
   }catch(e){}
 })();
