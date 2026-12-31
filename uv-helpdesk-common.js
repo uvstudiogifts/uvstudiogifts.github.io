@@ -135,26 +135,33 @@ function restQuery(field,value){
   });
 }
 
-/* unified doc access: SDK first, REST if the SDK cannot load */
+/* unified doc access: SDK first, REST if the SDK cannot load or stalls.
+   Writes use fixed doc ids / fixed values, so a late SDK write landing
+   after the REST fallback is idempotent. */
+function withTimeout(promise,ms){
+ return Promise.race([promise,new Promise(function(resolve,reject){
+  setTimeout(function(){reject(new Error('sdk-timeout'))},ms);
+ })]);
+}
 function getDocData(id){
  return ensureFb().then(function(){
-  return fb.getDoc(docRef(id)).then(function(snap){
+  return withTimeout(fb.getDoc(docRef(id)),12000).then(function(snap){
    return snap.exists()?snap.data():null;
   });
  }).catch(function(){return restGetDoc(id)});
 }
 function writeDocData(id,obj,merge){
  return ensureFb().then(function(){
-  return fb.setDoc(docRef(id),obj,merge?{merge:true}:undefined);
+  return withTimeout(fb.setDoc(docRef(id),obj,merge?{merge:true}:undefined),12000);
  }).catch(function(){return restPatchDoc(id,obj,!!merge)});
 }
 function updateDocData(id,obj){
  return ensureFb().then(function(){
-  return fb.updateDoc(docRef(id),obj);
+  return withTimeout(fb.updateDoc(docRef(id),obj),12000);
  }).catch(function(err){
   /* SDK update fails if the doc is gone; REST mask-patch would recreate a
-     partial doc, so only fall back when the SDK itself is unavailable. */
-  if(db)throw err;
+     partial doc, so only fall back on SDK-unavailable / stall. */
+  if(db&&err&&err.message!=='sdk-timeout')throw err;
   return restPatchDoc(id,obj,true);
  });
 }
@@ -532,7 +539,7 @@ function pollRest(){
 }
 function poll(){
  if(!chatSession())return;
- if(db&&(unsubMsgs||unsubSession))return;
+ if(db&&(unsubMsgs||unsubSession)){if(!sessionKnown)pollRest();return}
  if(fbFailedAt&&Date.now()-fbFailedAt<60000){pollRest();return}
  listen();
 }
@@ -617,8 +624,8 @@ function send(){
   }
   return writeDocData(msgId,msg,false).then(function(){
    if(existing){
-    var upd={lastMsg:text,lastAt:ts,typingCustomerAt:0};
-    upd.unreadAdmin=(db&&fb&&fb.increment)?fb.increment(1):((Number(existing.unreadAdmin)||0)+1);
+    var upd={lastMsg:text,lastAt:ts,typingCustomerAt:0,
+     unreadAdmin:(Number(existing.unreadAdmin)||0)+1};
     return updateDocData(sessionDocId(s),upd);
    }
    return writeDocData(sessionDocId(s),{
