@@ -723,12 +723,12 @@ document.addEventListener('click',function(e){
 },true);
 
 /* Website visitor ping for Moontalk Admin APK: once per browser session,
-   max once per 30 min per browser. Page path only, no name/IP stored. */
+   max once per 5 min per browser. Page path only, no name/IP stored. */
 (function(){
  try{
   if(sessionStorage.getItem('uvVisitorPinged'))return;
   var last=Number(localStorage.getItem('uvVisitorPingAt')||0);
-  if(Date.now()-last<30*60*1000)return;
+  if(Date.now()-last<5*60*1000)return;
   sessionStorage.setItem('uvVisitorPinged','1');
   localStorage.setItem('uvVisitorPingAt',String(Date.now()));
   var path=location.pathname||'/';
