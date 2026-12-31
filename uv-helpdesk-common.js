@@ -10,7 +10,6 @@ var FB_CONFIG={apiKey:"AIzaSyAImvsJ1C6b3QKL544QnwqFHArk6TsKtHg",authDomain:"uv-s
 var PUSH_RELAY_URL='https://script.google.com/macros/s/AKfycbywMENHhyYLC1wTzlCTgAd4pQn3rXkF8KW-QKKpGMLp_QIYa0-2Ts_JVpd0N0UrThgb/exec';
 var FS_DOCS='https://firestore.googleapis.com/v1/projects/uv-studio-gifts/databases/(default)/documents/chats/openroom/messages';
 var FS_QUERY='https://firestore.googleapis.com/v1/projects/uv-studio-gifts/databases/(default)/documents/chats/openroom:runQuery';
-var WA='https://wa.me/917010744548?text='+encodeURIComponent('Hi UV Studio! I need help from the Website Help Desk.');
 var SCRIPT_SRC=(document.currentScript&&document.currentScript.src)||'';
 var BASE=SCRIPT_SRC?SCRIPT_SRC.replace(/[^\/]*(\?.*)?$/,''):'';
 var DP=BASE+'diya-call-centre-dp.jpg';
@@ -235,7 +234,6 @@ function injectCss(){
  '.uvhd-send{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;cursor:pointer;flex:none;display:grid;place-items:center;padding:0;box-shadow:0 5px 15px rgba(236,72,153,.4)}',
  '.uvhd-send svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}',
  '.uvhd-send:disabled{opacity:.5;cursor:default}',
- '.uvhd-wa{display:block;text-align:center;padding:0 0 12px;background:#1e1b3a;color:#7bf0a8;font-size:13px;font-weight:800;text-decoration:none;flex:none}',
  /* Q&A layout fix: site global button pill (999px!important) must not oval the answer card */
  '.uvhd-overlay button{border-radius:32px 12px!important;box-sizing:border-box!important}',
  '.uvhd-overlay .uvhd-x,.uvhd-overlay .uvhd-send{border-radius:50%!important}',
@@ -311,7 +309,6 @@ function build(){
       '<div class="uvhd-typingline"></div>'+
       '<div class="uvhd-composer"><input class="uvhd-input" type="text" maxlength="1000" placeholder="Type your message…" aria-label="Type your message">'+
       '<button type="button" class="uvhd-send" aria-label="Send message">'+ICON_SEND+'</button></div>'+
-      '<a class="uvhd-wa" target="_blank" rel="noopener" href="'+WA+'">Or ask on WhatsApp</a>'+
      '</div>'+
     '</section>'+
    '</div>'+
