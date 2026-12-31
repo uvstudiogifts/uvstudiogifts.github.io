@@ -1,6 +1,6 @@
 /* UV Studio — Common Help Desk (Main Site + Gift Store, rendu site-kum ore file)
    Quick Answers (164 Q&A apdiye) | Live Chat (Telegram, Website Live Chat).
-   Tawk.to illa. Popup manual close (X) mattum dhaan — veliya tap / back /
+   Popup manual close (X) mattum dhaan — veliya tap / back /
    swipe / Esc la auto close aagadhu. Full English UI; Q&A content mattum
    pazhaya English+Tanglish mix apdiye. */
 (function(){
