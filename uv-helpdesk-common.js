@@ -217,6 +217,7 @@ function injectCss(){
  '.uvhd-gate h3{margin:0 0 6px;font-size:19px}.uvhd-gate p{color:#ddd6fe;font-size:13.5px;line-height:1.6;margin:0 0 8px}',
  '.uvhd-gate input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:32px 12px;border:2px solid #f59e0b;margin:12px 0 4px;font-size:15.5px;font-family:inherit;outline:none;color:#1c0b33}',
  '.uvhd-gate input.err{border-color:#ef4444}',
+ '.uvhd-gate input::placeholder{color:#8b7fa8!important;opacity:1!important}',
  '.uvhd-err{color:#fca5a5;font-size:12.5px;min-height:18px;font-weight:700}',
  '.uvhd-start{width:100%;padding:15px;border:0;border-radius:32px 12px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:800;font-size:15.5px;cursor:pointer;font-family:inherit;margin-top:6px}',
  '.uvhd-msgs{flex:1;overflow-y:auto;padding:16px 14px 10px;background:radial-gradient(circle at 18% 8%,rgba(124,58,237,.28),transparent 46%),radial-gradient(circle at 88% 92%,rgba(236,72,153,.2),transparent 46%),#0b1026;-webkit-overflow-scrolling:touch}',
@@ -301,7 +302,7 @@ function build(){
     '<section class="uvhd-sec" data-sec="live">'+
      '<div class="uvhd-gate"><h3>Start Live Chat</h3>'+
       '<p>Chat with our Studio Team. Please enter your name to start.</p>'+
-      '<input type="text" maxlength="60" placeholder="Your name" autocomplete="name" aria-label="Your name">'+
+      '<input type="text" maxlength="60" placeholder="Your Name*" required aria-required="true" autocomplete="name" aria-label="Your Name">'+
       '<div class="uvhd-err"></div>'+
       '<button type="button" class="uvhd-start">Start Chat</button></div>'+
      '<div class="uvhd-chatwrap" style="display:none;flex:1;min-height:0;flex-direction:column">'+
