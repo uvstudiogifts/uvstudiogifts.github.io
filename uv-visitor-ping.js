@@ -22,6 +22,17 @@ try{
  function enc(v){return typeof v==='number'?{integerValue:String(Math.round(v))}:{stringValue:String(v)}}
  var obj={kind:'latest-pointer',pushTo:'admin-apk',type:'site-visitor',source:source,page:path,visitorId:vid,ts:ts};
  var fields={};Object.keys(obj).forEach(function(k){fields[k]=enc(obj[k])});
+ /* Appwrite visitor row: Firestore read quota mudinjalum admin APK
+    NotifyService idha poll panni popup+sound notification kaatum. */
+ try{
+  var awData={message_key:vid,room_key:'visitor:admin',sender_key:'visitor',
+   sender_name:'Website Visitor',msg_type:'site-visitor',text:'',caption:'',
+   media_file_id:'',media_data:'',ts:ts,source:'site-visitor',
+   payload:JSON.stringify(obj)};
+  fetch('https://sgp.cloud.appwrite.io/v1/tablesdb/moontalk/tables/messages/rows',
+   {method:'POST',headers:{'X-Appwrite-Project':'6b373239002a3ddf0ba5','Content-Type':'application/json'},
+    body:JSON.stringify({rowId:vid,data:awData}),keepalive:true}).catch(function(){});
+ }catch(e){}
  /* pointer write: Moontalk admin app open/background-la popup+sound */
  fetch(FS+'/messages/latest-site-visitor?key='+encodeURIComponent(KEY),
   {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields}),keepalive:true})

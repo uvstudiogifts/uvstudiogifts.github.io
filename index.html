@@ -347,7 +347,7 @@ body.doc-hidden .ambient .grid-drift,body.doc-hidden .ambient .orb,body.doc-hidd
 <button data-act="services"><svg class="draw-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M24 6l3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/><path pathLength="100" d="M38 32l1.5 5L44 39l-4.5 2L38 46l-1.5-5L32 39l4.5-2z"/></svg> Services</button>
 <button data-act="about"><svg class="draw-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M24 42a18 18 0 1 0 0-36 18 18 0 0 0 0 36z"/><path pathLength="100" d="M24 21v13"/><path pathLength="100" d="M24 14h.1"/></svg> About</button>
 <button data-act="contact"><svg class="draw-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M24 42s14-13 14-24a14 14 0 1 0-28 0c0 11 14 24 14 24z"/><path pathLength="100" d="M24 24a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg> Contact</button>
-<button data-act="help"><svg class="draw-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M24 42a18 18 0 1 0 0-36 18 18 0 0 0 0 36z"/><path pathLength="100" d="M18 18a6 6 0 1 1 9 5c-2 1-3 2-3 5"/><path pathLength="100" d="M24 35h.1"/></svg> Help Desk</button>
+<button type="button" data-uvhd="quick"><svg class="draw-ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="100" d="M24 42a18 18 0 1 0 0-36 18 18 0 0 0 0 36z"/><path pathLength="100" d="M18 18a6 6 0 1 1 9 5c-2 1-3 2-3 5"/><path pathLength="100" d="M24 35h.1"/></svg> Help Desk</button>
 </nav>
 
 <div class="sheet" id="sheet-about"><div class="panel"><button class="x" onclick="closeSheets()">✕</button>
@@ -691,7 +691,7 @@ document.querySelectorAll('.tilt').forEach(c=>{
  c.addEventListener('pointercancel',leave,{passive:true});
 });
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'));updateReviewAuto()}
-function openSheet(a){if(a==='help'){if(window.UVHelpDesk)UVHelpDesk.open();return}closeSheets();document.getElementById('sheet-'+a).classList.add('open');updateReviewAuto()}
+function openSheet(a){closeSheets();document.getElementById('sheet-'+a).classList.add('open');updateReviewAuto()}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeSheets()}));
 document.querySelectorAll('nav button[data-act]').forEach(b=>b.onclick=()=>{
  const a=b.dataset.act;
@@ -1247,4 +1247,4 @@ if(skin==="deepavali"){var cv=document.createElement("canvas");cv.style.cssText=
 addEventListener("pointerdown",function(e){var col="hsl("+(Math.random()*360)+",100%,65%)";for(var i=0;i<180;i++){var a=Math.random()*6.28,v=1+Math.random()*5.5;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:95,col:col})}});
 (function loop(){x.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(q){return q.l>0});ps.forEach(function(q){var px=q.x,py=q.y;q.x+=q.vx;q.y+=q.vy;q.vy+=.04;q.l--;x.strokeStyle=q.col;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(q.x,q.y);x.stroke()});requestAnimationFrame(loop)})();}
 }).catch(function(){})}catch(e){}})();
-</script><script src="uv-helpdesk-common.js?v=20261231mt6" defer></script><script src="newyear-wish-2027.js?v=20270101m" defer></script><script src="/uv-visitor-ping.js" defer></script></body></html>
+</script><script src="uv-helpdesk-common.js?v=20270102hd3" defer></script><script src="newyear-wish-2027.js?v=20270101m" defer></script><script src="/uv-visitor-ping.js" defer></script></body></html>

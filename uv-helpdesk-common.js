@@ -173,8 +173,7 @@ function injectCss(){
  st.textContent=[
  '.uvhd-overlay{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:2147483000;background:rgba(8,0,20,.72);display:none;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
  '.uvhd-overlay.show{display:flex}',
- '.uvhd-popup{width:min(560px,100%);height:min(92%,860px);max-height:100%;background:linear-gradient(165deg,#2a064d,#120022 70%);color:#fff;border:1px solid rgba(167,139,250,.55);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -14px 44px rgba(0,0,0,.6);animation:uvhdUp .25s ease}',
- '@keyframes uvhdUp{from{transform:translateY(44px);opacity:.4}}',
+ '.uvhd-popup{width:min(560px,100%);height:min(92%,860px);max-height:100%;background:linear-gradient(165deg,#2a064d,#120022 70%);color:#fff;border:1px solid rgba(167,139,250,.55);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -14px 44px rgba(0,0,0,.6);}',
  '.uvhd-popup.shake{animation:uvhdShake .35s}',
  '@keyframes uvhdShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}',
  '.uvhd-head{display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,#4c1d95,#7c3aed 65%,#a21caf);padding:12px 14px;flex:none}',
@@ -697,6 +696,9 @@ function send(){
    renderMsgs();inputEl.value=text;applySession(existing);
    throw new Error('chat-unavailable');
   }
+  /* Appwrite-layum eppavum oru copy: admin APK notification-ku.
+     Website msg volume kammi, quota prachana illa. */
+  try{awUpsertWebsiteMsg(msg,msgId).catch(function(){})}catch(e){}
   return writeDocData(msgId,msg,false).catch(function(fbErr){
    /* Firebase quota/outage: Appwrite fallback, msg swallow aagadhu */
    return awUpsertWebsiteMsg(msg,msgId).then(function(ok){
@@ -816,16 +818,22 @@ document.addEventListener('visibilitychange',function(){
  if(isOpen&&document.visibilityState==='visible'&&tab==='live'){poll();markRead()}
 });
 
-/* Old Help Desk triggers -> common popup (capture: pazhaya sheet open aagadhu) */
+/* Help Desk trigger -> common popup (ore Help Desk dhaan) */
 document.addEventListener('click',function(e){
  var t=e.target;
  if(!t||!t.closest)return;
  if(overlay&&overlay.contains(t))return;
- var trig=t.closest('[data-act="help"],#openLiveChat,[onclick*="helpSheet"],[onclick*="sheet-help"],[onclick*="openSheet(\'help\')"]');
- if(trig){e.preventDefault();e.stopPropagation();open(trig.id==='openLiveChat'?'live':'quick')}
+ var trig=t.closest('[data-uvhd]');
+ if(trig){e.preventDefault();e.stopPropagation();open(trig.getAttribute('data-uvhd')==='live'?'live':'quick')}
 },true);
 
 /* Website visitor ping: /uv-visitor-ping.js (ella page-layum load aagum). */
 window.UVHelpDesk={open:function(){open('quick')},openLive:function(){open('live')},close:close};
+/* Prebuild idle-la: click pannumbodhu build/render flicker varadhu */
+try{
+ var pre=function(){try{build()}catch(e){}};
+ if(window.requestIdleCallback)requestIdleCallback(pre,{timeout:2500});
+ else setTimeout(pre,900);
+}catch(e){}
 window.UVopenLiveChat=function(){open('live')};
 })();
