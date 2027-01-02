@@ -323,7 +323,7 @@ function build(){
     '<section class="uvhd-sec show" data-sec="menu"><div class="uvhd-menu">'+
      '<h3>How can we help you?</h3><p>Choose an option below. Both open here, on this same page.</p>'+
      '<button type="button" class="uvhd-choice" data-choice="quick"><span class="ic">'+ICON_Q+'</span><span><b>Quick Answers</b><small>Instant answers for prices, booking, delivery and more — no waiting.</small></span><span class="go">›</span></button>'+
-     '<button type="button" class="uvhd-choice" data-choice="live"><span class="ic">'+ICON_L+'</span><span><b>Live Chat</b><small>Chat directly with our Studio Team. Diya will reply here.</small></span><span class="go">›</span></button>'+
+     '<button type="button" class="uvhd-choice" data-choice="live"><span class="ic">'+ICON_L+'</span><span><b>Live Chat</b><small>Chat live with our Studio Team — no need to share your mobile number.</small></span><span class="go">›</span></button>'+
     '</div></section>'+
     '<section class="uvhd-sec" data-sec="quick">'+
       '<div class="uvhd-search"><input type="search" placeholder="Search questions…" aria-label="Search questions"></div>'+
