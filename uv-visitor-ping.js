@@ -40,11 +40,33 @@ try{
     var kind=f.kind&&f.kind.stringValue,ep=f.endpoint&&f.endpoint.stringValue;
     if(kind==='push-sub'&&ep&&eps.indexOf(ep)<0)eps.push(ep);
    });
-   if(!eps.length)return;
+   if(eps.length){try{localStorage.setItem('uvAdminPushEndpoints',JSON.stringify(eps))}catch(e){}sendPush(eps);return}
+   /* Firebase quota: Appwrite-la save panna admin endpoints, illana cache */
+   var aq=[{method:'equal',attribute:'msg_type',values:['push-sub']},
+    {method:'equal',attribute:'room_key',values:['push:admin']},{method:'limit',values:[20]}];
+   var aqs=aq.map(function(x){return 'queries[]='+encodeURIComponent(JSON.stringify(x))}).join('&');
+   fetch('https://sgp.cloud.appwrite.io/v1/tablesdb/moontalk/tables/messages/rows?'+aqs,
+    {headers:{'X-Appwrite-Project':'6b373239002a3ddf0ba5'}})
+    .then(function(r){return r&&r.ok?r.json():null})
+    .then(function(j){
+     var list=[];
+     ((j&&j.rows)||[]).forEach(function(row){
+      var m={};try{m=JSON.parse(row.payload||'{}')||{}}catch(e){}
+      if(m.endpoint&&list.indexOf(m.endpoint)<0)list.push(m.endpoint);
+     });
+     if(list.length){sendPush(list);return}
+     try{var c=JSON.parse(localStorage.getItem('uvAdminPushEndpoints')||'[]');
+      if(c&&c.length)sendPush(c)}catch(e){}
+    }).catch(function(){});
+  }).catch(function(){
+   try{var c=JSON.parse(localStorage.getItem('uvAdminPushEndpoints')||'[]');
+    if(c&&c.length)sendPush(c)}catch(e){}
+  });
+ function sendPush(eps){
    fetch(RELAY,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,
     body:JSON.stringify({endpoints:eps,title:'Website Visitor',
      body:source+' visitor \u00b7 '+path,name:'Website Visitor',source:'site-visitor',page:path})})
     .catch(function(){});
-  }).catch(function(){});
+ }
 }catch(e){}
 })();
