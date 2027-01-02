@@ -722,21 +722,7 @@ document.addEventListener('click',function(e){
  if(trig){e.preventDefault();e.stopPropagation();open(trig.id==='openLiveChat'?'live':'quick')}
 },true);
 
-/* Website visitor ping for Moontalk Admin APK: once per browser session,
-   max once per 5 min per browser. Page path only, no name/IP stored. */
-(function(){
- try{
-  if(sessionStorage.getItem('uvVisitorPinged'))return;
-  var last=Number(localStorage.getItem('uvVisitorPingAt')||0);
-  if(Date.now()-last<5*60*1000)return;
-  sessionStorage.setItem('uvVisitorPinged','1');
-  localStorage.setItem('uvVisitorPingAt',String(Date.now()));
-  var path=location.pathname||'/';
-  var source=path.indexOf('/gifts')===0?'Gift Store':'Main Website';
-  var vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-  restPatchDoc('latest-site-visitor',{kind:'latest-pointer',pushTo:'admin-apk',type:'site-visitor',source:source,page:path,visitorId:vid,ts:Date.now()},false).catch(function(){});
- }catch(e){}
-})();
+/* Website visitor ping: /uv-visitor-ping.js (ella page-layum load aagum). */
 window.UVHelpDesk={open:function(){open('quick')},openLive:function(){open('live')},close:close};
 window.UVopenLiveChat=function(){open('live')};
 })();

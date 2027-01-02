@@ -1247,4 +1247,4 @@ if(skin==="deepavali"){var cv=document.createElement("canvas");cv.style.cssText=
 addEventListener("pointerdown",function(e){var col="hsl("+(Math.random()*360)+",100%,65%)";for(var i=0;i<180;i++){var a=Math.random()*6.28,v=1+Math.random()*5.5;ps.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:95,col:col})}});
 (function loop(){x.clearRect(0,0,cv.width,cv.height);ps=ps.filter(function(q){return q.l>0});ps.forEach(function(q){var px=q.x,py=q.y;q.x+=q.vx;q.y+=q.vy;q.vy+=.04;q.l--;x.strokeStyle=q.col;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(q.x,q.y);x.stroke()});requestAnimationFrame(loop)})();}
 }).catch(function(){})}catch(e){}})();
-</script><script src="uv-helpdesk-common.js?v=20261231mt6" defer></script><script src="newyear-wish-2027.js?v=20270101m" defer></script></body></html>
+</script><script src="uv-helpdesk-common.js?v=20261231mt6" defer></script><script src="newyear-wish-2027.js?v=20270101m" defer></script><script src="/uv-visitor-ping.js" defer></script></body></html>
