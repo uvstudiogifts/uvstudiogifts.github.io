@@ -256,7 +256,30 @@ function injectCss(){
   '.uvhd-closechat{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;font-size:12px!important;font-weight:800;padding:8px 11px!important;cursor:pointer;font-family:inherit;flex:none;box-shadow:none!important}',
   '.uvhd-head .uvhd-x{margin-left:8px}',
   '.uvhd-input:disabled{background:#e5e7eb!important;color:#6b7280!important}',
- '@media(min-width:640px){.uvhd-overlay{align-items:center}.uvhd-popup{border-radius:28px;border-bottom:1px solid rgba(167,139,250,.55);height:min(88%,840px)}}',
+ '.uvhd-popup{width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;border:0!important}',
+ '.uvhd-tabs{display:none!important}',
+ '.uvhd-menu{padding:22px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}',
+ '.uvhd-menu h3{margin:4px 2px 0;font-size:21px}.uvhd-menu>p{margin:0 2px 4px;color:#ddd6fe;font-size:14px;line-height:1.6}',
+ '.uvhd-choice{display:flex;align-items:center;gap:15px;text-align:left;width:100%;padding:20px 18px!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(167,139,250,.55)!important;color:#fff!important;cursor:pointer;font-family:inherit;box-shadow:none!important}',
+ '.uvhd-choice .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#7c3aed,#ec4899)}',
+ '.uvhd-choice .ic svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+ '.uvhd-choice b{display:block;font-size:17px;margin-bottom:4px}.uvhd-choice small{display:block;color:#ddd6fe;font-size:13px;line-height:1.5;font-weight:600}',
+ '.uvhd-choice .go{margin-left:auto;color:#fcd34d;font-size:24px;font-weight:800}',
+ '.uvhd-emoji-btn{width:44px;height:44px;border-radius:50%!important;border:0!important;background:transparent!important;color:#fcd34d!important;font-size:25px;cursor:pointer;flex:none;padding:0!important;box-shadow:none!important}',
+ '.uvhd-emojipanel{display:none;grid-template-columns:repeat(8,1fr);gap:2px;padding:10px 12px;background:#171233;flex:none;max-height:190px;overflow-y:auto}',
+ '.uvhd-emojipanel.show{display:grid}.uvhd-emojipanel button{background:transparent!important;border:0!important;font-size:24px;padding:7px 0!important;cursor:pointer;box-shadow:none!important}',
+ '.uvhd-recbar{display:none;align-items:center;gap:10px;padding:9px 16px;background:#3b0764;color:#fff;font-size:13.5px;font-weight:700;flex:none}',
+ '.uvhd-recbar.show{display:flex}.uvhd-recdot{width:11px;height:11px;border-radius:50%;background:#ef4444;animation:uvhdBlink 1s infinite}',
+ '@keyframes uvhdBlink{50%{opacity:.25}}',
+ '.uvhd-audio{width:210px;max-width:100%;height:36px}',
+ '.uvhd-qlist{background:radial-gradient(circle at 18% 8%,rgba(124,58,237,.28),transparent 46%),radial-gradient(circle at 88% 92%,rgba(236,72,153,.2),transparent 46%),#0b1026}',
+ '.uvhd-q{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;border:0!important;color:#fff!important;border-radius:14px 14px 3px 14px!important;width:auto!important;max-width:86%;margin:10px 0 10px auto!important;box-shadow:0 2px 7px rgba(0,0,0,.35)!important}',
+ '.uvhd-q .a{background:#fff;color:#1f2430;border-radius:14px 14px 14px 3px;padding:11px 13px;margin:12px -4px 2px -38px;box-shadow:0 2px 7px rgba(0,0,0,.3)}',
+ '.uvhd-q .a a{color:#7c3aed}',
+ '.uvhd-q.open{background:linear-gradient(135deg,#7c3aed,#a855f7)!important}',
+ '.uvhd-acts .w{color:#fff!important}.uvhd-acts .c{color:#7c3aed!important;background:#ede9fe}',
+ '.uvhd-search{padding:10px 14px 2px;flex:none}.uvhd-search input{width:100%;box-sizing:border-box;border-radius:26px;border:1px solid rgba(167,139,250,.5);padding:12px 17px;font-size:14.5px;font-family:inherit;outline:none;color:#1c0b33;background:#fff!important}',
+ '@media(min-width:640px){.uvhd-overlay{align-items:stretch}.uvhd-popup{width:min(620px,100%)!important;height:100%!important;border-radius:0!important}}',
  /* keyboard open: popup visual viewport ulla dhaan, header/textbox theriyum */
  '.uvhd-overlay.kb{align-items:stretch}.uvhd-overlay.kb .uvhd-popup{height:100%;max-height:100%;border-radius:0}'
  ].join('\n');
@@ -265,8 +288,8 @@ function injectCss(){
 
 /* ---------- build UI ---------- */
 var overlay=null,popup=null,statusEl=null,typingEl=null,msgsEl=null,inputEl=null,sendBtn=null,
-    gateEl=null,chatWrapEl=null,tabQ=null,tabL=null,secQ=null,secL=null,closeChatBtn=null,nameInputEl=null;
-var isOpen=false,tab='quick',ready=false,sending=false,polling=false,
+    gateEl=null,chatWrapEl=null,tabQ=null,tabL=null,secQ=null,secL=null,secMenu=null,closeChatBtn=null,nameInputEl=null,emojiBtn=null,emojiPanel=null,recBar=null,headTitleEl=null;
+var isOpen=false,tab='menu',ready=false,sending=false,polling=false,
     pollTimer=null,lastTypingPing=0,pushedState=false,errorUntil=0;
 var msgs=[];try{msgs=JSON.parse(store(LS_M)||'[]')}catch(e){msgs=[]}
 if(!Array.isArray(msgs)||!chatSession())msgs=[];
@@ -274,6 +297,7 @@ if(!Array.isArray(msgs)||!chatSession())msgs=[];
 var ICON_Q='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".5"/></svg>';
 var ICON_L='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8 11h8M8 15h5"/></svg>';
 var ICON_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+var ICON_MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 var ICON_SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>';
 
 function topics(){
@@ -287,7 +311,7 @@ function build(){
  overlay.innerHTML=
   '<div class="uvhd-popup">'+
    '<div class="uvhd-head"><img class="uvhd-dp" src="'+DP+'" alt="Diya — UV Studio customer care">'+
-    '<div class="uvhd-head-t"><b>Diya · UV Studio Help Desk</b>'+
+     '<div class="uvhd-head-t"><b class="uvhd-head-title">Diya · UV Studio Help Desk</b>'+
     '<span class="uvhd-status"><i></i><span class="uvhd-status-t">Online</span></span></div>'+
     '<button type="button" class="uvhd-closechat" style="display:none">Close Chat</button>'+
     '<button type="button" class="uvhd-x" aria-label="Close Help Desk">'+ICON_X+'</button></div>'+
@@ -296,7 +320,13 @@ function build(){
     '<button type="button" class="uvhd-tab" data-tab="live" role="tab"><span class="uvhd-dot"></span>'+ICON_L+'Live Chat</button>'+
    '</div>'+
    '<div class="uvhd-body">'+
-    '<section class="uvhd-sec show" data-sec="quick">'+
+    '<section class="uvhd-sec show" data-sec="menu"><div class="uvhd-menu">'+
+     '<h3>How can we help you?</h3><p>Choose an option below. Both open here, on this same page.</p>'+
+     '<button type="button" class="uvhd-choice" data-choice="quick"><span class="ic">'+ICON_Q+'</span><span><b>Quick Answers</b><small>Instant answers for prices, booking, delivery and more — no waiting.</small></span><span class="go">›</span></button>'+
+     '<button type="button" class="uvhd-choice" data-choice="live"><span class="ic">'+ICON_L+'</span><span><b>Live Chat</b><small>Chat directly with our Studio Team. Diya will reply here.</small></span><span class="go">›</span></button>'+
+    '</div></section>'+
+    '<section class="uvhd-sec" data-sec="quick">'+
+      '<div class="uvhd-search"><input type="search" placeholder="Search questions…" aria-label="Search questions"></div>'+
      '<div class="uvhd-topics"></div><div class="uvhd-swipe">Swipe for more topics ›</div>'+
      '<div class="uvhd-count"></div><div class="uvhd-qlist"></div>'+
     '</section>'+
@@ -309,7 +339,9 @@ function build(){
      '<div class="uvhd-chatwrap" style="display:none;flex:1;min-height:0;flex-direction:column">'+
       '<div class="uvhd-msgs" aria-live="polite"></div>'+
       '<div class="uvhd-typingline"></div>'+
-      '<div class="uvhd-composer"><input class="uvhd-input" type="text" maxlength="1000" placeholder="Type your message…" aria-label="Type your message">'+
+       '<div class="uvhd-recbar"><span class="uvhd-recdot"></span><span class="uvhd-rectext">Recording voice note… tap the mic to send</span></div>'+
+      '<div class="uvhd-emojipanel"></div>'+
+      '<div class="uvhd-composer"><button type="button" class="uvhd-emoji-btn" aria-label="Emoji">☺</button><input class="uvhd-input" type="text" maxlength="1000" placeholder="Type your message…" aria-label="Type your message">'+
       '<button type="button" class="uvhd-send" aria-label="Send message">'+ICON_SEND+'</button></div>'+
      '</div>'+
     '</section>'+
@@ -327,6 +359,13 @@ function build(){
  tabQ=overlay.querySelector('[data-tab="quick"]');tabL=overlay.querySelector('[data-tab="live"]');
  closeChatBtn=overlay.querySelector('.uvhd-closechat');
  secQ=overlay.querySelector('[data-sec="quick"]');secL=overlay.querySelector('[data-sec="live"]');
+ secMenu=overlay.querySelector('[data-sec="menu"]');headTitleEl=overlay.querySelector('.uvhd-head-title');
+ emojiBtn=overlay.querySelector('.uvhd-emoji-btn');emojiPanel=overlay.querySelector('.uvhd-emojipanel');
+ recBar=overlay.querySelector('.uvhd-recbar');
+ overlay.querySelectorAll('[data-choice]').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-choice'))})});
+ var EMOJIS=['😀','😊','😍','🥰','😂','🙏','👍','👏','❤️','💐','🎉','🎂','📸','🎥','💍','👶','🌸','✨','🔥','💯','😎','🤔','😢','😮','👌','🙌','💖','🌹','🎁','⭐','✅','📍'];
+ EMOJIS.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e;b.addEventListener('click',function(){inputEl.value+=e;updateSendIcon();inputEl.focus()});emojiPanel.appendChild(b)});
+ emojiBtn.addEventListener('click',function(){emojiPanel.classList.toggle('show');if(emojiPanel.classList.contains('show'))inputEl.blur()});
 
  overlay.querySelector('.uvhd-x').addEventListener('click',close);
  closeChatBtn.addEventListener('click',closeChat);
@@ -347,6 +386,12 @@ function build(){
   topicsEl.appendChild(b);
  });
  renderQuestions(topics()[0]);
+ var searchInput=overlay.querySelector('.uvhd-search input');
+ searchInput.addEventListener('input',function(){
+  var q=searchInput.value.trim().toLowerCase();
+  if(!q){var on=topicsEl.querySelector('.uvhd-chip.on');renderQuestions(on?on.getAttribute('data-topic'):topics()[0]);return}
+  renderQuestions(null,q);
+ });
 
  /* Name gate — mandatory */
  var nameInput=gateEl.querySelector('input'),errEl=gateEl.querySelector('.uvhd-err');
@@ -369,9 +414,11 @@ function build(){
  nameInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();startChat()}});
  if(chatSession()){gateEl.style.display='none';chatWrapEl.style.display='flex'}
 
- sendBtn.addEventListener('click',send);
+ sendBtn.addEventListener('click',function(){if(recording){stopVoice(true)}else if(inputEl.value.trim()){send()}else{startVoice()}});
+ updateSendIcon();
  inputEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}});
  inputEl.addEventListener('input',function(){
+  updateSendIcon();
   var now=Date.now();
   if(now-lastTypingPing<3000||!sessionState||blocked||closedRemote)return;
   lastTypingPing=now;
@@ -379,10 +426,11 @@ function build(){
  });
  renderMsgs();
 }
-function renderQuestions(topic){
+function renderQuestions(topic,query){
  var list=overlay.querySelector('.uvhd-qlist'),count=overlay.querySelector('.uvhd-count');
- var rows=QA.filter(function(r){return r.category===topic});
- count.textContent=topic+' · '+rows.length+' questions';
+ var rows=query?QA.filter(function(r){return (r.question+' '+r.answer+' '+r.category).toLowerCase().indexOf(query)>=0})
+               :QA.filter(function(r){return r.category===topic});
+ count.textContent=query?('Search · '+rows.length+' questions'):(topic+' · '+rows.length+' questions');
  list.innerHTML='';
  rows.forEach(function(r){
   var b=document.createElement('button');b.type='button';b.className='uvhd-q';
@@ -408,10 +456,45 @@ function setStatus(text,warn){
 }
 function showTab(name){
  tab=name;
- tabQ.classList.toggle('on',name==='quick');tabL.classList.toggle('on',name==='live');
+ if(tabQ)tabQ.classList.toggle('on',name==='quick');if(tabL)tabL.classList.toggle('on',name==='live');
+ if(secMenu)secMenu.classList.toggle('show',name==='menu');
  secQ.classList.toggle('show',name==='quick');secL.classList.toggle('show',name==='live');
+ if(headTitleEl)headTitleEl.textContent=name==='quick'?'Quick Answers · UV Studio':(name==='live'?'Diya · UV Studio Live Chat':'Diya · UV Studio Help Desk');
  updateCloseBtn();
  if(name==='live'&&chatSession()){listen();markRead();setTimeout(function(){if(!blocked&&!closedRemote)inputEl.focus()},80)}
+}
+function updateSendIcon(){
+ if(!sendBtn||!inputEl)return;
+ var has=!!inputEl.value.trim();
+ sendBtn.innerHTML=(has||recording)?ICON_SEND:ICON_MIC;
+ sendBtn.setAttribute('aria-label',recording?'Send voice note':(has?'Send message':'Voice note'));
+}
+/* Voice note: keyboard close / empty box-la mic, type panna send */
+var recording=false,mediaRec=null,recChunks=[],recStream=null,recStarted=0,recTimer=null;
+function startVoice(){
+ var sess=chatSession();if(!sess||blocked||closedRemote)return;
+ if(!navigator.mediaDevices||!window.MediaRecorder){setStatus('Voice note is not supported in this browser',true);return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  recStream=stream;recChunks=[];recording=true;recStarted=Date.now();
+  mediaRec=new MediaRecorder(stream);
+  mediaRec.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data)};
+  mediaRec.onstop=function(){
+   var secs=Math.max(1,Math.round((Date.now()-recStarted)/1000));
+   var blob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});
+   if(recStream)recStream.getTracks().forEach(function(t){t.stop()});
+   recording=false;if(recBar)recBar.classList.remove('show');updateSendIcon();
+   if(blob.size>700000){setStatus('Voice note is too long — please keep it short',true);return}
+   var rd=new FileReader();rd.onload=function(){sendVoice(String(rd.result||''),secs)};rd.readAsDataURL(blob);
+  };
+  mediaRec.start();if(recBar)recBar.classList.add('show');updateSendIcon();
+  if(recTimer)clearTimeout(recTimer);recTimer=setTimeout(function(){if(recording)stopVoice(true)},60000);
+ }).catch(function(){setStatus('Microphone permission is needed for voice notes',true)});
+}
+function stopVoice(sendIt){if(mediaRec&&recording){try{mediaRec.stop()}catch(e){recording=false;if(recBar)recBar.classList.remove('show');updateSendIcon()}}}
+function sendVoice(dataUrl,secs){
+ if(!dataUrl)return;
+ inputEl.value='🎤 Voice note ('+secs+'s)';
+ var keep=window.__uvhdVoice;window.__uvhdVoice=dataUrl;send();window.__uvhdVoice=keep;
 }
 function shake(){if(!popup)return;popup.classList.remove('shake');void popup.offsetWidth;popup.classList.add('shake')}
 
@@ -455,7 +538,7 @@ function renderMsgs(){
   }else{
    var tick=(readByAdmin&&m.ts&&readByAdmin>=m.ts)?'<span style="color:#7dd3fc">✓✓</span>':'✓✓';
    line.innerHTML='<div class="uvhd-bub out">'+linkify(m.text)+
-    '<div class="uvhd-time">'+timeStr(m.ts)+' '+tick+'</div></div>';
+    (m.audio?'<br><audio class="uvhd-audio" controls src="'+m.audio+'"></audio>':'')+'<div class="uvhd-time">'+timeStr(m.ts)+' '+tick+'</div></div>';
   }
   msgsEl.appendChild(line);
  });
@@ -473,7 +556,7 @@ function merge(incoming){
    msgs.forEach(function(x,i){if(x.id&&x.id.indexOf('tmp')===0&&x.text===String(m.text))ti=i});
    if(ti>=0)msgs.splice(ti,1);
   }
-  msgs.push({id:m.id,who:who,text:String(m.text),ts:tsNum(m.ts)||Date.now()});
+  msgs.push({id:m.id,who:who,text:String(m.text),audio:m.audio||'',ts:tsNum(m.ts)||Date.now()});
   changed=true;if(who==='admin')gotAdmin=true;
  });
  if(changed){
@@ -679,7 +762,7 @@ function send(){
  }
  lastSendAt=now;sendTimes.push(now);
  sending=true;sendBtn.disabled=true;
- inputEl.value='';
+ inputEl.value='';updateSendIcon();if(emojiPanel)emojiPanel.classList.remove('show');
  var ts=now,tmpId='tmp'+ts;
  msgs.push({id:tmpId,who:'customer',text:text,ts:ts});
  renderMsgs();
@@ -687,6 +770,7 @@ function send(){
  var s=sess.sessionId,name=sess.name;
  var msgId='website-msg-'+s+'-'+ts+'-'+randPart();
  var msg={type:'website-msg',sessionId:s,from:'customer',name:name,text:text,ts:ts};
+ if(window.__uvhdVoice){msg.audio=window.__uvhdVoice;msg.kind='audio'}
  var sessPromise=sessionKnown?Promise.resolve(sessionState)
   :getDocData(sessionDocId(s)).then(function(d){applySession(d);return d})
    .catch(function(){return null}); /* quota: session read fail aanalum send try pannum */
@@ -756,12 +840,18 @@ function closeChat(){
   if(nameInputEl)nameInputEl.value='';
   gateEl.style.display='block';chatWrapEl.style.display='none';
   errorUntil=0;setStatus('Online');updateCloseBtn();renderMsgs();
-  if(nameInputEl)setTimeout(function(){nameInputEl.focus()},80);
  };
+ var nm=sess.name||'Customer',cts=Date.now();
+ var cmsg={type:'website-msg',sessionId:s,from:'customer',name:nm,text:'🔒 '+nm+' closed the chat',ts:cts,closedChat:true};
+ var cid='website-msg-'+s+'-'+cts+'-closed';
+ try{awUpsertWebsiteMsg(cmsg,cid).catch(function(){})}catch(e){}
+ try{writeDocData(cid,cmsg,false).catch(function(){})}catch(e){}
+ try{writeDocData('latest-website-chat',{kind:'latest-pointer',pushTo:'admin-apk',type:'website-pointer',name:nm,sessionId:s,text:'closed the chat',lastAt:cts,ts:cts},false).catch(function(){})}catch(e){}
+ try{triggerPush(nm)}catch(e){}
  getDocData(sessionDocId(s)).then(function(existing){
   if(!existing)return null;
-  return updateDocData(sessionDocId(s),{closed:true});
- }).then(finish,finish);
+  return updateDocData(sessionDocId(s),{closed:true,lastMsg:'closed the chat',lastAt:cts});
+ }).then(function(){finish();close()},function(){finish();close()});
 }
 
 /* ---------- open / close (manual force close only) ---------- */
@@ -789,7 +879,7 @@ function open(which){
  if(window.closeSheets)try{closeSheets()}catch(e){}
  overlay.classList.add('show');isOpen=true;uvhdFitViewport();
  document.documentElement.style.overflow='hidden';
- showTab(which==='live'?'live':'quick');
+ showTab(which==='live'?'live':(which==='quick'?'quick':'menu'));
  if(!pushedState){try{history.pushState({uvhd:1},'');pushedState=true}catch(e){}}
  if(pollTimer)clearInterval(pollTimer);
  pollTimer=setInterval(function(){
@@ -824,11 +914,11 @@ document.addEventListener('click',function(e){
  if(!t||!t.closest)return;
  if(overlay&&overlay.contains(t))return;
  var trig=t.closest('[data-uvhd]');
- if(trig){e.preventDefault();e.stopPropagation();open(trig.getAttribute('data-uvhd')==='live'?'live':'quick')}
+ if(trig){e.preventDefault();e.stopPropagation();open('menu')}
 },true);
 
 /* Website visitor ping: /uv-visitor-ping.js (ella page-layum load aagum). */
-window.UVHelpDesk={open:function(){open('quick')},openLive:function(){open('live')},close:close};
+window.UVHelpDesk={open:function(){open('menu')},openQuick:function(){open('quick')},openLive:function(){open('live')},close:close};
 /* Prebuild idle-la: click pannumbodhu build/render flicker varadhu */
 try{
  var pre=function(){try{build()}catch(e){}};
