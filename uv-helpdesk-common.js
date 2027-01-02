@@ -7,7 +7,6 @@
 (function(){
 'use strict';
 var FB_CONFIG={apiKey:"AIzaSyAImvsJ1C6b3QKL544QnwqFHArk6TsKtHg",authDomain:"uv-studio-gifts.firebaseapp.com",projectId:"uv-studio-gifts",messagingSenderId:"267887543173",appId:"1:267887543173:web:ec429ddc7cb66cda75faec",measurementId:"G-LJETQ24XY4"};
-var PUSH_RELAY_URL='https://script.google.com/macros/s/AKfycbywMENHhyYLC1wTzlCTgAd4pQn3rXkF8KW-QKKpGMLp_QIYa0-2Ts_JVpd0N0UrThgb/exec';
 var FS_DOCS='https://firestore.googleapis.com/v1/projects/uv-studio-gifts/databases/(default)/documents/chats/openroom/messages';
 var FS_QUERY='https://firestore.googleapis.com/v1/projects/uv-studio-gifts/databases/(default)/documents/chats/openroom:runQuery';
 var SCRIPT_SRC=(document.currentScript&&document.currentScript.src)||'';
@@ -47,7 +46,6 @@ function randPart(){return Math.random().toString(36).slice(2,10)}
 var fb=null,db=null,msgsCol=null,fbPromise=null,fbFailedAt=0;
 var unsubMsgs=null,unsubSession=null,listeningSid='';
 var sessionState=null,sessionKnown=false,blocked=false,closedRemote=false;
-var pushEndpoints=null,pushEndpointsAt=0;
 var sendTimes=[],lastSendAt=0,lastReadMarkAt=0,lastMarkedAdminTs=0,typingClearTimer=null;
 
 function ensureFb(){
@@ -726,67 +724,6 @@ function awFetchWebsiteMsgs(s){
    });
   }).catch(function(){return []});
 }
-function awFetchAdminEndpoints(){
- var queries=[{method:'equal',attribute:'msg_type',values:['push-sub']},
-  {method:'equal',attribute:'room_key',values:['push:admin']},
-  {method:'limit',values:[20]}];
- var qs=queries.map(function(q){return 'queries[]='+encodeURIComponent(JSON.stringify(q))}).join('&');
- return fetch(AW_ENDPOINT+'/tablesdb/moontalk/tables/messages/rows?'+qs,
-  {headers:{'X-Appwrite-Project':AW_PROJECT}})
-  .then(function(r){return r&&r.ok?r.json():null})
-  .then(function(j){
-   var eps=[];
-   ((j&&j.rows)||[]).forEach(function(row){
-    var m={};try{m=JSON.parse(row.payload||'{}')||{}}catch(e){}
-    if(m.endpoint&&eps.indexOf(m.endpoint)<0)eps.push(m.endpoint);
-   });
-   return eps;
-  }).catch(function(){return []});
-}
-
-function triggerPush(name){
- /* Best effort: same Apps Script relay Moontalk uses. The relay sends a
-    generic Moontalk notification to the admin endpoints; extra fields are
-    included for the relay but the shown text stays generic. */
- function post(endpoints){
-  if(!endpoints||!endpoints.length)return;
-  try{
-   fetch(PUSH_RELAY_URL,{method:'POST',mode:'no-cors',
-    headers:{'Content-Type':'text/plain'},
-    body:JSON.stringify({endpoints:endpoints,title:'Website Live Chat',
-     body:name+' sent a message on Website Live Chat',name:name,source:'website-chat'})})
-    .catch(function(){});
-  }catch(e){}
- }
- if(pushEndpoints&&Date.now()-pushEndpointsAt<300000){post(pushEndpoints);return}
- var collect=function(rows){
-  var eps=[];
-  (rows||[]).forEach(function(d){
-   if(d.kind==='push-sub'&&d.endpoint&&eps.indexOf(d.endpoint)<0)eps.push(d.endpoint);
-  });
-  if(eps.length){
-   pushEndpoints=eps;pushEndpointsAt=Date.now();
-   try{localStorage.setItem('uvAdminPushEndpoints',JSON.stringify(eps))}catch(e){}
-   post(eps);return;
-  }
-  /* Firebase quota: Appwrite-la save panna admin endpoints, illana cache */
-  awFetchAdminEndpoints().then(function(awEps){
-   if(awEps.length){pushEndpoints=awEps;pushEndpointsAt=Date.now();post(awEps);return}
-   try{
-    var cached=JSON.parse(localStorage.getItem('uvAdminPushEndpoints')||'[]');
-    if(cached&&cached.length)post(cached);
-   }catch(e){}
-  });
- };
- ensureFb().then(function(){
-  return fb.getDocs(fb.query(msgsCol,fb.where('pushTo','==','admin')))
-   .then(function(snap){
-    var rows=[];snap.forEach(function(docSnap){rows.push(docSnap.data())});collect(rows);
-   });
- }).catch(function(){
-  restQuery('pushTo','admin').then(collect).catch(function(){collect([])});
- });
-}
 function send(){
  var text=inputEl.value.trim();
  var sess=chatSession();
@@ -855,8 +792,7 @@ function send(){
    sessionKnown=true;
   }
   setStatus('Online');
-  listen();triggerPush(name);
-  try{writeDocData('latest-website-chat',{kind:'latest-pointer',pushTo:'admin-apk',type:'website-pointer',name:name,sessionId:s,text:text,lastAt:ts,ts:ts},false).catch(function(){});}catch(e){}
+  listen();
  }).catch(function(err){
   if(err&&err.message==='chat-unavailable')return;
   errorUntil=Date.now()+30000;
@@ -891,8 +827,6 @@ function closeChat(){
  var cid='website-msg-'+s+'-'+cts+'-closed';
  try{awUpsertWebsiteMsg(cmsg,cid).catch(function(){})}catch(e){}
  try{writeDocData(cid,cmsg,false).catch(function(){})}catch(e){}
- try{writeDocData('latest-website-chat',{kind:'latest-pointer',pushTo:'admin-apk',type:'website-pointer',name:nm,sessionId:s,text:'closed the chat',lastAt:cts,ts:cts},false).catch(function(){})}catch(e){}
- try{triggerPush(nm)}catch(e){}
  getDocData(sessionDocId(s)).then(function(existing){
   if(!existing)return null;
   return updateDocData(sessionDocId(s),{closed:true,lastMsg:'closed the chat',lastAt:cts});
