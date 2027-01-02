@@ -171,9 +171,9 @@ function injectCss(){
  if(document.getElementById('uvhdCss'))return;
  var st=document.createElement('style');st.id='uvhdCss';
  st.textContent=[
- '.uvhd-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(8,0,20,.72);display:none;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
+ '.uvhd-overlay{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:2147483000;background:rgba(8,0,20,.72);display:none;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
  '.uvhd-overlay.show{display:flex}',
- '.uvhd-popup{width:min(560px,100%);height:min(92dvh,860px);background:linear-gradient(165deg,#2a064d,#120022 70%);color:#fff;border:1px solid rgba(167,139,250,.55);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -14px 44px rgba(0,0,0,.6);animation:uvhdUp .25s ease}',
+ '.uvhd-popup{width:min(560px,100%);height:min(92%,860px);max-height:100%;background:linear-gradient(165deg,#2a064d,#120022 70%);color:#fff;border:1px solid rgba(167,139,250,.55);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -14px 44px rgba(0,0,0,.6);animation:uvhdUp .25s ease}',
  '@keyframes uvhdUp{from{transform:translateY(44px);opacity:.4}}',
  '.uvhd-popup.shake{animation:uvhdShake .35s}',
  '@keyframes uvhdShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}',
@@ -257,7 +257,9 @@ function injectCss(){
   '.uvhd-closechat{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;font-size:12px!important;font-weight:800;padding:8px 11px!important;cursor:pointer;font-family:inherit;flex:none;box-shadow:none!important}',
   '.uvhd-head .uvhd-x{margin-left:8px}',
   '.uvhd-input:disabled{background:#e5e7eb!important;color:#6b7280!important}',
- '@media(min-width:640px){.uvhd-overlay{align-items:center}.uvhd-popup{border-radius:28px;border-bottom:1px solid rgba(167,139,250,.55);height:min(88dvh,840px)}}'
+ '@media(min-width:640px){.uvhd-overlay{align-items:center}.uvhd-popup{border-radius:28px;border-bottom:1px solid rgba(167,139,250,.55);height:min(88%,840px)}}',
+ /* keyboard open: popup visual viewport ulla dhaan, header/textbox theriyum */
+ '.uvhd-overlay.kb{align-items:stretch}.uvhd-overlay.kb .uvhd-popup{height:100%;max-height:100%;border-radius:0}'
  ].join('\n');
  document.head.appendChild(st);
 }
@@ -532,7 +534,8 @@ function pollRest(){
  polling=true;
  Promise.all([
   restGetDoc(sessionDocId(s)).then(function(d){applySession(d)}).catch(function(){}),
-  restQuery('sessionId',s).then(function(rows){merge(rows)}).catch(function(){})
+  restQuery('sessionId',s).then(function(rows){merge(rows)}).catch(function(){}),
+  awFetchWebsiteMsgs(s).then(function(rows){merge(rows)}).catch(function(){})
  ]).then(function(){polling=false});
 }
 function poll(){
@@ -553,6 +556,67 @@ function markRead(){
   lastMarkedAdminTs=0;
  });
 }
+
+/* Appwrite fallback: Firebase quota mudinja Website Chat msg Appwrite
+   vazhiya Moontalk Admin Website Chats-ku pogum (Moontalk mtAwUpsert
+   adhe schema), admin reply-um ingaye varum. Public project id mattum. */
+var AW_ENDPOINT='https://sgp.cloud.appwrite.io/v1',AW_PROJECT='6b373239002a3ddf0ba5';
+function awRowId(id){
+ var r=String(id||'').replace(/[^A-Za-z0-9._-]/g,'-').replace(/^[^A-Za-z0-9]+/,'').slice(0,36);
+ return r||('uv'+Date.now().toString(36));
+}
+function awUpsertWebsiteMsg(msg,msgId){
+ var data={message_key:String(msgId),room_key:'website:'+msg.sessionId,
+  sender_key:String(msg.from==='admin'?'admin':msg.sessionId).slice(0,128),
+  sender_name:String(msg.name||'').slice(0,128),msg_type:'website-msg',
+  text:String(msg.text||'').slice(0,8000),caption:'',media_file_id:'',media_data:'',
+  ts:Number(msg.ts)||Date.now(),source:'web-fallback',payload:JSON.stringify(msg)};
+ var base=AW_ENDPOINT+'/tablesdb/moontalk/tables/messages/rows';
+ var hdr={'X-Appwrite-Project':AW_PROJECT,'Content-Type':'application/json'};
+ var rid=awRowId(msgId);
+ return fetch(base,{method:'POST',headers:hdr,body:JSON.stringify({rowId:rid,data:data})})
+  .then(function(r){
+   if(r&&r.status===409)return fetch(base+'/'+encodeURIComponent(rid),
+    {method:'PATCH',headers:hdr,body:JSON.stringify({data:data})});
+   return r;
+  }).then(function(r){return !!(r&&r.ok)}).catch(function(){return false});
+}
+function awFetchWebsiteMsgs(s){
+ var queries=[{method:'equal',attribute:'room_key',values:['website:'+s]},
+  {method:'orderDesc',attribute:'ts'},{method:'limit',values:[50]}];
+ var qs=queries.map(function(q){return 'queries[]='+encodeURIComponent(JSON.stringify(q))}).join('&');
+ return fetch(AW_ENDPOINT+'/tablesdb/moontalk/tables/messages/rows?'+qs,
+  {headers:{'X-Appwrite-Project':AW_PROJECT}})
+  .then(function(r){return r&&r.ok?r.json():null})
+  .then(function(j){
+   return ((j&&j.rows)||[]).map(function(row){
+    var m={};try{m=JSON.parse(row.payload||'{}')||{}}catch(e){}
+    m.id=row.message_key||row.$id;
+    if(!m.sessionId)m.sessionId=s;
+    if(!m.ts)m.ts=Number(row.ts)||0;
+    if(!m.text&&row.text)m.text=row.text;
+    return m;
+   });
+  }).catch(function(){return []});
+}
+function awFetchAdminEndpoints(){
+ var queries=[{method:'equal',attribute:'msg_type',values:['push-sub']},
+  {method:'equal',attribute:'room_key',values:['push:admin']},
+  {method:'limit',values:[20]}];
+ var qs=queries.map(function(q){return 'queries[]='+encodeURIComponent(JSON.stringify(q))}).join('&');
+ return fetch(AW_ENDPOINT+'/tablesdb/moontalk/tables/messages/rows?'+qs,
+  {headers:{'X-Appwrite-Project':AW_PROJECT}})
+  .then(function(r){return r&&r.ok?r.json():null})
+  .then(function(j){
+   var eps=[];
+   ((j&&j.rows)||[]).forEach(function(row){
+    var m={};try{m=JSON.parse(row.payload||'{}')||{}}catch(e){}
+    if(m.endpoint&&eps.indexOf(m.endpoint)<0)eps.push(m.endpoint);
+   });
+   return eps;
+  }).catch(function(){return []});
+}
+
 function triggerPush(name){
  /* Best effort: same Apps Script relay Moontalk uses. The relay sends a
     generic Moontalk notification to the admin endpoints; extra fields are
@@ -573,7 +637,19 @@ function triggerPush(name){
   (rows||[]).forEach(function(d){
    if(d.kind==='push-sub'&&d.endpoint&&eps.indexOf(d.endpoint)<0)eps.push(d.endpoint);
   });
-  pushEndpoints=eps;pushEndpointsAt=Date.now();post(eps);
+  if(eps.length){
+   pushEndpoints=eps;pushEndpointsAt=Date.now();
+   try{localStorage.setItem('uvAdminPushEndpoints',JSON.stringify(eps))}catch(e){}
+   post(eps);return;
+  }
+  /* Firebase quota: Appwrite-la save panna admin endpoints, illana cache */
+  awFetchAdminEndpoints().then(function(awEps){
+   if(awEps.length){pushEndpoints=awEps;pushEndpointsAt=Date.now();post(awEps);return}
+   try{
+    var cached=JSON.parse(localStorage.getItem('uvAdminPushEndpoints')||'[]');
+    if(cached&&cached.length)post(cached);
+   }catch(e){}
+  });
  };
  ensureFb().then(function(){
   return fb.getDocs(fb.query(msgsCol,fb.where('pushTo','==','admin')))
@@ -581,7 +657,7 @@ function triggerPush(name){
     var rows=[];snap.forEach(function(docSnap){rows.push(docSnap.data())});collect(rows);
    });
  }).catch(function(){
-  restQuery('pushTo','admin').then(collect).catch(function(){});
+  restQuery('pushTo','admin').then(collect).catch(function(){collect([])});
  });
 }
 function send(){
@@ -613,23 +689,31 @@ function send(){
  var msgId='website-msg-'+s+'-'+ts+'-'+randPart();
  var msg={type:'website-msg',sessionId:s,from:'customer',name:name,text:text,ts:ts};
  var sessPromise=sessionKnown?Promise.resolve(sessionState)
-  :getDocData(sessionDocId(s)).then(function(d){applySession(d);return d});
+  :getDocData(sessionDocId(s)).then(function(d){applySession(d);return d})
+   .catch(function(){return null}); /* quota: session read fail aanalum send try pannum */
  sessPromise.then(function(existing){
   if(existing&&(existing.blocked||existing.closed)){
    msgs=msgs.filter(function(m){return m.id!==tmpId});
    renderMsgs();inputEl.value=text;applySession(existing);
    throw new Error('chat-unavailable');
   }
-  return writeDocData(msgId,msg,false).then(function(){
+  return writeDocData(msgId,msg,false).catch(function(fbErr){
+   /* Firebase quota/outage: Appwrite fallback, msg swallow aagadhu */
+   return awUpsertWebsiteMsg(msg,msgId).then(function(ok){
+    if(!ok)throw fbErr;
+    return 'appwrite';
+   });
+  }).then(function(via){
+   if(via==='appwrite')return;
    if(existing){
     var upd={lastMsg:text,lastAt:ts,typingCustomerAt:0,
      unreadAdmin:(Number(existing.unreadAdmin)||0)+1};
-    return updateDocData(sessionDocId(s),upd);
+    return updateDocData(sessionDocId(s),upd).catch(function(){});
    }
    return writeDocData(sessionDocId(s),{
     type:'website-chat',sessionId:s,name:name,blocked:false,closed:false,
     lastMsg:text,lastAt:ts,unreadAdmin:1,typingCustomerAt:0,typingAdminAt:0,
-    readByAdminAt:0,readByCustomerAt:0,createdAt:ts,source:'website'},false);
+    readByAdminAt:0,readByCustomerAt:0,createdAt:ts,source:'website'},false).catch(function(){});
   });
  }).then(function(){
   msgs.forEach(function(m){if(m.id===tmpId)m.id=msgId});
@@ -679,11 +763,29 @@ function closeChat(){
 }
 
 /* ---------- open / close (manual force close only) ---------- */
+function uvhdFitViewport(){
+ if(!overlay||!isOpen)return;
+ var vv=window.visualViewport;
+ if(vv){
+  overlay.style.top=vv.offsetTop+'px';
+  overlay.style.height=vv.height+'px';
+  overlay.classList.toggle('kb',vv.height<window.innerHeight-120);
+ }else{
+  overlay.style.top='0px';overlay.style.height='100dvh';
+  overlay.classList.remove('kb');
+ }
+ if(msgsEl)msgsEl.scrollTop=msgsEl.scrollHeight;
+}
+if(window.visualViewport){
+ window.visualViewport.addEventListener('resize',uvhdFitViewport);
+ window.visualViewport.addEventListener('scroll',uvhdFitViewport);
+}
+window.addEventListener('resize',uvhdFitViewport);
 function open(which){
  build();
  var tm=document.getElementById('topMenu');if(tm)tm.classList.remove('on');
  if(window.closeSheets)try{closeSheets()}catch(e){}
- overlay.classList.add('show');isOpen=true;
+ overlay.classList.add('show');isOpen=true;uvhdFitViewport();
  document.documentElement.style.overflow='hidden';
  showTab(which==='live'?'live':'quick');
  if(!pushedState){try{history.pushState({uvhd:1},'');pushedState=true}catch(e){}}
@@ -697,7 +799,8 @@ function open(which){
 }
 function close(){
  if(!overlay)return;
- overlay.classList.remove('show');isOpen=false;
+ overlay.classList.remove('show');overlay.classList.remove('kb');
+ overlay.style.top='';overlay.style.height='';isOpen=false;
  document.documentElement.style.overflow='';
  if(pollTimer){clearInterval(pollTimer);pollTimer=null}
  if(pushedState){pushedState=false;try{history.back()}catch(e){}}
